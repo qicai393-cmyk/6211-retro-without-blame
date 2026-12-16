@@ -35,7 +35,7 @@ README.md                  全组说明，放在仓库首页
 .gitignore                 Git 上传时的忽略规则
 M1_action_board/           行动看板代码
 M2_questions/              追问代码和模拟案例
-M3_feedback_page/          保留现有 M3 文件夹及内部结构
+M3_feedback_page/          反馈提交页、页面样式
 M4_review/                 主持人确认页面
 M5_backend/                保存、读取和共用调用代码
 M6_grouping/               AI 归类代码和指令
