@@ -1,0 +1,92 @@
+# Validator output (repair aid, structural only)
+=== WARNINGS ===
+ - NONE
+
+=== THEMES & SOURCE TEXT CHECK ===
+
+[T01] API Contract Changes (API接口契约变更) | status=pending
+Summary: Payload and schema changes occurred after development had started, creating integration and refactoring work. The accounts describe related but distinct aspects of the changes, including the lack of a deprecation window and changes after an agreed contract was used.
+IDs: ['FB16', 'FB17']
+   * (FB16) Obs: Backend changed the response payload schema mid-sprint without announcing a deprecation window for the old fields. | Imp: Frontend integration broke unexpectedly and required emergency field mapping fixes.
+   * (FB17) Obs: We started building the UI component using the agreed API contract from sprint planning. | Imp: Later payload changes meant extra refactoring right before demo prep.
+   - Sub (factual_observation) ['FB16']: The backend changed the response payload schema during the sprint without announcing a deprecation window for the old fields. Frontend integration broke unexpectedly and required emergency field mapping fixes.
+   - Sub (factual_observation) ['FB17']: UI component development started using the API contract agreed during sprint planning. Subsequent payload changes required additional refactoring shortly before demo preparation.
+
+[T02] CI Pipeline Delays (CI流水线延迟) | status=pending
+Summary: CI pipeline queue times increased before the release cutoff, delaying automated checks and moving pull request merges closer to the deadline.
+IDs: ['FB18']
+   * (FB18) Obs: CI pipeline queue times spiked before release cutoff. | Imp: Pull requests waited longer for automated checks, pushing merges closer to deadline.
+   - Sub (factual_observation) ['FB18']: CI pipeline queue times spiked before the release cutoff. Pull requests waited longer for automated checks, pushing merges closer to the deadline.
+
+[T03] Code Review Consistency (代码审查一致性) | status=pending
+Summary: Code review discussions and final merge sign-off were not consistently coordinated, resulting in some minor style and edge-case issues being identified late during integration.
+IDs: ['FB19']
+   * (FB19) Obs: Code review comments were scattered across threads and final sign-off before merge was inconsistent. | Imp: Minor style and edge-case items were caught late during integration.
+   - Sub (factual_observation) ['FB19']: Code review comments were scattered across multiple threads, and final sign-off before merging was inconsistent. Minor style and edge-case items were caught late during integration.
+
+[T04] Rollback Documentation Gaps (回滚文档缺失) | status=pending
+Summary: The deployment runbook lacked rollback steps. This made release readiness feel less predictable during dry runs, although specific missing procedures and their operational consequences were not detailed.
+IDs: ['FB20']
+   * (FB20) Obs: Deployment runbook had missing steps for rollback. | Imp: Release readiness felt less predictable during dry runs.
+   - Sub (opinion_or_incomplete_info) ['FB20']: The deployment runbook had missing rollback steps. The resulting impact was described as reduced predictability during release readiness dry runs, without specifying which steps were missing.
+
+[T05] Sprint Demo Preparation (Sprint演示准备) | status=pending
+Summary: Sprint demo preparation was perceived as rushed toward the end, and some context was not communicated clearly enough. The specific context and communication gaps were not identified.
+IDs: ['FB21']
+   * (FB21) Obs: Sprint demo prep felt rushed at the end. | Imp: Some context was not explained clearly enough.
+   - Sub (opinion_or_incomplete_info) ['FB21']: Sprint demo preparation felt rushed toward the end. Some context was not explained clearly enough, but the specific information gaps and affected areas were not described.
+
+=== M1 DROPDOWN PREVIEW ===
+[
+  {
+    "id": "T01",
+    "title": "API Contract Changes",
+    "feedbackIds": [
+      "FB16",
+      "FB17"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T02",
+    "title": "CI Pipeline Delays",
+    "feedbackIds": [
+      "FB18"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T03",
+    "title": "Code Review Consistency",
+    "feedbackIds": [
+      "FB19"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T04",
+    "title": "Rollback Documentation Gaps",
+    "feedbackIds": [
+      "FB20"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T05",
+    "title": "Sprint Demo Preparation",
+    "feedbackIds": [
+      "FB21"
+    ],
+    "confirmation_status": "pending"
+  }
+]
+
+
+# Extra structural checks (run_validation.py)
+- each input ID exactly once at theme level: True
+- all confirmation_status == pending (raw): True
+- sub_point IDs subset of theme IDs (raw): True
+- title word counts (raw): [3, 3, 3, 3, 3] (target 2-5)
+- identity string leak check (FB15 keys): none found
+
+Note: structural only; semantic review is in error_log_v1.0.csv and needs human confirmation.

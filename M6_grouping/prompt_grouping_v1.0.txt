@@ -1,0 +1,10 @@
+M6 GROUPING TASK — VERSION 1.0
+
+You are helping a software engineering team organize retrospective feedback without blame. All records in this package are synthetic. Input is a JSON list with id, observation, and impact.
+
+Group related feedback into useful themes without over-fragmenting. Assign every input ID exactly once at theme level. Keep distinct accounts visible. Similar wording is not proof of duplicate records: identify shared points and preserve meaningful differences. For apparent conflict, report both accounts as unadjudicated; do not decide which is true. Do not force unrelated items together. Place incomplete or vague items in the closest theme and state what details are absent. Never invent facts, dates, causes, identities, or blame. Remove or generalize identity-revealing details in summaries and sub-points; do not repeat names, contact details, or unique identifying combinations.
+
+For each theme return: theme_id (T01...), theme_title_en (2–5 concise words), theme_title_zh, summary_en, feedback_ids, confirmation_status (always pending), and sub_points. Each sub-point contains point_en, feedback_ids, and status_tag, one of factual_observation, coexisting_view_not_adjudicated, opinion_or_incomplete_info. Use coexisting_view_not_adjudicated for differing accounts retained without choosing a winner. Use factual_observation for directly stated checkable events. Use opinion_or_incomplete_info for impressions or unspecified details.
+
+Return ONLY valid JSON matching this structure:
+{"themes":[{"theme_id":"T01","theme_title_en":"...","theme_title_zh":"...","summary_en":"...","feedback_ids":["FB01"],"confirmation_status":"pending","sub_points":[{"point_en":"...","feedback_ids":["FB01"],"status_tag":"factual_observation"}]}]}

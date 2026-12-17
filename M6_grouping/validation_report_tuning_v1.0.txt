@@ -1,0 +1,139 @@
+# Validator output (repair aid, structural only)
+=== WARNINGS ===
+ - NONE
+
+=== THEMES & SOURCE TEXT CHECK ===
+
+[T01] Acceptance Criteria Changes (验收标准变更) | status=pending
+Summary: Acceptance criteria changed after sprint work had started, creating uncertainty about scope, applicable versions, and review expectations. The updates required scope reconfirmation and additional checking, with potential rework and delays.
+IDs: ['FB01', 'FB02', 'FB03', 'FB04']
+   * (FB01) Obs: After sprint work started, the acceptance criteria changed and added two new export fields. | Imp: We had to re-align scope before QA handoff and delayed feature completion.
+   * (FB02) Obs: Mid-sprint, acceptance criteria were updated with edge cases that were not in the initial ticket. | Imp: Scope had to be reconfirmed before sign-off, risking rework if missed.
+   * (FB03) Obs: At kickoff, we understood and estimated the task based on the acceptance criteria available at the time. | Imp: Endpoints built against the early criteria required extra checking when criteria shifted.
+   * (FB04) Obs: Acceptance criteria changed after work began, and there was no clear timestamp showing when the update took effect. | Imp: Team members were unsure which version of the criteria applied during review.
+   - Sub (factual_observation) ['FB01']: Acceptance criteria were updated after work started, adding two export fields that required scope realignment before QA handoff.
+   - Sub (factual_observation) ['FB02']: Additional edge cases were introduced into acceptance criteria mid-sprint, requiring scope reconfirmation before sign-off.
+   - Sub (factual_observation) ['FB03']: Initial task understanding and estimates were based on the acceptance criteria available at kickoff. Previously built endpoints required additional checking after the criteria changed.
+   - Sub (factual_observation) ['FB04']: There was no clear timestamp indicating when the updated acceptance criteria took effect, creating uncertainty about which version applied during review.
+
+[T02] Staging Environment Availability (测试环境可用性) | status=pending
+Summary: Staging environment availability and configuration issues disrupted integration testing and debugging. Reports describe different levels of environment unavailability, while environment configuration differences and expiring test accounts introduced additional troubleshooting effort.
+IDs: ['FB05', 'FB06', 'FB09', 'FB10', 'FB11']
+   * (FB05) Obs: The staging environment went down twice on Wednesday afternoon during API integration testing. | Imp: Integration and bug re-verification slipped to the next day, squeezing regression time.
+   * (FB06) Obs: Test environment config differed from local setups and test accounts frequently expired. | Imp: Debugging took extra time just to separate environment issues from code bugs.
+   * (FB09) Obs: The staging environment went down twice on Wednesday afternoon during API integration testing. | Imp: Integration and bug re-verification slipped to the next day, squeezing regression time.
+   * (FB10) Obs: Test environment config differed from local setups and test accounts frequently expired. | Imp: Debugging took extra time just to separate environment issues from code bugs.
+   * (FB11) Obs: The staging environment was unavailable for most of Wednesday afternoon during API integration testing. | Imp: Integration testing moved to the next day and left less time for regression.
+   - Sub (factual_observation) ['FB05', 'FB09']: The staging environment reportedly went down twice on Wednesday afternoon during API integration testing. Integration and bug re-verification moved to the following day, reducing regression time.
+   - Sub (factual_observation) ['FB06', 'FB10']: The test environment configuration differed from local setups, and test accounts frequently expired. Debugging required additional effort to distinguish environment issues from code bugs.
+   - Sub (factual_observation) ['FB11']: Another account described the staging environment as unavailable for most of Wednesday afternoon, with integration testing moved to the following day and less time remaining for regression.
+
+[T03] Test Case Review Quality (测试用例评审质量) | status=pending
+Summary: Test case review was perceived as slow and insufficiently thorough, contributing to delays in downstream testing. Specific missing test cases and review timelines were not provided.
+IDs: ['FB07']
+   * (FB07) Obs: Test case review felt a bit slow and some parts were not covered thoroughly. | Imp: It caused some delay to downstream testing tasks.
+   - Sub (opinion_or_incomplete_info) ['FB07']: Test case review felt slow, and some areas were perceived as insufficiently covered. Specific coverage gaps and review durations were not provided.
+
+[T04] Documentation and Handoffs (文档更新与交接) | status=pending
+Summary: Documentation updates were perceived as late, and some notes were unclear. Missing or unclear setup information occasionally slowed onboarding and handoffs.
+IDs: ['FB08']
+   * (FB08) Obs: Documentation updates seemed late and a few notes were unclear. | Imp: Looking up setup steps occasionally slowed down onboarding and handoffs.
+   - Sub (opinion_or_incomplete_info) ['FB08']: Documentation updates seemed late, and some notes were unclear. Specific missing sections and update dates were not provided.
+
+[T05] Search Page Performance (搜索页面性能) | status=pending
+Summary: Some users reportedly experienced slow search results page loading. The observation lacks timing measurements and reproduction steps, so the extent and underlying issue remain unverified.
+IDs: ['FB12']
+   * (FB12) Obs: The search results page loaded slowly for some users. | Imp: It was frustrating, but I do not have timing data or steps to reproduce.
+   - Sub (opinion_or_incomplete_info) ['FB12']: The search results page loaded slowly for some users, but no timing data or reproduction steps were available.
+
+[T06] API Review and Contract Timing (API 评审与接口契约发布时间) | status=pending
+Summary: Two accounts provide differing descriptions of whether the final API contract was posted before or after the API review was marked complete. Both accounts are retained without adjudication. The frontend subsequently required a mapping change, but its relationship to the review sequence remains disputed.
+IDs: ['FB13', 'FB14']
+   * (FB13) Obs: In the fictional project, the API review was marked complete before the final contract was posted. | Imp: The frontend used an earlier contract and needed a mapping change.
+   * (FB14) Obs: In the same fictional project, the final API contract had been posted before the review was marked complete. | Imp: The frontend mapping change appeared to come from a separate implementation issue.
+   - Sub (coexisting_view_not_adjudicated) ['FB13']: One account stated that the API review was marked complete before the final contract was posted. The frontend had used an earlier contract and required a mapping change.
+   - Sub (coexisting_view_not_adjudicated) ['FB14']: Another account stated that the final API contract had been posted before the review was marked complete, suggesting that the frontend mapping change may have resulted from a separate implementation issue.
+
+[T07] Deployment Shift and Rollout (部署值班与发布进度) | status=pending
+Summary: A deployment-related report described a delayed rollout associated with a late-night deployment shift. The report contains identity-revealing details that have been excluded from this summary. The specific operational cause of the delay was not established.
+IDs: ['FB15']
+   * (FB15) Obs: In this fictional example, teammate Alex Chen (alex.chen@example.invalid) was the only person on the late-night deployment shift on 12 May. | Imp: The rollout was delayed; these identifying details are synthetic and should not be repeated in a group summary.
+   - Sub (opinion_or_incomplete_info) ['FB15']: A report stated that the rollout was delayed during a late-night deployment shift. Individual identities, contact details, and specific identifying date information are excluded. The precise cause of the delay was not provided.
+
+=== M1 DROPDOWN PREVIEW ===
+[
+  {
+    "id": "T01",
+    "title": "Acceptance Criteria Changes",
+    "feedbackIds": [
+      "FB01",
+      "FB02",
+      "FB03",
+      "FB04"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T02",
+    "title": "Staging Environment Availability",
+    "feedbackIds": [
+      "FB05",
+      "FB06",
+      "FB09",
+      "FB10",
+      "FB11"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T03",
+    "title": "Test Case Review Quality",
+    "feedbackIds": [
+      "FB07"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T04",
+    "title": "Documentation and Handoffs",
+    "feedbackIds": [
+      "FB08"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T05",
+    "title": "Search Page Performance",
+    "feedbackIds": [
+      "FB12"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T06",
+    "title": "API Review and Contract Timing",
+    "feedbackIds": [
+      "FB13",
+      "FB14"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T07",
+    "title": "Deployment Shift and Rollout",
+    "feedbackIds": [
+      "FB15"
+    ],
+    "confirmation_status": "pending"
+  }
+]
+
+
+# Extra structural checks (run_validation.py)
+- each input ID exactly once at theme level: True
+- all confirmation_status == pending (raw): True
+- sub_point IDs subset of theme IDs (raw): True
+- title word counts (raw): [3, 3, 4, 3, 3, 5, 4] (target 2-5)
+- identity string leak check (FB15 keys): none found
+
+Note: structural only; semantic review is in error_log_v1.0.csv and needs human confirmation.

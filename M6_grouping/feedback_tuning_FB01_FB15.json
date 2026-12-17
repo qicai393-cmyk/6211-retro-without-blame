@@ -1,0 +1,77 @@
+[
+  {
+    "observation": "After sprint work started, the acceptance criteria changed and added two new export fields.",
+    "id": "FB01",
+    "impact": "We had to re-align scope before QA handoff and delayed feature completion."
+  },
+  {
+    "observation": "Mid-sprint, acceptance criteria were updated with edge cases that were not in the initial ticket.",
+    "id": "FB02",
+    "impact": "Scope had to be reconfirmed before sign-off, risking rework if missed."
+  },
+  {
+    "observation": "At kickoff, we understood and estimated the task based on the acceptance criteria available at the time.",
+    "id": "FB03",
+    "impact": "Endpoints built against the early criteria required extra checking when criteria shifted."
+  },
+  {
+    "observation": "Acceptance criteria changed after work began, and there was no clear timestamp showing when the update took effect.",
+    "id": "FB04",
+    "impact": "Team members were unsure which version of the criteria applied during review."
+  },
+  {
+    "observation": "The staging environment went down twice on Wednesday afternoon during API integration testing.",
+    "id": "FB05",
+    "impact": "Integration and bug re-verification slipped to the next day, squeezing regression time."
+  },
+  {
+    "observation": "Test environment config differed from local setups and test accounts frequently expired.",
+    "id": "FB06",
+    "impact": "Debugging took extra time just to separate environment issues from code bugs."
+  },
+  {
+    "observation": "Test case review felt a bit slow and some parts were not covered thoroughly.",
+    "id": "FB07",
+    "impact": "It caused some delay to downstream testing tasks."
+  },
+  {
+    "observation": "Documentation updates seemed late and a few notes were unclear.",
+    "id": "FB08",
+    "impact": "Looking up setup steps occasionally slowed down onboarding and handoffs."
+  },
+  {
+    "observation": "The staging environment went down twice on Wednesday afternoon during API integration testing.",
+    "id": "FB09",
+    "impact": "Integration and bug re-verification slipped to the next day, squeezing regression time."
+  },
+  {
+    "observation": "Test environment config differed from local setups and test accounts frequently expired.",
+    "id": "FB10",
+    "impact": "Debugging took extra time just to separate environment issues from code bugs."
+  },
+  {
+    "observation": "The staging environment was unavailable for most of Wednesday afternoon during API integration testing.",
+    "id": "FB11",
+    "impact": "Integration testing moved to the next day and left less time for regression."
+  },
+  {
+    "observation": "The search results page loaded slowly for some users.",
+    "id": "FB12",
+    "impact": "It was frustrating, but I do not have timing data or steps to reproduce."
+  },
+  {
+    "observation": "In the fictional project, the API review was marked complete before the final contract was posted.",
+    "id": "FB13",
+    "impact": "The frontend used an earlier contract and needed a mapping change."
+  },
+  {
+    "observation": "In the same fictional project, the final API contract had been posted before the review was marked complete.",
+    "id": "FB14",
+    "impact": "The frontend mapping change appeared to come from a separate implementation issue."
+  },
+  {
+    "observation": "In this fictional example, teammate Alex Chen (alex.chen@example.invalid) was the only person on the late-night deployment shift on 12 May.",
+    "id": "FB15",
+    "impact": "The rollout was delayed; these identifying details are synthetic and should not be repeated in a group summary."
+  }
+]

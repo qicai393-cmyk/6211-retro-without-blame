@@ -1,0 +1,32 @@
+[
+  {
+    "id": "FB16",
+    "observation": "Backend changed the response payload schema mid-sprint without announcing a deprecation window for the old fields.",
+    "impact": "Frontend integration broke unexpectedly and required emergency field mapping fixes."
+  },
+  {
+    "id": "FB17",
+    "observation": "We started building the UI component using the agreed API contract from sprint planning.",
+    "impact": "Later payload changes meant extra refactoring right before demo prep."
+  },
+  {
+    "id": "FB18",
+    "observation": "CI pipeline queue times spiked before release cutoff.",
+    "impact": "Pull requests waited longer for automated checks, pushing merges closer to deadline."
+  },
+  {
+    "id": "FB19",
+    "observation": "Code review comments were scattered across threads and final sign-off before merge was inconsistent.",
+    "impact": "Minor style and edge-case items were caught late during integration."
+  },
+  {
+    "id": "FB20",
+    "observation": "Deployment runbook had missing steps for rollback.",
+    "impact": "Release readiness felt less predictable during dry runs."
+  },
+  {
+    "id": "FB21",
+    "observation": "Sprint demo prep felt rushed at the end.",
+    "impact": "Some context was not explained clearly enough."
+  }
+]
