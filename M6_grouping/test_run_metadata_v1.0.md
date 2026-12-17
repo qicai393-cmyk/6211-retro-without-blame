@@ -1,0 +1,46 @@
+# M6 测试运行记录 v1.0（两轮原始输出与元数据）
+
+本文件记录两轮分组测试的可核查信息。测试日期与被测模型/版本未在运行当时留存，保持“未记录”，需测试者补填；本文件不推测或编造这两项。
+
+## 两轮基本信息
+
+| 项目 | 调优轮（tuning） | 盲测轮（blind） |
+|---|---|---|
+| Prompt 版本 | v1.0（`prompt_grouping_v1.0.txt`） | v1.0（与调优轮同一版本，未修改） |
+| 数据集 | `feedback_tuning_FB01_FB15.json`（FB01–FB15，15 条） | `feedback_blind_test_FB16_FB21.json`（FB16–FB21，6 条） |
+| 原始输出 | `tuning_output_raw.json` | `blind_output_raw.json`（单独另存） |
+| 被测模型/版本 | 未记录（待测试者补填） | 未记录（待测试者补填） |
+| 测试日期 | 未记录（待测试者补填） | 未记录（待测试者补填） |
+| latency_ms | 未记录 | 未记录 |
+| 是否全新对话 | 不适用 | 未记录（无法从材料验证，待测试者确认） |
+
+## 原始输出文件校验（SHA-256）
+
+| 文件 | SHA-256 |
+|---|---|
+| `prompt_grouping_v1.0.txt` | `baf001c929c3b49a787298b7175fa5de10345a281b0b9634435eabe89fae6fdf` |
+| `feedback_tuning_FB01_FB15.json` | `0f17435a508e9d2b9d276a07bb5bb46cc8dd57fe03d69ef4cd2e99576cdfc80f` |
+| `feedback_blind_test_FB16_FB21.json` | `7db4244490b579200b48323be26842b876899deb41e6546b7990bb1b0103cbcb` |
+| `tuning_output_raw.json` | `59c5ad3bdb740e59e43e9166014ee977ba32cb556559a59aa06049626f93a7ee` |
+| `blind_output_raw.json` | `84a049fa2ea56160435c7561ef20a3a3b7955fbdf28405c71c58ea8290ccecde` |
+| `validate_grouping_v1.0.py` | `d70cbf997551ffe245e94e44949be56451426e0b1edfd566dc6ff1d17367302f` |
+| `run_validation.py` | `774fda9039a3d18b9dbccb67e5dd23d34be72452600be0004eadffb35dbad81c` |
+
+校验值于 2026-12-17 对当前归档文件计算，用于确认后续文件未被改动。
+
+## 盲测原始输出独立性与污染检查（2026-12-17）
+
+- `blind_output_raw.json` 为单独文件，与 `tuning_output_raw.json` 分开保存。
+- 出现的反馈 ID 仅为 FB16、FB17、FB18、FB19、FB20、FB21；与调优输出无任何重叠 ID。
+- 未出现调优轮特征内容：`Missing or unclear setup information`、`coexisting_view_not_adjudicated`、`Staging Environment`、`scope realignment`、FB15 的 `Alex` / `12 May` 身份串，均未检出。
+- 盲测是否在全新对话中完成、是否未提供调优输出/标签/预期分组：无法从文件内容验证，仍需测试者确认（见 M6_test_summary_v1.0.md 第 1 节与 error_log C11）。
+
+## 校验器重跑（2026-12-17）
+
+调用未改动的 `validate_grouping_v1.0.py`，由 `run_validation.py` 执行，结果写入 `validation_report_tuning_v1.0.txt` 与 `validation_report_blind_v1.0.txt`。两轮 warnings 均为 NONE，结构检查全部通过；详细数值见 `error_log_v1.0.csv` 的 C02。校验器仅做结构检查，不判语义正确性。
+
+## 待测试者补全
+
+1. 两轮的测试日期与被测模型/版本（本表及 M6_test_summary_v1.0.md 第 1 节）。
+2. 盲测是否全新对话的确认。
+3. 如需 latency_ms，补填运行耗时；未留存则保留空白。
