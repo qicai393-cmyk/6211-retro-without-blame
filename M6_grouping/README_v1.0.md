@@ -8,7 +8,7 @@ All feedback records in this package are synthetic. The tuning set is FB01–FB1
 3. Review the output against `annotation_guide_v1.0.md`; record findings in `error_log_v1.0.csv`. Run the validator only after output is saved. The validator demo is illustrative, not an AI result.
 4. After tuning review, start a separate new conversation for blind evaluation. Provide the same final prompt and `feedback_blind_test_FB16_FB21.json`; do not provide tuning outputs, labels, or expected groupings. Save the raw blind response separately.
 
-No AI test runs or results are included in this package. Validator is a structural repair aid; it cannot judge semantic correctness, duplicates, conflicts, privacy, or faithful summarization. Human review is required.
+The instructions and datasets above are the inputs for a test run; the saved v1.0 outputs are documented in the Run record section below. Validator is a structural repair aid; it cannot judge semantic correctness, duplicates, conflicts, privacy, or faithful summarization. Human review is required.
 
 ## Run record (first run, prompt v1.0)
 Status: raw outputs saved; machine checks done; semantic review is a draft and still needs human confirmation (see `retest_status = pending_human_review` in the error log).
@@ -25,8 +25,11 @@ Files updated (2026-12-17):
 
 Files added (2026-12-17):
 - `test_run_metadata_v1.0.md`: prompt version, datasets, model/date (unrecorded), raw-output filenames with SHA-256, blind-output separation and contamination check, and validator re-run summary.
+- `prompt_grouping_v1.1.txt`: DRAFT only. Applies the grouped candidate fixes from error-log C03–C10. Not yet used in any test run; v1.0 outputs must remain the record of the first run.
+- `evidence/M6/README.md`: checklist and naming convention for key AI-conversation screenshots.
+- `M6_M5_interface_v1.0.md`: proposed input/output contract for M6 grouping to be connected by M5.
 
-Unchanged: `prompt_grouping_v1.0.txt`, `annotation_guide_v1.0.md`, `validate_grouping_v1.0.py`, both input datasets, `tuning_output_raw.json`, `blind_output_raw.json`. Candidate prompt fixes remain listed in the error log only; none have been applied, so there is no retest.
+Unchanged: `prompt_grouping_v1.0.txt`, `annotation_guide_v1.0.md`, `validate_grouping_v1.0.py`, both input datasets, `tuning_output_raw.json`, `blind_output_raw.json`. v1.1 is a draft for the next run only; no v1.1 result is claimed, and no retest has been performed.
 
 ## Handoff
 - `M6_test_summary_v1.0.md`: one-page summary of both rounds, limits and open items. Fields marked 【待填】 (test date, model, fresh-conversation confirmation) were not recorded and must be filled by the tester.
