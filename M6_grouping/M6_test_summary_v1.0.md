@@ -12,8 +12,8 @@ Status: **draft, pending human review**. The conclusion is "usable as a grouping
 | Themes produced | 7 | 5 |
 | Validator | run, no warning (`validation_report_tuning_v1.0.txt`) | run, no warning (`validation_report_blind_v1.0.txt`) |
 | Test date | 2026-12-17 (back-filled by tester) | 2026-12-17 (back-filled by tester) |
-| Model / version | GPT-6 Luna (back-filled by tester) | GPT-6 Luna (back-filled by tester) |
-| Fresh conversation | [to be filled] | [to be confirmed by tester] — screenshot shows clean input (no tuning material pasted) but not the conversation-start state; see section 9 |
+| Model / version | ChatGPT default model (free version) (corrected by tester 2026-12-18) | ChatGPT default model (free version) (corrected by tester 2026-12-18) |
+| Fresh conversation | [to be filled] | [to be confirmed by tester] — screenshot shows clean input (no tuning material pasted) but not the conversation-start state; see section 10 |
 | Raw-output file | `tuning_output_raw.json` | `blind_output_raw.json` (saved separately, not merged with tuning output) |
 
 ## 2. Tuning findings (FB01–FB15)
@@ -42,34 +42,38 @@ Status: **draft, pending human review**. The conclusion is "usable as a grouping
   - The blind set contains only ordinary grouping, not conflicts, duplicates or identity information, so the hardest cases were not tested.
   - One run per group, one model; output stability not tested.
   - Semantic review was AI-drafted and not confirmed by a human item by item.
-  - Run date and model were back-filled by the tester on 2026-12-17 (date 2026-12-17, model GPT-6 Luna), not captured at run time; latency unrecorded.
+  - Run date (2026-12-17) was back-filled by the tester; model = ChatGPT default model (free version), corrected by the tester 2026-12-18 (previously mis-recorded). Neither was captured at run time; latency unrecorded.
   - Whether the blind test ran in a fresh conversation cannot be verified from the materials.
 
 ## 5. Review update, 2026-12-17
 
 - Validator re-run unchanged: both rounds warnings NONE, all structural checks passed. Actual values in error-log C02 and `test_run_metadata_v1.0.md`; report files were regenerated.
 - The FB11 tag issue linked to C03 was reviewed and closed (C13): FB09/FB11 are a "similar/near-duplicate" case, not opposing accounts; keep `factual_observation`, do not change to `coexisting_view_not_adjudicated`. The original output was not modified at review time; a later anglicization pass changed title values only (C15).
-- Test metadata archived in `test_run_metadata_v1.0.md`: prompt version, datasets, raw-output filenames and SHA-256, blind-output independence/contamination checks. Test date (2026-12-17) and model (GPT-6 Luna) were back-filled; fresh-conversation status remains to be confirmed.
+- Test metadata archived in `test_run_metadata_v1.0.md`: prompt version, datasets, raw-output filenames and SHA-256, blind-output independence/contamination checks. Test date (2026-12-17) was back-filled and model (ChatGPT default model, free version) corrected 2026-12-18; fresh-conversation status remains to be confirmed.
 - The blind raw output is confirmed as a separate file containing only FB16–FB21, with no tuning IDs or tuning-specific content; whether the conversation was fresh still needs tester confirmation (C11).
 
 ## 6. v1.1 control run, 2026-12-18 (non-blind)
 
 - The tester re-ran the already-used blind set FB16–FB21 with the v1.1 prompt, saving the output as `blind_output_v1.1_control.json`; the v1.0 `blind_output_raw.json` was preserved.
 - Structural check: warnings NONE, 5 themes, 6 IDs each once. Semantically, C08 (FB20 amplified summary), C09 (FB16/17 timing/causality) and C10 (FB19 wording) are all judged **fixed**, with per-item evidence in `v1.1_control_review_v1.0.md`.
-- **Important limit:** this is a control/regression test, **not a blind test**, and is not evidence of v1.1 generalisation. C03–C07 (tuning set) were not verified; use of the v1.1 prompt is confirmed by screenshot (section 9), but whether the conversation was fresh remains unproven. v1.1 remains DRAFT and must not be submitted as a validated version. Formal validation requires running v1.1 on tuning set FB01–FB15 and on a fresh blind set.
+- **Important limit:** this is a control/regression test, **not a blind test**, and is not evidence of v1.1 generalisation. C03–C07 (tuning set) were not verified; use of the v1.1 prompt is confirmed by screenshot (section 10), but whether the conversation was fresh remains unproven. v1.1 remains DRAFT and must not be submitted as a validated version. Formal validation requires running v1.1 on tuning set FB01–FB15 and on a fresh blind set.
 
 ## 7. Anglicization, 2026-12-18
 
 At the tester's request, all remaining Chinese text in the M6 package was translated to English: raw-output `theme_title_zh` values, validator string literals and demo data, all documentation and records. The validator's logic is unchanged, all three validation reports were regenerated with identical structural results (warnings NONE), and the previous Chinese version is preserved in GitHub history. No test conclusion was reinterpreted. See error-log C15 and `test_run_metadata_v1.0.md`.
 
-## 8. Handoff to-dos
+## 8. Correction note, 2026-12-18
+
+At the tester's clarification, the model value was corrected from "GPT-6 Luna" to **ChatGPT default model (free version)** across the package, and the tester confirmed that the screenshots' relative "yesterday" timestamp refers to 2026-12-17. Both remain tester post-hoc statements, not run-time captures or screenshot-proven facts; no test conclusion was reinterpreted. See error-log C17 and `test_run_metadata_v1.0.md` "Correction note".
+
+## 9. Handoff to-dos
 
 1. Fill the remaining [to be filled] field: whether the blind test ran in a fresh conversation (date and model already filled).
-2. Review raw outputs item by item and finalise `retest_status` for C01–C12; C13 is closed; C08/C09/C10 were fixed in the v1.1 control run and are pending human confirmation (C14); C15 records the full anglicization.
+2. Review raw outputs item by item and finalise `retest_status` for C01–C12; C13 is closed; C08/C09/C10 were fixed in the v1.1 control run and are pending human confirmation (C14); C15 records the full anglicization; C17 records the 2026-12-18 model/date correction.
 3. Formal v1.1 validation is still required: run v1.1 on tuning set FB01–FB15 to verify C03–C07, and use a fresh blind set in a fresh conversation. Until then v1.1 stays DRAFT.
-4. Three screenshots were archived 2026-12-18 (section 9); a fresh-conversation frame and a frame showing the model selector are still missing.
+4. Three screenshots were archived 2026-12-18 (section 10); a fresh-conversation frame and a frame showing the model selector are still missing.
 
-## 9. Screenshot evidence, 2026-12-18
+## 10. Screenshot evidence, 2026-12-18
 
 Three AI-conversation screenshots are archived in `evidence/M6/` (hashes and full limits in that directory's README and in `test_run_metadata_v1.0.md`):
 
@@ -77,4 +81,4 @@ Three AI-conversation screenshots are archived in `evidence/M6/` (hashes and ful
 - Blind round: `M6_blind_run_v1.0_FB16_FB21.png` — v1.0 prompt + only FB16–FB21, answer visible; input shows no tuning material.
 - v1.1 control run: `M6_v1.1_control_run_FB16_FB21.png` — directly confirms `prompt_grouping_v1.1.txt` was used with FB16–FB21 (C14).
 
-These confirm which prompt, dataset and answer belong to each round, but **do not confirm** the model name (no selector in frame), an absolute date (timestamps are relative "yesterday"), or a fresh conversation for the blind round (C11 remains open). Screenshots are preserved unedited; the Chinese titles visible in the two v1.0 frames are the original pre-anglicization strings.
+These confirm which prompt, dataset and answer belong to each round, but **do not confirm** the model name (no selector in frame) or a fresh conversation for the blind round (C11 remains open). The tester confirmed 2026-12-18 that "yesterday" in the two v1.0 frames means 2026-12-17, but the frames still show no absolute date. Screenshots are preserved unedited; the Chinese titles visible in the two v1.0 frames are the original pre-anglicization strings.

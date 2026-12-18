@@ -1,6 +1,6 @@
 # M6 Test Run Record v1.0 (two rounds of raw output and metadata)
 
-This file records verifiable information for the two grouping test rounds. Test date and model were not captured at run time; they were back-filled by the tester on 2026-12-17 (date 2026-12-17, model GPT-6 Luna) as a post-hoc note, not an automatic run-time record. Latency and blind-conversation status remain unrecorded; nothing is inferred.
+This file records verifiable information for the two grouping test rounds. Test date and model were not captured at run time; they were back-filled by the tester as a post-hoc note, not an automatic run-time record. Test date = 2026-12-17. Model = ChatGPT default model (free version), corrected by the tester on 2026-12-18 from an earlier mis-recorded value; see the "Correction note" below. Latency and blind-conversation status remain unrecorded; nothing is inferred.
 
 ## Two-round basic information
 
@@ -9,7 +9,7 @@ This file records verifiable information for the two grouping test rounds. Test 
 | Prompt version | v1.0 (`prompt_grouping_v1.0.txt`) | v1.0 (same version as tuning, unmodified) |
 | Dataset | `feedback_tuning_FB01_FB15.json` (FB01–FB15, 15 items) | `feedback_blind_test_FB16_FB21.json` (FB16–FB21, 6 items) |
 | Raw output | `tuning_output_raw.json` | `blind_output_raw.json` (saved separately) |
-| Model / version | GPT-6 Luna (back-filled by tester 2026-12-17) | GPT-6 Luna (back-filled by tester 2026-12-17) |
+| Model / version | ChatGPT default model (free version) (corrected by tester 2026-12-18) | ChatGPT default model (free version) (corrected by tester 2026-12-18) |
 | Test date | 2026-12-17 (back-filled by tester) | 2026-12-17 (back-filled by tester) |
 | latency_ms | not recorded | not recorded |
 | Fresh conversation | not applicable | not recorded (cannot be verified from materials; tester to confirm) |
@@ -48,7 +48,7 @@ Three AI-conversation screenshots were archived under `evidence/M6/` (see that d
 - `M6_blind_run_v1.0_FB16_FB21.png`: blind round, 2026-12-17 15:56 (relative time), v1.0 prompt pasted inline + only `feedback_blind_test_FB16_FB21.json` as data, with the 5-theme answer. The visible input contains no tuning output/labels/expected groupings — input-side evidence that no tuning material was pasted into this round.
 - `M6_v1.1_control_run_FB16_FB21.png`: v1.1 control run, 2026-12-18, uploads `prompt_grouping_v1.1.txt` + `feedback_blind_test_FB16_FB21.json`. This is **direct evidence that the control run actually used the v1.1 prompt** (closing the earlier "was v1.1 truly used" question for C14).
 
-Limits, stated explicitly: none of the frames shows the model selector, so screenshots do **not** confirm the model value GPT-6 Luna (that remains the tester's post-hoc statement); timestamps are relative ("yesterday"), not absolute; the blind screenshot does not show a fresh/empty conversation start, so C11 (fresh conversation) is still not proven. Chinese titles visible in the first two frames are the original pre-anglicization strings, left unedited to preserve evidence.
+Limits, stated explicitly: none of the frames shows the model selector, so screenshots do **not** confirm the model value (ChatGPT default model, free version, remains the tester's post-hoc statement); timestamps are relative, not absolute — the tester confirmed on 2026-12-18 that the "yesterday" label in the two v1.0 frames refers to 2026-12-17, so the relative times 13:34 / 15:56 map to 2026-12-17, but the frames still contain no absolute date; the blind screenshot does not show a fresh/empty conversation start, so C11 (fresh conversation) is still not proven. Chinese titles visible in the first two frames are the original pre-anglicization strings, left unedited to preserve evidence.
 
 ## Validator re-run (2026-12-17; files anglicized 2026-12-18)
 
@@ -61,14 +61,23 @@ Called `validate_grouping_v1.0.py` via `run_validation.py`, writing `validation_
 - Structural check: warnings=NONE, 6 IDs each once, all pending, sub_point ID subset, title word counts `[3,4,3,3,3]`, no identity strings / tuning IDs / tuning-specific wording leaked; see `validation_report_v1.1_control.txt`.
 - Per-finding verdict: C08/C09/C10 all judged fixed (pending human confirmation); evidence and source / v1.0 / v1.1 summary comparison in `v1.1_control_review_v1.0.md`; error log C08/C09/C10 updated and C14 added.
 - Not covered: C03–C07 (tuning set) unverified; C11 conversation history still unprovable; whether the v1.1 prompt was truly used and whether the conversation was fresh cannot be proven from the file itself.
-- Model/date: uses the tester's back-filled GPT-6 Luna; the control file was saved 2026-12-18 08:58 (file timestamp).
+- Model/date: uses the tester's corrected model (ChatGPT default model, free version); the control file was saved 2026-12-18 08:58 (file timestamp).
 
 ## Anglicization pass (2026-12-18)
 
 At the tester's request, all remaining Chinese text in the M6 package was translated to English: the `theme_title_zh` values in the three raw outputs, string literals and demo data in the validator, all documentation and records. Schema field names (including `theme_title_zh`) are retained for compatibility with the prompt, validator and M1/M5 interfaces. The validator's logic is unchanged; all three validation reports were regenerated with warnings NONE and identical structural results. No test conclusion was reinterpreted, and the prior Chinese version is preserved in GitHub history. See error-log C15.
 
+## Correction note (2026-12-18)
+
+At the tester's clarification on 2026-12-18, two post-hoc record values were corrected. This note makes the correction auditable; it changes no output JSON, prompt, validator or dataset.
+
+- **Model value:** the earlier back-filled value "GPT-6 Luna" was incorrect. The model actually used for both v1.0 rounds and the v1.1 control run is **ChatGPT default model (free version)**. All occurrences in this package were updated on 2026-12-18; see error-log C17.
+- **Screenshot "yesterday" label:** the tester confirmed that the relative timestamp "yesterday" shown in the two v1.0 screenshots refers to **2026-12-17**, consistent with the recorded test date. The frames still show no absolute date and no model selector (see limits above and `evidence/M6/README.md`).
+
+Both values remain tester statements (post-hoc), not facts captured at run time or proven by screenshots; no test conclusion was reinterpreted.
+
 ## To be completed by the tester
 
-1. ~~Two-round test date and model~~: back-filled by the tester 2026-12-17 (date 2026-12-17, model GPT-6 Luna), in this table and section 1 of `M6_test_summary_v1.0.md`.
+1. ~~Two-round test date and model~~: date 2026-12-17 back-filled by the tester; model = ChatGPT default model (free version), corrected by the tester 2026-12-18. Recorded in this table and section 1 of `M6_test_summary_v1.0.md`.
 2. Confirmation of whether the blind test used a fresh conversation (still outstanding), including for the v1.1 control run. The blind screenshot shows a clean input but not the conversation-start state; a fresh-conversation frame is still needed for C11.
 3. If `latency_ms` is needed, fill in run duration; if not captured, leave blank.
