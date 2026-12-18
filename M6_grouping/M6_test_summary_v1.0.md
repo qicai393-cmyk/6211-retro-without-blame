@@ -71,14 +71,15 @@ At the tester's clarification, the model value was corrected from "GPT-6 Luna" t
 1. Fill the remaining [to be filled] field: whether the blind test ran in a fresh conversation (date and model already filled).
 2. Review raw outputs item by item and finalise `retest_status` for C01–C12; C13 is closed; C08/C09/C10 were fixed in the v1.1 control run and are pending human confirmation (C14); C15 records the full anglicization; C17 records the 2026-12-18 model/date correction.
 3. Formal v1.1 validation is still required: run v1.1 on tuning set FB01–FB15 to verify C03–C07, and use a fresh blind set in a fresh conversation. Until then v1.1 stays DRAFT.
-4. Three screenshots were archived 2026-12-18 (section 10); a fresh-conversation frame and a frame showing the model selector are still missing.
+4. Four screenshots were archived by 2026-12-18 (section 10), including a blind conversation-start frame that substantially addresses C11; a legible model-selector frame and an absolute-date frame are still missing.
 
 ## 10. Screenshot evidence, 2026-12-18
 
-Three AI-conversation screenshots are archived in `evidence/M6/` (hashes and full limits in that directory's README and in `test_run_metadata_v1.0.md`):
+Four AI-conversation screenshots are archived in `evidence/M6/` (hashes and full limits in that directory's README and in `test_run_metadata_v1.0.md`):
 
 - Tuning round: `M6_tuning_run_v1.0_FB01_FB15.png` — prompt v1.0 + FB01–FB15, model answer visible.
 - Blind round: `M6_blind_run_v1.0_FB16_FB21.png` — v1.0 prompt + only FB16–FB21, answer visible; input shows no tuning material.
 - v1.1 control run: `M6_v1.1_control_run_FB16_FB21.png` — directly confirms `prompt_grouping_v1.1.txt` was used with FB16–FB21 (C14).
+- Blind conversation start (added 2026-12-18): `M6_blind_run_v1.0_conversation_start_FB16_FB21.png` — scrolled to the conversation top, showing the blind input as the first message with no tuning context above; substantially evidences C11 freshness.
 
-These confirm which prompt, dataset and answer belong to each round, but **do not confirm** the model name (no selector in frame) or a fresh conversation for the blind round (C11 remains open). The tester confirmed 2026-12-18 that "yesterday" in the two v1.0 frames means 2026-12-17, but the frames still show no absolute date. Screenshots are preserved unedited; the Chinese titles visible in the two v1.0 frames are the original pre-anglicization strings.
+These confirm which prompt, dataset and answer belong to each round, and the conversation-start frame shows the blind input as the first message (C11 substantially evidenced, final confirmation still human). They **do not confirm** the model name (no selector in frame). The tester confirmed 2026-12-18 that "yesterday" means 2026-12-17, but no frame shows an absolute date. The two blind frames carry different relative times (13:38 in the new frame vs 15:56 recorded for the earlier one); tester to confirm one run or two. Screenshots are preserved unedited; the Chinese titles visible in the v1.0 frames are the original pre-anglicization strings.

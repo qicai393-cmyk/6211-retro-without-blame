@@ -26,7 +26,7 @@ Files updated (2026-12-17):
 Files added (2026-12-17):
 - `test_run_metadata_v1.0.md`: prompt version, datasets, model (ChatGPT default model, free version) / date (2026-12-17) recorded by the tester, raw-output filenames with SHA-256, blind-output separation and contamination check, and validator re-run summary.
 - `prompt_grouping_v1.1.txt`: DRAFT. Applies the grouped candidate fixes from error-log C03–C10. Used only in the 2026-12-18 non-blind control run on FB16–FB21 (see below), never in a blind validation; v1.0 outputs remain the record of the first run.
-- `evidence/M6/README.md`: screenshot checklist, naming convention, and (from 2026-12-18) the list of three archived screenshots with hashes and evidentiary limits.
+- `evidence/M6/README.md`: screenshot checklist, naming convention, and (by 2026-12-18) the list of four archived screenshots with hashes and evidentiary limits.
 - `M6_M5_interface_v1.0.md`: proposed input/output contract for M6 grouping to be connected by M5.
 
 Added (2026-12-18) — v1.1 CONTROL run, NON-BLIND:
@@ -37,7 +37,7 @@ Added (2026-12-18) — v1.1 CONTROL run, NON-BLIND:
 
 This control run is a regression check, NOT a blind test and NOT proof of generalisation. v1.1 remains DRAFT; a real validation still requires running v1.1 on the tuning set FB01–FB15 and on a NEW blind set in a fresh conversation.
 
-Screenshots (2026-12-18): three AI-conversation screenshots archived in `evidence/M6/` — tuning run (`M6_tuning_run_v1.0_FB01_FB15.png`), blind run (`M6_blind_run_v1.0_FB16_FB21.png`), and v1.1 control run (`M6_v1.1_control_run_FB16_FB21.png`). They confirm prompt/dataset/answer per round and directly confirm v1.1 prompt use in the control run; they do not show the model selector, an absolute date, or a fresh-conversation start, so C11 and model identity remain tester confirmations (error-log C16).
+Screenshots (by 2026-12-18): four AI-conversation screenshots archived in `evidence/M6/` — tuning run (`M6_tuning_run_v1.0_FB01_FB15.png`), blind run (`M6_blind_run_v1.0_FB16_FB21.png`), v1.1 control run (`M6_v1.1_control_run_FB16_FB21.png`), and a blind conversation-start frame (`M6_blind_run_v1.0_conversation_start_FB16_FB21.png`, added 2026-12-18, scrolled to the top showing the blind input as the first message). They confirm prompt/dataset/answer per round, directly confirm v1.1 prompt use in the control run, and substantially evidence C11 (fresh conversation); they do not show the model selector or an absolute date, so model identity and absolute date remain tester confirmations (error-log C11/C16).
 
 - `v1.1_tuning_review_template.md`: BLANK template (not a result) for judging C03–C07 after the tester's v1.1 run on FB01–FB15; includes per-case pass criteria and guardrail re-checks.
 

@@ -42,11 +42,12 @@ Checksums were first computed on 2026-12-17 and recomputed on 2026-12-18 after t
 
 ## Screenshot evidence collected (2026-12-18)
 
-Three AI-conversation screenshots were archived under `evidence/M6/` (see that directory's README for hashes and evidentiary limits):
+Four AI-conversation screenshots were archived under `evidence/M6/` (see that directory's README for hashes and evidentiary limits):
 
 - `M6_tuning_run_v1.0_FB01_FB15.png`: tuning round, 2026-12-17 13:34 (relative time), prompt v1.0 + `feedback_tuning_FB01_FB15.json` + model JSON answer.
 - `M6_blind_run_v1.0_FB16_FB21.png`: blind round, 2026-12-17 15:56 (relative time), v1.0 prompt pasted inline + only `feedback_blind_test_FB16_FB21.json` as data, with the 5-theme answer. The visible input contains no tuning output/labels/expected groupings — input-side evidence that no tuning material was pasted into this round.
 - `M6_v1.1_control_run_FB16_FB21.png`: v1.1 control run, 2026-12-18, uploads `prompt_grouping_v1.1.txt` + `feedback_blind_test_FB16_FB21.json`. This is **direct evidence that the control run actually used the v1.1 prompt** (closing the earlier "was v1.1 truly used" question for C14).
+- `M6_blind_run_v1.0_conversation_start_FB16_FB21.png` (added 2026-12-18): blind round scrolled to the conversation top, "yesterday 13:38", with the `feedback_blind_test_FB16_FB21.json` upload + full v1.0 prompt as the **first message** and the 5-theme answer below (same output as `blind_output_raw.json`). This is fresh-conversation evidence for C11: no tuning context above the blind input. The earlier blind frame was recorded as 15:56; the tester should confirm whether these are two captures of one run or two runs.
 
 Limits, stated explicitly: none of the frames shows the model selector, so screenshots do **not** confirm the model value (ChatGPT default model, free version, remains the tester's post-hoc statement); timestamps are relative, not absolute — the tester confirmed on 2026-12-18 that the "yesterday" label in the two v1.0 frames refers to 2026-12-17, so the relative times 13:34 / 15:56 map to 2026-12-17, but the frames still contain no absolute date; the blind screenshot does not show a fresh/empty conversation start, so C11 (fresh conversation) is still not proven. Chinese titles visible in the first two frames are the original pre-anglicization strings, left unedited to preserve evidence.
 
@@ -79,5 +80,5 @@ Both values remain tester statements (post-hoc), not facts captured at run time 
 ## To be completed by the tester
 
 1. ~~Two-round test date and model~~: date 2026-12-17 back-filled by the tester; model = ChatGPT default model (free version), corrected by the tester 2026-12-18. Recorded in this table and section 1 of `M6_test_summary_v1.0.md`.
-2. Confirmation of whether the blind test used a fresh conversation (still outstanding), including for the v1.1 control run. The blind screenshot shows a clean input but not the conversation-start state; a fresh-conversation frame is still needed for C11.
+2. Confirmation of whether the blind test used a fresh conversation, including for the v1.1 control run. The 2026-12-18 conversation-start blind frame now shows the blind input as the first message (C11 substantially evidenced), but final confirmation is human; a legible model-selector frame and an absolute-date frame are still missing.
 3. If `latency_ms` is needed, fill in run duration; if not captured, leave blank.
