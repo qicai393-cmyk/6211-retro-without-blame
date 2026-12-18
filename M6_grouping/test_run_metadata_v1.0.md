@@ -40,6 +40,16 @@ Checksums were first computed on 2026-12-17 and recomputed on 2026-12-18 after t
 - No tuning-round characteristic content was found: `Missing or unclear setup information`, `coexisting_view_not_adjudicated`, `Staging Environment`, `scope realignment`, or FB15's `Alex` / `12 May` identity strings — none detected.
 - Whether the blind test ran in a fresh conversation, and whether no tuning output/labels/expected groupings were provided, cannot be verified from file content; tester confirmation still required (section 1 of `M6_test_summary_v1.0.md` and error-log C11).
 
+## Screenshot evidence collected (2026-12-18)
+
+Three AI-conversation screenshots were archived under `evidence/M6/` (see that directory's README for hashes and evidentiary limits):
+
+- `M6_tuning_run_v1.0_FB01_FB15.png`: tuning round, 2026-12-17 13:34 (relative time), prompt v1.0 + `feedback_tuning_FB01_FB15.json` + model JSON answer.
+- `M6_blind_run_v1.0_FB16_FB21.png`: blind round, 2026-12-17 15:56 (relative time), v1.0 prompt pasted inline + only `feedback_blind_test_FB16_FB21.json` as data, with the 5-theme answer. The visible input contains no tuning output/labels/expected groupings — input-side evidence that no tuning material was pasted into this round.
+- `M6_v1.1_control_run_FB16_FB21.png`: v1.1 control run, 2026-12-18, uploads `prompt_grouping_v1.1.txt` + `feedback_blind_test_FB16_FB21.json`. This is **direct evidence that the control run actually used the v1.1 prompt** (closing the earlier "was v1.1 truly used" question for C14).
+
+Limits, stated explicitly: none of the frames shows the model selector, so screenshots do **not** confirm the model value GPT-6 Luna (that remains the tester's post-hoc statement); timestamps are relative ("yesterday"), not absolute; the blind screenshot does not show a fresh/empty conversation start, so C11 (fresh conversation) is still not proven. Chinese titles visible in the first two frames are the original pre-anglicization strings, left unedited to preserve evidence.
+
 ## Validator re-run (2026-12-17; files anglicized 2026-12-18)
 
 Called `validate_grouping_v1.0.py` via `run_validation.py`, writing `validation_report_tuning_v1.0.txt` and `validation_report_blind_v1.0.txt`. Both rounds warnings NONE, all structural checks passed; details in error-log C02. On 2026-12-18 the validator's Chinese string literals were translated to English; **logic and behaviour are unchanged**, and all reports were regenerated with identical structural results. The validator checks structure only, not semantic correctness.
@@ -60,5 +70,5 @@ At the tester's request, all remaining Chinese text in the M6 package was transl
 ## To be completed by the tester
 
 1. ~~Two-round test date and model~~: back-filled by the tester 2026-12-17 (date 2026-12-17, model GPT-6 Luna), in this table and section 1 of `M6_test_summary_v1.0.md`.
-2. Confirmation of whether the blind test used a fresh conversation (still outstanding), including for the v1.1 control run.
+2. Confirmation of whether the blind test used a fresh conversation (still outstanding), including for the v1.1 control run. The blind screenshot shows a clean input but not the conversation-start state; a fresh-conversation frame is still needed for C11.
 3. If `latency_ms` is needed, fill in run duration; if not captured, leave blank.

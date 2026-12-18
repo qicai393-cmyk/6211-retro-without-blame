@@ -13,7 +13,7 @@ Status: **draft, pending human review**. The conclusion is "usable as a grouping
 | Validator | run, no warning (`validation_report_tuning_v1.0.txt`) | run, no warning (`validation_report_blind_v1.0.txt`) |
 | Test date | 2026-12-17 (back-filled by tester) | 2026-12-17 (back-filled by tester) |
 | Model / version | GPT-6 Luna (back-filled by tester) | GPT-6 Luna (back-filled by tester) |
-| Fresh conversation | [to be filled] | [to be confirmed by tester] |
+| Fresh conversation | [to be filled] | [to be confirmed by tester] — screenshot shows clean input (no tuning material pasted) but not the conversation-start state; see section 9 |
 | Raw-output file | `tuning_output_raw.json` | `blind_output_raw.json` (saved separately, not merged with tuning output) |
 
 ## 2. Tuning findings (FB01–FB15)
@@ -56,7 +56,7 @@ Status: **draft, pending human review**. The conclusion is "usable as a grouping
 
 - The tester re-ran the already-used blind set FB16–FB21 with the v1.1 prompt, saving the output as `blind_output_v1.1_control.json`; the v1.0 `blind_output_raw.json` was preserved.
 - Structural check: warnings NONE, 5 themes, 6 IDs each once. Semantically, C08 (FB20 amplified summary), C09 (FB16/17 timing/causality) and C10 (FB19 wording) are all judged **fixed**, with per-item evidence in `v1.1_control_review_v1.0.md`.
-- **Important limit:** this is a control/regression test, **not a blind test**, and is not evidence of v1.1 generalisation. C03–C07 (tuning set) were not verified; whether the v1.1 prompt was actually used and whether the conversation was fresh need tester confirmation. v1.1 remains DRAFT and must not be submitted as a validated version. Formal validation requires running v1.1 on tuning set FB01–FB15 and on a fresh blind set.
+- **Important limit:** this is a control/regression test, **not a blind test**, and is not evidence of v1.1 generalisation. C03–C07 (tuning set) were not verified; use of the v1.1 prompt is confirmed by screenshot (section 9), but whether the conversation was fresh remains unproven. v1.1 remains DRAFT and must not be submitted as a validated version. Formal validation requires running v1.1 on tuning set FB01–FB15 and on a fresh blind set.
 
 ## 7. Anglicization, 2026-12-18
 
@@ -67,3 +67,14 @@ At the tester's request, all remaining Chinese text in the M6 package was transl
 1. Fill the remaining [to be filled] field: whether the blind test ran in a fresh conversation (date and model already filled).
 2. Review raw outputs item by item and finalise `retest_status` for C01–C12; C13 is closed; C08/C09/C10 were fixed in the v1.1 control run and are pending human confirmation (C14); C15 records the full anglicization.
 3. Formal v1.1 validation is still required: run v1.1 on tuning set FB01–FB15 to verify C03–C07, and use a fresh blind set in a fresh conversation. Until then v1.1 stays DRAFT.
+4. Three screenshots were archived 2026-12-18 (section 9); a fresh-conversation frame and a frame showing the model selector are still missing.
+
+## 9. Screenshot evidence, 2026-12-18
+
+Three AI-conversation screenshots are archived in `evidence/M6/` (hashes and full limits in that directory's README and in `test_run_metadata_v1.0.md`):
+
+- Tuning round: `M6_tuning_run_v1.0_FB01_FB15.png` — prompt v1.0 + FB01–FB15, model answer visible.
+- Blind round: `M6_blind_run_v1.0_FB16_FB21.png` — v1.0 prompt + only FB16–FB21, answer visible; input shows no tuning material.
+- v1.1 control run: `M6_v1.1_control_run_FB16_FB21.png` — directly confirms `prompt_grouping_v1.1.txt` was used with FB16–FB21 (C14).
+
+These confirm which prompt, dataset and answer belong to each round, but **do not confirm** the model name (no selector in frame), an absolute date (timestamps are relative "yesterday"), or a fresh conversation for the blind round (C11 remains open). Screenshots are preserved unedited; the Chinese titles visible in the two v1.0 frames are the original pre-anglicization strings.

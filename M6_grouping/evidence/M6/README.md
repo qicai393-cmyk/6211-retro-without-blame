@@ -1,31 +1,37 @@
-# M6 AI Conversation Screenshot Checklist
+# M6 AI Conversation Screenshot Evidence
 
-Purpose: the division of labour requires "each role saves key AI-conversation screenshots" and submits them as "AI use evidence". This directory holds only screenshots and this note; raw outputs stay in the package root.
+Purpose: the division of labour requires each role to save key AI-conversation screenshots and submit them as "AI use evidence". This directory holds only screenshots and this note; raw JSON outputs stay in the package root.
 
-## Required screenshots (at least 3)
+Status (2026-12-18): **three screenshots collected and archived** (see table). The remaining item — an explicit "new conversation" proof showing the model selector and an absolute date/time — is still outstanding (section "Still missing" below).
 
-| File name | Screenshot content | What it proves |
-|---|---|---|
-| `M6_tuning_input_v1.0.png` | Start of the tuning round: the conversation input showing `prompt_grouping_v1.0.txt` + `feedback_tuning_FB01_FB15.json`, with model name/version and timestamp visible | Which prompt, dataset and model were used |
-| `M6_tuning_output_v1.0.png` | The model's JSON answer in the same conversation (corresponding to `tuning_output_raw.json`) | The raw output was indeed produced by that model and was not rewritten |
-| `M6_blind_fresh_conversation.png` | Start of the blind conversation: a fresh conversation given only the same prompt + `feedback_blind_test_FB16_FB21.json`, with no tuning output/labels/expected groupings visible, and model name/version and timestamp visible | The blind test ran in a fresh conversation with no tuning material mixed in (error-log C11) |
+## Collected screenshots
 
-## Recommended additions (if possible)
+| File name | Content shown | What it evidences | Limits |
+|---|---|---|---|
+| `M6_tuning_run_v1.0_FB01_FB15.png` | Tuning round, 2026-12-17 13:34 (relative timestamp "yesterday"): uploads `prompt_grouping_v1.0.txt` + `feedback_tuning_FB01_FB15.json`, instruction "return only the JSON the prompt specifies"; the model's JSON answer with 7 themes is visible below | Tuning round used prompt v1.0 with dataset FB01–FB15; the saved `tuning_output_raw.json` corresponds to a real model answer | Model name/version not legible in frame; timestamp relative ("yesterday"), no absolute date; screenshot predates the 2026-12-18 anglicization so title values shown are the original Chinese strings |
+| `M6_blind_run_v1.0_FB16_FB21.png` | Blind round, 2026-12-17 15:56 (relative timestamp): upload `feedback_blind_test_FB16_FB21.json` + the full v1.0 prompt pasted inline (blue block, "M6 GROUPING TASK — VERSION 1.0"), followed by the 5-theme JSON answer | Blind round used the v1.0 prompt with dataset FB16–FB21 only; no tuning output, labels or expected groupings appear in the visible input, supporting that no tuning material was pasted into this round | Does not show a fresh/empty conversation start or the model selector, so it cannot by itself prove the conversation was new (error-log C11); model name/version not legible |
+| `M6_v1.1_control_run_FB16_FB21.png` | v1.1 control run, 2026-12-18: uploads `prompt_grouping_v1.1.txt` + `feedback_blind_test_FB16_FB21.json`, instruction "using prompt to run test, output json form", followed by the 5-theme JSON answer | **Direct evidence that the v1.1 control run actually used `prompt_grouping_v1.1.txt`** with the blind dataset; output corresponds to `blind_output_v1.1_control.json` (C14). Non-blind by nature. | No model selector / absolute date in frame; non-blind run, so not valid as a blind test or generalisation evidence |
 
-- `M6_blind_output_v1.0.png`: the blind model answer, corresponding to `blind_output_raw.json`.
-- `M6_validator_run_2026-12-17.png`: terminal output of running `run_validation.py`, corresponding to the two validation reports and C02.
-- After the v1.1 retest: repeat the naming above with the version segment changed to `v1.1`, and prepare a NEW blind set (do not reuse FB16–FB21).
+Archive file names map to the tester's originals as follows (originals were renamed on archive to a consistent English convention):
+- `M6_tuning_run_v1.0_FB01_FB15.png` ← original "v1.0 prompt test FB1-15"
+- `M6_blind_run_v1.0_FB16_FB21.png` ← original "BLIND TEST"
+- `M6_v1.1_control_run_FB16_FB21.png` ← original "v1.1 run FB16-21"
 
-## Screenshot notes
+SHA-256 of the archived screenshots (provider-original bytes, no resave):
+- `M6_tuning_run_v1.0_FB01_FB15.png`: `f97c0a8aab99cbb25d3e2a9eb88b10b1c779a50aa8e4633c9176ecd8dcd3fe16`
+- `M6_blind_run_v1.0_FB16_FB21.png`: `818da75f1a40859fdbafda7eb4ae5a7c09bee8dd8dde2e0e74a14b219f0bdebf`
+- `M6_v1.1_control_run_FB16_FB21.png`: `5bb1f2b5dceb79757a74210884b972286157a4ea55e7021fd0ea133179a678da`
 
-1. The model name/version and date/time must be legible in the screenshot; this is the only reliable source for the fields currently marked [to be filled] in `test_run_metadata_v1.0.md`.
-2. The conversation-start screenshot must show the complete input, not just the answer, otherwise it cannot prove the blind test had no tuning material.
-3. Use the file names in the table above; input and output of the same round share the same version segment for paired verification.
-4. The directory is currently empty: the screenshots listed above have not been collected and cannot be claimed as saved.
+## Still missing
 
-## Mapping to the metadata file
+1. **Fresh-conversation proof for the blind round (C11).** A screenshot showing the start of a new/empty conversation before the blind input is pasted, so the facilitator can see there was no prior tuning context. The current blind screenshot shows a clean input but not the conversation state.
+2. **Model name/version evidence.** None of the three frames shows the model selector clearly. The value recorded elsewhere (GPT-6 Luna) is the tester's post-hoc statement, not something the screenshots confirm. A frame including the model selector label would close this gap.
+3. **Absolute date/time.** The two 2026-12-17 frames show only "yesterday 13:34 / 15:56". A frame with an absolute timestamp would tie the runs to the recorded date.
 
-Once screenshots are available, fill the model/version and date into:
-- `../test_run_metadata_v1.0.md` (two-round basic information)
-- section 1 of `../M6_test_summary_v1.0.md`
-- `../error_log_v1.0.csv` C11 (whether the blind test used a fresh conversation) and C12 (missing run metadata)
+Optional further evidence: terminal output of `run_validation.py`, and — after formal v1.1 validation — a repeat of this set with a NEW blind set (FB22+, not FB16–FB21).
+
+## Notes
+
+1. Screenshots are preserved as provided (no crop/resave) so they remain fair evidence; the archived files are byte-identical to the tester's originals (hashes above).
+2. The Chinese titles visible inside screenshot 1/2 are the original pre-anglicization strings. They are left untouched: editing a screenshot would destroy its evidentiary value. The anglicization (C15) applies to the JSON files, not to historical screenshots.
+3. Screenshots cannot by themselves prove conversation freshness or model identity; those remain tester confirmations (error-log C11/C12, `M6_test_summary_v1.0.md` section 1, `test_run_metadata_v1.0.md`).

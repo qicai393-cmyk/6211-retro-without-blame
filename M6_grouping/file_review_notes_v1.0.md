@@ -36,9 +36,9 @@ Review point: saved as a separate file from the tuning output; the 2026-12-17 ch
 
 ## III. Test records and review results
 
-### 8. `error_log_v1.0.csv` — Error log (14 cases)
-What it says: 11 columns per row: case_id, dataset, prompt version, latency, error type, involved IDs, warning, source-vs-output issue, root cause, fix, retest status. C01 overall compliance; C02 validator structural re-run; C03 FB08 summary too strong; C04 FB15 label/wording disputed; C05 identical records merged; C06 title too narrow; C07 sub-point omits impact (informational); C08 FB20 "lacked" amplification; C09 FB16/17 timing/causality too strong; C10 FB19 wording rewrite; C11 blind source to confirm; C12 run metadata missing; C13 FB11 tag review (conclusion: keep `factual_observation`); C14 v1.1 control run on FB16–FB21 (non-blind).
-Review points: C02 is `validator_rerun_pass_structural_human_review_pending`; C03 has a pointer to C13; C13 is `reviewed_closed_no_change`; C08/C09/C10 are updated to `fixed_in_v1.1_control_nonblind_human_review_pending` (fixed in control run, pending human confirmation); C14 is `control_run_done_nonblind_fixes_observed_human_review_pending`. The `factual_observation` spelling in C13 matches the annotation guide; no typo.
+### 8. `error_log_v1.0.csv` — Error log (16 cases)
+What it says: 11 columns per row: case_id, dataset, prompt version, latency, error type, involved IDs, warning, source-vs-output issue, root cause, fix, retest status. C01 overall compliance; C02 validator structural re-run; C03 FB08 summary too strong; C04 FB15 label/wording disputed; C05 identical records merged; C06 title too narrow; C07 sub-point omits impact (informational); C08 FB20 "lacked" amplification; C09 FB16/17 timing/causality too strong; C10 FB19 wording rewrite; C11 blind source to confirm; C12 run metadata missing; C13 FB11 tag review (conclusion: keep `factual_observation`); C14 v1.1 control run on FB16–FB21 (non-blind); C15 full anglicization; C16 screenshot evidence archived 2026-12-18.
+Review points: C02 is `validator_rerun_pass_structural_human_review_pending`; C03 has a pointer to C13; C13 is `reviewed_closed_no_change`; C08/C09/C10 are updated to `fixed_in_v1.1_control_nonblind_human_review_pending` (fixed in control run, pending human confirmation); C14 is `control_run_done_nonblind_v1.1_use_screenshot_confirmed_human_review_pending` (v1.1 use now screenshot-confirmed); C11 is `pending_human_review_input_clean_screenshot_conversation_unproven`; C16 is `evidence_archived_partial_freshness_modeldate_unproven_human_review_pending`. The `factual_observation` spelling in C13 matches the annotation guide; no typo.
 
 ### 9. `M6_test_summary_v1.0.md` — One-page summary
 What it says: seven sections. Section 1 comparison table for both rounds (dataset, prompt, raw output, theme counts 7/5, validator no warning; date 2026-12-17 and model GPT-6 Luna back-filled by the tester, fresh-conversation status still 【to be filled】) plus added rows for raw-output files, prompt version, dataset, model; section 2 tuning findings; section 3 blind findings; section 4 conclusions and limits (small sample, synthetic data, one run only, semantic review not human-confirmed item by item, etc.); section 5 2026-12-17 review update; section 6 v1.1 non-blind control run; section 7 handoff to-dos.
@@ -66,9 +66,9 @@ Review point: it does not modify raw outputs; it only re-runs and overwrites the
 What it says: based on the full v1.0 text, adds four rules: (1) summary restates only the source, no strengthened wording or added causality (covers C03/C08/C09/C10); (2) identical wording from different IDs keeps both and is labelled as multiple reports (C05); (3) title covers every sub-point and keeps source terms such as "test" (C06); (4) a directly stated event with missing cause keeps a factual tag and the summary implies no causality (C04). The file header marks it "DRAFT — NOT YET TESTED" and requires a new blind set for retesting, not a reuse of FB16–FB21.
 Review point: not a test result; v1.1 has only a non-blind control run on FB16–FB21, never a blind validation. FB11 is explicitly unchanged, consistent with C13.
 
-### 15. `evidence/M6/README.md` — Screenshot checklist
-What it says: requires at least three screenshots (tuning input, tuning output, blind fresh-conversation start), gives a naming convention, screenshot notes, and the mapping to metadata files, and states clearly that the directory is currently empty and no screenshots have been collected.
-Review point: a to-do list, not completed evidence.
+### 15. `evidence/M6/README.md` — Screenshot evidence and checklist
+What it says: lists the three screenshots collected 2026-12-18 with their filenames, content, hashes and evidentiary limits; maps them to the tester's original filenames; and lists what is still missing (fresh-conversation frame, model-selector frame, absolute timestamp). Also records the screenshot notes and metadata mapping.
+Review point: three screenshots are now archived (previous version of this file said the directory was empty). The v1.1 control frame directly confirms v1.1 prompt use (C14); a fresh conversation (C11) and model identity are still unproven by images.
 
 ### 16. `M6_M5_interface_v1.0.md` — M6→M5 interface draft
 What it says: responsibility boundary (M6 supplies prompt/structure/validator/evidence, M5 handles read-save/AI calls/web integration); input contract (prompt_version + feedback_items); output contract (themes JSON field constraints); validation contract (call `validate_and_repair_grouping`, show warnings to the facilitator); status convention (always pending, confirmed by M4); four questions for M5.
@@ -81,7 +81,7 @@ What it says: per-file purpose and review points.
 
 ### 18. `blind_output_v1.1_control.json` — v1.1 control output
 What it says: the tester re-ran the already-consumed blind set FB16–FB21 with `prompt_grouping_v1.1.txt`; 5 themes, 6 IDs each once, all pending.
-Review point: an independent new file; v1.0's `blind_output_raw.json` was not overwritten. It is a regression control, NOT a blind test, and cannot serve as v1.1 blind-test evidence. Whether v1.1 was truly used and whether the conversation was fresh cannot be proven from the file itself.
+Review point: an independent new file; v1.0's `blind_output_raw.json` was not overwritten. It is a regression control, NOT a blind test, and cannot serve as v1.1 blind-test evidence. Use of the v1.1 prompt is now confirmed by screenshot `evidence/M6/M6_v1.1_control_run_FB16_FB21.png` (2026-12-18); conversation freshness remains unproven.
 
 ### 19. `validation_report_v1.1_control.txt` — Control-round validation report
 What it says: validator output (warnings NONE, 5 themes with source comparison, M1 dropdown preview) plus extra structural checks (each ID exactly once, all pending, sub_point ID subset, title word counts [3,4,3,3,3], no identity-string/tuning-marker contamination).
@@ -91,12 +91,20 @@ Review point: structural only; the report header clearly marks NON-BLIND.
 What it says: source / v1.0 / v1.1 summary comparison and fix verdicts for C08 (FB20 summary amplification), C09 (FB16/17 timing/causality), C10 (FB19 wording rewrite) — all judged "fixed, pending human confirmation"; lists uncovered items (C03–C07, C11) and conclusion limits.
 Review point: the verdict is an AI-drafted semantic comparison; final confirmation is human. It explicitly states this is not a blind test and is not generalisation evidence.
 
+### 21. `evidence/M6/*.png` — Three archived AI-conversation screenshots (2026-12-18)
+What it says: three provider-original screenshots (hashes in `evidence/M6/README.md`), unedited: `M6_tuning_run_v1.0_FB01_FB15.png` (tuning, 2026-12-17 13:34 relative time, v1.0 prompt + FB01–FB15 + 7-theme answer); `M6_blind_run_v1.0_FB16_FB21.png` (blind, 2026-12-17 15:56 relative, v1.0 prompt + only FB16–FB21 + 5-theme answer, no tuning material in input); `M6_v1.1_control_run_FB16_FB21.png` (v1.1 control, 2026-12-18, `prompt_grouping_v1.1.txt` + FB16–FB21 + 5-theme answer).
+Review point: they confirm prompt/dataset/answer per round and directly confirm v1.1 prompt use (C14), but none shows the model selector, an absolute date, or a fresh conversation start; C11 and model identity remain tester confirmations (C16). Chinese titles in the two v1.0 frames are original pre-anglicization strings, left unedited.
+
+### 22. `v1.1_tuning_review_template.md` — Blank C03–C07 verdict template
+What it says: an unfilled template for the v1.1 run on FB01–FB15; run record fields, structural-check checklist, a per-case table with v1.0 problem / pass criterion / observed / verdict for C03–C07, guardrail re-checks (FB11, FB13/FB14, FB07/08/12, FB15 identity), and steps to update records and push.
+Review point: explicitly a TEMPLATE with all verdict cells empty — not a test result. Use it after the tester finishes the current v1.1 tuning run.
+
 ## VI. Items that must be confirmed by a human (cannot be proven from files)
 
 1. Test date and model: back-filled by the tester on 2026-12-17 (date 2026-12-17, model GPT-6 Luna) into `test_run_metadata_v1.0.md` and section 1 of `M6_test_summary_v1.0.md`; this is a post-hoc note, not a record captured at run time.
 2. Whether the blind test ran in a fresh conversation: file-content checks can only prove the output file is independent and uncontaminated, not the conversation history (C11). The v1.1 control run has the same limitation.
 3. `retest_status` for C01, C03–C07, C11, C12 is still `pending_human_review` / `not_run` and must be finalised by the user after checking the raw output; C08/C09/C10 are fixed in the v1.1 control run and pending human confirmation; C14 records that control run.
-4. Screenshots have not been collected; `evidence/M6/` currently contains only the instruction file. Whether the v1.1 prompt was truly used and whether the conversation was fresh also need screenshot/conversation evidence.
+4. Three screenshots were collected and archived 2026-12-18 in `evidence/M6/` (tuning run, blind run, v1.1 control run). They confirm prompt/dataset/answer per round and directly confirm v1.1 prompt use (C14), but none shows the model selector, an absolute date, or a fresh/empty conversation start; C11 and model identity remain tester confirmations. A fresh-conversation frame and a model-selector frame are still needed.
 5. v1.1 is still a draft: only a non-blind control run on FB16–FB21 has been done (fixes for C08/C09/C10 are visible); no tuning-set validation and no fresh blind-set validation. It must not be submitted as a validated version.
 
 ## VII. Anglicization note (2026-12-18)

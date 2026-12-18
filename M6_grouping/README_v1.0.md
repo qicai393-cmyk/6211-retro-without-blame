@@ -26,7 +26,7 @@ Files updated (2026-12-17):
 Files added (2026-12-17):
 - `test_run_metadata_v1.0.md`: prompt version, datasets, model (GPT-6 Luna) / date (2026-12-17) back-filled by the tester, raw-output filenames with SHA-256, blind-output separation and contamination check, and validator re-run summary.
 - `prompt_grouping_v1.1.txt`: DRAFT. Applies the grouped candidate fixes from error-log C03–C10. Used only in the 2026-12-18 non-blind control run on FB16–FB21 (see below), never in a blind validation; v1.0 outputs remain the record of the first run.
-- `evidence/M6/README.md`: checklist and naming convention for key AI-conversation screenshots.
+- `evidence/M6/README.md`: screenshot checklist, naming convention, and (from 2026-12-18) the list of three archived screenshots with hashes and evidentiary limits.
 - `M6_M5_interface_v1.0.md`: proposed input/output contract for M6 grouping to be connected by M5.
 
 Added (2026-12-18) — v1.1 CONTROL run, NON-BLIND:
@@ -36,6 +36,10 @@ Added (2026-12-18) — v1.1 CONTROL run, NON-BLIND:
 - `error_log_v1.0.csv`: C08/C09/C10 retest status updated; C14 added for the control run.
 
 This control run is a regression check, NOT a blind test and NOT proof of generalisation. v1.1 remains DRAFT; a real validation still requires running v1.1 on the tuning set FB01–FB15 and on a NEW blind set in a fresh conversation.
+
+Screenshots (2026-12-18): three AI-conversation screenshots archived in `evidence/M6/` — tuning run (`M6_tuning_run_v1.0_FB01_FB15.png`), blind run (`M6_blind_run_v1.0_FB16_FB21.png`), and v1.1 control run (`M6_v1.1_control_run_FB16_FB21.png`). They confirm prompt/dataset/answer per round and directly confirm v1.1 prompt use in the control run; they do not show the model selector, an absolute date, or a fresh-conversation start, so C11 and model identity remain tester confirmations (error-log C16).
+
+- `v1.1_tuning_review_template.md`: BLANK template (not a result) for judging C03–C07 after the tester's v1.1 run on FB01–FB15; includes per-case pass criteria and guardrail re-checks.
 
 Anglicization (2026-12-18): at the tester's request, the whole package was made English-only. The Chinese `theme_title_zh` values in the three raw outputs were replaced with matching English titles, Chinese string literals in `validate_grouping_v1.0.py` (logic unchanged) were translated, all documentation was translated, and the Chinese-named review-notes file was renamed `file_review_notes_v1.0.md`. All three validation reports were regenerated from the anglicized files with identical structural results; all affected SHA-256 values were recomputed (see `test_run_metadata_v1.0.md`). The original Chinese-language version remains in GitHub commit history; see error-log C15.
 
