@@ -37,13 +37,15 @@
 - 未覆盖：C03–C07（调优集）未验证；C11 对话历史仍不可证；是否确用 v1.1 prompt、是否全新对话无法从文件本身证明。
 - 模型/日期：沿用测试者补填的 GPT-6 Luna；对照文件由测试者于 2026-12-18 08:58（文件时间戳）保存。
 
-新增文件 SHA-256：
+新增文件 SHA-256（本地原始字节，含 CRLF 行尾）：
 
-| 文件 | SHA-256 |
-|---|---|
-| `blind_output_v1.1_control.json` | `565e5c67fd395b34f477cd8910c6d0fe0b3fa03e92925263c86f71c41e3f1217` |
-| `validation_report_v1.1_control.txt` | `000330302714713298ea35c9e8a694398c845848e9bf0ce3dc3b24b14f1d7f66` |
-| `v1.1_control_review_v1.0.md` | `bbf16468b97cb932f6fddfe602a1321bb3ef68b5426e382ac539adb6b588c4f0` |
+| 文件 | SHA-256（本地原始） | SHA-256（LF 归一化，等于 GitHub 副本） |
+|---|---|---|
+| `blind_output_v1.1_control.json` | `565e5c67fd395b34f477cd8910c6d0fe0b3fa03e92925263c86f71c41e3f1217` | `81926b55405a4507d93f9e4403eef08794c48ffb022dfbc440d34c84fdb7ffe0` |
+| `validation_report_v1.1_control.txt` | `000330302714713298ea35c9e8a694398c845848e9bf0ce3dc3b24b14f1d7f66` | 见 GitHub 副本（git 提交时按 LF 归一化） |
+| `v1.1_control_review_v1.0.md` | `bbf16468b97cb932f6fddfe602a1321bb3ef68b5426e382ac539adb6b588c4f0` | 见 GitHub 副本（git 提交时按 LF 归一化） |
+
+说明：git 在提交时把 CRLF 归一化为 LF，因此 GitHub 上文本文件按原始字节算的 SHA-256 会与上表“本地原始”列不同；已核对 `blind_output_v1.1_control.json` 的 LF 归一化哈希与 GitHub 副本一致，内容无差异。上面“两轮基本信息”表的 7 个校验值同为本地原始字节，核验 GitHub 副本时请按 LF 归一化后比对。
 
 ## 盲测原始输出独立性与污染检查（2026-12-17）
 
