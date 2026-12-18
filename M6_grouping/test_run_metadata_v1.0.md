@@ -28,6 +28,23 @@
 
 校验值于 2026-12-17 对当前归档文件计算，用于确认后续文件未被改动。
 
+## v1.1 对照测试（2026-12-18，非盲测）
+
+- 测试者用 `prompt_grouping_v1.1.txt` 在已消费的盲测集 FB16–FB21 上重跑，输出另存 `blind_output_v1.1_control.json`；v1.0 的 `blind_output_raw.json` 原样保留、未覆盖。
+- 性质：**对照/回归测试，非盲测**。FB16–FB21 已被 v1.0 用于发现 C08/C09/C10，v1.1 规则依这三条而改；复用只能验证修复是否体现，不能证明泛化或充当盲测证据。
+- 结构校验：warnings=NONE，6 个 ID 各一次、全 pending、sub_point ID 子集、标题词数 `[3,4,3,3,3]`、无身份串/调优 ID/调优特征语句混入；详见 `validation_report_v1.1_control.txt`。
+- 逐条判定：C08/C09/C10 均判定已修复（待人工确认），证据与原文/两版摘要对照见 `v1.1_control_review_v1.0.md`；error log 对应 C08/C09/C10 状态更新与新增 C14。
+- 未覆盖：C03–C07（调优集）未验证；C11 对话历史仍不可证；是否确用 v1.1 prompt、是否全新对话无法从文件本身证明。
+- 模型/日期：沿用测试者补填的 GPT-6 Luna；对照文件由测试者于 2026-12-18 08:58（文件时间戳）保存。
+
+新增文件 SHA-256：
+
+| 文件 | SHA-256 |
+|---|---|
+| `blind_output_v1.1_control.json` | `565e5c67fd395b34f477cd8910c6d0fe0b3fa03e92925263c86f71c41e3f1217` |
+| `validation_report_v1.1_control.txt` | `000330302714713298ea35c9e8a694398c845848e9bf0ce3dc3b24b14f1d7f66` |
+| `v1.1_control_review_v1.0.md` | `bbf16468b97cb932f6fddfe602a1321bb3ef68b5426e382ac539adb6b588c4f0` |
+
 ## 盲测原始输出独立性与污染检查（2026-12-17）
 
 - `blind_output_raw.json` 为单独文件，与 `tuning_output_raw.json` 分开保存。

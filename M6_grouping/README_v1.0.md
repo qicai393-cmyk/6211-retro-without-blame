@@ -25,13 +25,21 @@ Files updated (2026-12-17):
 
 Files added (2026-12-17):
 - `test_run_metadata_v1.0.md`: prompt version, datasets, model (GPT-6 Luna) / date (2026-12-17) back-filled by the tester, raw-output filenames with SHA-256, blind-output separation and contamination check, and validator re-run summary.
-- `prompt_grouping_v1.1.txt`: DRAFT only. Applies the grouped candidate fixes from error-log C03–C10. Not yet used in any test run; v1.0 outputs must remain the record of the first run.
+- `prompt_grouping_v1.1.txt`: DRAFT. Applies the grouped candidate fixes from error-log C03–C10. Used only in the 2026-12-18 non-blind control run on FB16–FB21 (see below), never in a blind validation; v1.0 outputs remain the record of the first run.
 - `evidence/M6/README.md`: checklist and naming convention for key AI-conversation screenshots.
 - `M6_M5_interface_v1.0.md`: proposed input/output contract for M6 grouping to be connected by M5.
 
-Unchanged: `prompt_grouping_v1.0.txt`, `annotation_guide_v1.0.md`, `validate_grouping_v1.0.py`, both input datasets, `tuning_output_raw.json`, `blind_output_raw.json`. v1.1 is a draft for the next run only; no v1.1 result is claimed, and no retest has been performed.
+Added (2026-12-18) — v1.1 CONTROL run, NON-BLIND:
+- `blind_output_v1.1_control.json`: tester re-ran the already-consumed blind set FB16–FB21 with prompt v1.1. Saved as a separate file; `blind_output_raw.json` (v1.0) was NOT overwritten.
+- `validation_report_v1.1_control.txt`: structural validator result (warnings NONE, 5 themes, 6 IDs once each, no contamination).
+- `v1.1_control_review_v1.0.md`: per-finding verdict on C08/C09/C10 (all three fixed in the control run, pending human confirmation) plus scope limits.
+- `error_log_v1.0.csv`: C08/C09/C10 retest status updated; C14 added for the control run.
+
+This control run is a regression check, NOT a blind test and NOT proof of generalisation. v1.1 remains DRAFT; a real validation still requires running v1.1 on the tuning set FB01–FB15 and on a NEW blind set in a fresh conversation.
+
+Unchanged: `prompt_grouping_v1.0.txt`, `annotation_guide_v1.0.md`, `validate_grouping_v1.0.py`, both input datasets, `tuning_output_raw.json`, `blind_output_raw.json` (v1.0 originals preserved).
 
 ## Handoff
 - `M6_test_summary_v1.0.md`: one-page summary of both rounds, limits and open items. Test date (2026-12-17) and model (GPT-6 Luna) were back-filled by the tester; the fresh-conversation confirmation remains 【待填】.
 - `error_log_v1.0.csv` also has C12 for the missing run metadata and C13 for the closed FB11 tag review.
-- `test_run_metadata_v1.0.md`: fill in model/version, dates and fresh-conversation confirmation before final handoff. The blind raw output is saved separately and showed no tuning-material contamination in the 2026-12-17 file check; conversation-level confirmation is still the tester's responsibility.
+- `test_run_metadata_v1.0.md`: model (GPT-6 Luna) and date (2026-12-17) back-filled; fresh-conversation confirmation still to be provided by the tester before final handoff. The blind raw output is saved separately and showed no tuning-material contamination in the 2026-12-17 file check; conversation-level confirmation is still the tester's responsibility.
