@@ -8,15 +8,15 @@ All feedback records in this package are synthetic. The tuning set is FB01–FB1
 3. Review the output against `annotation_guide_v1.0.md`; record findings in `error_log_v1.0.csv`. Run the validator only after output is saved. The validator demo is illustrative, not an AI result.
 4. After tuning review, start a separate new conversation for blind evaluation. Provide the same final prompt and `feedback_blind_test_FB16_FB21.json`; do not provide tuning outputs, labels, or expected groupings. Save the raw blind response separately.
 
-The instructions and datasets above are the inputs for a test run; the saved v1.0 outputs are documented in the Run record section below. Validator is a structural repair aid; it cannot judge semantic correctness, duplicates, conflicts, privacy, or faithful summarization. Human review is required.
+The instructions and datasets above are the inputs for a test run; the saved v1.0 outputs are documented in the Run record section below. The validator is a structural repair aid; it cannot judge semantic correctness, duplicates, conflicts, privacy, or faithful summarization. Human review is required.
 
 ## Run record (first run, prompt v1.0)
 Status: raw outputs saved; machine checks done; semantic review is a draft and still needs human confirmation (see `retest_status = pending_human_review` in the error log).
 
 Files added:
-- `tuning_output_raw.json`: untouched model response for `feedback_tuning_FB01_FB15.json`.
-- `blind_output_raw.json`: untouched model response for `feedback_blind_test_FB16_FB21.json` (the "盲测" output, saved without the leading note text). Whether it came from a fresh conversation without tuning material must be confirmed by the tester.
-- `run_validation.py`: runs the unchanged `validate_grouping_v1.0.py` on both outputs and adds structural checks (ID coverage, status values, sub-point ID subset, title length, FB15 identity strings).
+- `tuning_output_raw.json`: model response for `feedback_tuning_FB01_FB15.json`.
+- `blind_output_raw.json`: model response for `feedback_blind_test_FB16_FB21.json` (the blind output, saved without the leading note text). Whether it came from a fresh conversation without tuning material must be confirmed by the tester.
+- `run_validation.py`: runs `validate_grouping_v1.0.py` on both outputs and adds structural checks (ID coverage, status values, sub-point ID subset, title length, FB15 identity strings).
 - `validation_report_tuning_v1.0.txt`, `validation_report_blind_v1.0.txt`: results of the above. Both have no validator warnings.
 
 Files updated (2026-12-17):
@@ -37,9 +37,12 @@ Added (2026-12-18) — v1.1 CONTROL run, NON-BLIND:
 
 This control run is a regression check, NOT a blind test and NOT proof of generalisation. v1.1 remains DRAFT; a real validation still requires running v1.1 on the tuning set FB01–FB15 and on a NEW blind set in a fresh conversation.
 
-Unchanged: `prompt_grouping_v1.0.txt`, `annotation_guide_v1.0.md`, `validate_grouping_v1.0.py`, both input datasets, `tuning_output_raw.json`, `blind_output_raw.json` (v1.0 originals preserved).
+Anglicization (2026-12-18): at the tester's request, the whole package was made English-only. The Chinese `theme_title_zh` values in the three raw outputs were replaced with matching English titles, Chinese string literals in `validate_grouping_v1.0.py` (logic unchanged) were translated, all documentation was translated, and the Chinese-named review-notes file was renamed `file_review_notes_v1.0.md`. All three validation reports were regenerated from the anglicized files with identical structural results; all affected SHA-256 values were recomputed (see `test_run_metadata_v1.0.md`). The original Chinese-language version remains in GitHub commit history; see error-log C15.
+
+Unchanged in content except the anglicization above: `prompt_grouping_v1.0.txt`, `annotation_guide_v1.0.md`, both input datasets, the processing logic of `validate_grouping_v1.0.py`, `tuning_output_raw.json`, `blind_output_raw.json`.
 
 ## Handoff
-- `M6_test_summary_v1.0.md`: one-page summary of both rounds, limits and open items. Test date (2026-12-17) and model (GPT-6 Luna) were back-filled by the tester; the fresh-conversation confirmation remains 【待填】.
-- `error_log_v1.0.csv` also has C12 for the missing run metadata and C13 for the closed FB11 tag review.
-- `test_run_metadata_v1.0.md`: model (GPT-6 Luna) and date (2026-12-17) back-filled; fresh-conversation confirmation still to be provided by the tester before final handoff. The blind raw output is saved separately and showed no tuning-material contamination in the 2026-12-17 file check; conversation-level confirmation is still the tester's responsibility.
+- `M6_test_summary_v1.0.md`: one-page summary of both rounds, limits and open items. Test date (2026-12-17) and model (GPT-6 Luna) were back-filled by the tester; the fresh-conversation confirmation remains [to be filled].
+- `error_log_v1.0.csv` also has C12 for missing run metadata, C13 for the closed FB11 tag review, C14 for the v1.1 control run and C15 for the anglicization record.
+- `test_run_metadata_v1.0.md`: model (GPT-6 Luna) and date (2026-12-17) back-filled with both local-raw and LF-normalised SHA-256 columns; fresh-conversation confirmation still to be provided by the tester before final handoff. The blind raw output is saved separately and showed no tuning-material contamination in the 2026-12-17 file check; conversation-level confirmation is still the tester's responsibility.
+- `file_review_notes_v1.0.md`: per-file review notes (formerly the Chinese-named file).

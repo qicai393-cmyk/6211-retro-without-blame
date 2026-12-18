@@ -29,7 +29,7 @@ def validate_and_repair_grouping(
     for idx, theme in enumerate(themes, start=1):
         theme_id = theme.get("theme_id") or f"T{idx:02d}"
         title_en = (theme.get("theme_title_en") or "Untitled theme").strip()
-        title_zh = (theme.get("theme_title_zh") or "未命名主题").strip()
+        title_zh = (theme.get("theme_title_zh") or "Untitled theme").strip()
         summary_en = (theme.get("summary_en") or "").strip()
 
         raw_t_ids = theme.get("feedback_ids") or []
@@ -92,7 +92,7 @@ def validate_and_repair_grouping(
         cleaned_themes.append({
             "theme_id": f"T{len(cleaned_themes) + 1:02d}",
             "theme_title_en": "Unassigned items",
-            "theme_title_zh": "自动补齐未归组条目",
+            "theme_title_zh": "Auto-added ungrouped items",
             "summary_en": "Items auto-appended by validation script because they were omitted from model grouping. Specific grouping requires facilitator review.",
             "feedback_ids": missing_id_list,
             "confirmation_status": "pending",
@@ -154,7 +154,7 @@ if __name__ == "__main__":
             {
                 "theme_id": "T01",
                 "theme_title_en": "Changes after kickoff",
-                "theme_title_zh": "开工后需求与范围变更",
+                "theme_title_zh": "Requirement and scope changes after kickoff",
                 "summary_en": "Acceptance criteria changed after sprint work began.",
                 "feedback_ids": ["FB01", "FB99"],
                 "sub_points": [

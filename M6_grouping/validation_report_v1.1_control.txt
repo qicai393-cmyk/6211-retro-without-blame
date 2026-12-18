@@ -1,11 +1,11 @@
-# Validator output — v1.1 CONTROL run on FB16–FB21 (structural only)
+# Validator output - v1.1 CONTROL run on FB16-FB21 (structural only)
 # NON-BLIND: blind set already consumed by v1.0; reused here only to verify C08/C09/C10 fixes. Not valid as a blind test.
 === WARNINGS ===
  - NONE
 
 === THEMES & SOURCE TEXT CHECK ===
 
-[T01] API Contract Changes (API 接口契约变更) | status=pending
+[T01] API Contract Changes (API Contract Changes) | status=pending
 Summary: Two accounts reported payload changes after sprint planning. One described an unannounced schema change without a deprecation window, while another described additional refactoring after UI development had started using the agreed API contract.
 IDs: ['FB16', 'FB17']
    * (FB16) Obs: Backend changed the response payload schema mid-sprint without announcing a deprecation window for the old fields. | Imp: Frontend integration broke unexpectedly and required emergency field mapping fixes.
@@ -13,25 +13,25 @@ IDs: ['FB16', 'FB17']
    - Sub (factual_observation) ['FB16']: Backend changed the response payload schema mid-sprint without announcing a deprecation window for the old fields. Frontend integration broke unexpectedly and required emergency field mapping fixes.
    - Sub (factual_observation) ['FB17']: UI component development started using the agreed API contract from sprint planning. Later payload changes meant extra refactoring right before demo preparation.
 
-[T02] CI Pipeline Queue Delays (CI 流水线排队延迟) | status=pending
+[T02] CI Pipeline Queue Delays (CI Pipeline Queue Delays) | status=pending
 Summary: CI pipeline queue times spiked before the release cutoff. Pull requests waited longer for automated checks, pushing merges closer to the deadline.
 IDs: ['FB18']
    * (FB18) Obs: CI pipeline queue times spiked before release cutoff. | Imp: Pull requests waited longer for automated checks, pushing merges closer to deadline.
    - Sub (factual_observation) ['FB18']: CI pipeline queue times spiked before the release cutoff. Pull requests waited longer for automated checks, pushing merges closer to the deadline.
 
-[T03] Code Review Coordination (代码审查协作) | status=pending
+[T03] Code Review Coordination (Code Review Coordination) | status=pending
 Summary: Code review comments were scattered across threads, and final sign-off before merge was inconsistent. Minor style and edge-case items were caught late during integration.
 IDs: ['FB19']
    * (FB19) Obs: Code review comments were scattered across threads and final sign-off before merge was inconsistent. | Imp: Minor style and edge-case items were caught late during integration.
    - Sub (factual_observation) ['FB19']: Code review comments were scattered across threads and final sign-off before merge was inconsistent. Minor style and edge-case items were caught late during integration.
 
-[T04] Deployment Runbook Readiness (部署操作手册准备) | status=pending
+[T04] Deployment Runbook Readiness (Deployment Runbook Readiness) | status=pending
 Summary: The deployment runbook had missing steps for rollback. Release readiness felt less predictable during dry runs.
 IDs: ['FB20']
    * (FB20) Obs: Deployment runbook had missing steps for rollback. | Imp: Release readiness felt less predictable during dry runs.
    - Sub (factual_observation) ['FB20']: The deployment runbook had missing steps for rollback. Release readiness felt less predictable during dry runs.
 
-[T05] Sprint Demo Preparation (Sprint 演示准备) | status=pending
+[T05] Sprint Demo Preparation (Sprint Demo Preparation) | status=pending
 Summary: Sprint demo preparation felt rushed at the end, and some context was not explained clearly enough.
 IDs: ['FB21']
    * (FB21) Obs: Sprint demo prep felt rushed at the end. | Imp: Some context was not explained clearly enough.

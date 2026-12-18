@@ -1,14 +1,14 @@
-# M6 → M5 接口约定（草案 v1.0）
+# M6 → M5 Interface Contract (Draft v1.0)
 
-用途：明确 M6（AI 归类）交给 M5（保存/读取、接通网页与 AI）的输入输出契约，便于把归类功能接到主持人确认页（第二页）。本文件是草案，需与 M5 当面确认后才能定稿；M6 只提供归类能力与结构约定，不负责网页集成与部署。
+Purpose: define the input/output contract between M6 (AI grouping) and M5 (save/read, connect web page and AI), so grouping can be wired into the facilitator confirmation page (page two). This is a draft and must be confirmed with M5 before it is finalised. M6 provides only the grouping capability and structural contract; it is not responsible for web integration or deployment.
 
-## 1. 职责边界
+## 1. Responsibility boundary
 
-- M6 负责：prompt（当前待测 `prompt_grouping_v1.1.txt`）、输出结构、标注指南、validator、测试证据。
-- M5 负责：从页面读取本轮反馈、保存/读取、调用 AI、把结果交给主持人确认页、统一运行入口。
-- M6 不负责：数据库、页面、AI 服务的部署与密钥。
+- M6 owns: the prompt (`prompt_grouping_v1.1.txt`, pending validation), the output structure, the annotation guide, the validator, and test evidence.
+- M5 owns: reading the current round's feedback from the page, saving/reading, calling the AI, passing results to the facilitator confirmation page, and the single run entry point.
+- M6 does not own: the database, the web pages, or AI service deployment and keys.
 
-## 2. 输入契约
+## 2. Input contract
 
 ```json
 {
@@ -19,11 +19,11 @@
 }
 ```
 
-- `feedback_items` 为本轮反馈，`id` 必须唯一（格式 FB01、FB02…）。
-- 传入 AI 时只给 prompt 文本 + `feedback_items`；盲测不得附带标签、预期分组或调优输出。
-- M5 从保存功能读取本轮反馈，按此结构组装后调用 AI。
+- `feedback_items` is the current round's feedback; `id` must be unique (format FB01, FB02, ...).
+- When calling the AI, pass only the prompt text + `feedback_items`; a blind test must not include labels, expected groupings, or tuning output.
+- M5 reads the current round's feedback from storage, assembles it in this structure, and calls the AI.
 
-## 3. 输出契约（AI 返回，必须是纯 JSON）
+## 3. Output contract (AI return, must be pure JSON)
 
 ```json
 {
@@ -43,30 +43,30 @@
 }
 ```
 
-字段约束：
-- `theme_title_en`：2–5 个词；`theme_title_zh`：中文标题。
-- `feedback_ids`：每个输入 ID 在主题层恰好出现一次。
-- `confirmation_status`：固定为 `pending`，由主持人确认页（M4）改为最终状态。
-- `status_tag` 三选一：`factual_observation`、`coexisting_view_not_adjudicated`、`opinion_or_incomplete_info`。
-- 冲突用 `coexisting_view_not_adjudicated`，相似/近重复保留各自 sub-point，信息不全用 `opinion_or_incomplete_info`。
+Field constraints:
+- `theme_title_en`: 2–5 words; `theme_title_zh`: retained for schema compatibility, currently holds English text after the 2026-12-18 anglicization.
+- `feedback_ids`: each input ID appears exactly once at theme level.
+- `confirmation_status`: fixed to `pending`, changed to a final state by the facilitator confirmation page (M4).
+- `status_tag` is one of: `factual_observation`, `coexisting_view_not_adjudicated`, `opinion_or_incomplete_info`.
+- Use `coexisting_view_not_adjudicated` for conflicts; keep similar/near-duplicate records as separate sub-points; use `opinion_or_incomplete_info` for incomplete details.
 
-## 4. 校验契约
+## 4. Validation contract
 
-M5 在把结果送进确认页之前，用 `validate_grouping_v1.0.py` 的 `validate_and_repair_grouping(feedback_items, llm_output)` 做结构修复：
+Before passing results to the confirmation page, M5 runs structural repair with `validate_and_repair_grouping(feedback_items, llm_output)` from `validate_grouping_v1.0.py`:
 
-- 返回 `{warnings, themes, m1_dropdown_preview}`。
-- `warnings` 非空时把警告显示给主持人，不要静默吞掉。
-- `m1_dropdown_preview` 是给行动看板（M1）用的主题下拉预览结构。
-- validator 只检查结构（ID 覆盖、重复、状态值、sub-point 归属），不判语义；语义仍需人工确认。
+- Returns `{warnings, themes, m1_dropdown_preview}`.
+- If `warnings` is non-empty, show them to the facilitator; never swallow them silently.
+- `m1_dropdown_preview` is the theme-dropdown preview structure for the action board (M1).
+- The validator checks structure only (ID coverage, duplicates, status values, sub-point ownership), not semantics; semantic review still needs human confirmation.
 
-## 5. 状态与人工确认
+## 5. Status and human confirmation
 
-- AI 输出的状态一律 `pending`；主持人（M4）确认/修改/拒绝后再由 M5 保存最终结果。
-- 不要把 AI 建议直接写成已确认结论。
+- AI output status is always `pending`; after the facilitator (M4) confirms/edits/rejects, M5 saves the final result.
+- Do not write AI suggestions directly as confirmed conclusions.
 
-## 6. 待与 M5 确认的问题
+## 6. Questions to confirm with M5
 
-1. AI 调用方式：由 M5 统一封装，还是 M6 提供一个可复用函数？当前 M6 只提供 prompt 与结构约定，没有可运行脚本。
-2. 调用失败/超时/返回非 JSON 时的处理责任归谁。
-3. v1.1 是否通过验证、何时可替换 v1.0：见 `README_v1.0.md` 与 error log C03–C10；在重测完成前不要切换到 v1.1。
-4. 是否需要把 `latency_ms` 写入反馈记录；目前该字段在 error log 中为空。
+1. AI call method: wrapped centrally by M5, or should M6 provide a reusable function? Currently M6 provides only the prompt and structural contract, no runnable script.
+2. Who owns handling call failures, timeouts, and non-JSON returns.
+3. Whether v1.1 passes validation and when it may replace v1.0: see `README_v1.0.md` and error-log C03–C10; do not switch to v1.1 before retesting.
+4. Whether `latency_ms` should be written into feedback records; the field is currently empty in the error log.

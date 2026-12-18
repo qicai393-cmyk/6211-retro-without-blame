@@ -3,19 +3,26 @@
     {
       "theme_id": "T01",
       "theme_title_en": "API Contract Changes",
-      "theme_title_zh": "API 接口契约变更",
+      "theme_title_zh": "API Contract Changes",
       "summary_en": "Two accounts reported payload changes after sprint planning. One described an unannounced schema change without a deprecation window, while another described additional refactoring after UI development had started using the agreed API contract.",
-      "feedback_ids": ["FB16", "FB17"],
+      "feedback_ids": [
+        "FB16",
+        "FB17"
+      ],
       "confirmation_status": "pending",
       "sub_points": [
         {
           "point_en": "Backend changed the response payload schema mid-sprint without announcing a deprecation window for the old fields. Frontend integration broke unexpectedly and required emergency field mapping fixes.",
-          "feedback_ids": ["FB16"],
+          "feedback_ids": [
+            "FB16"
+          ],
           "status_tag": "factual_observation"
         },
         {
           "point_en": "UI component development started using the agreed API contract from sprint planning. Later payload changes meant extra refactoring right before demo preparation.",
-          "feedback_ids": ["FB17"],
+          "feedback_ids": [
+            "FB17"
+          ],
           "status_tag": "factual_observation"
         }
       ]
@@ -23,14 +30,18 @@
     {
       "theme_id": "T02",
       "theme_title_en": "CI Pipeline Queue Delays",
-      "theme_title_zh": "CI 流水线排队延迟",
+      "theme_title_zh": "CI Pipeline Queue Delays",
       "summary_en": "CI pipeline queue times spiked before the release cutoff. Pull requests waited longer for automated checks, pushing merges closer to the deadline.",
-      "feedback_ids": ["FB18"],
+      "feedback_ids": [
+        "FB18"
+      ],
       "confirmation_status": "pending",
       "sub_points": [
         {
           "point_en": "CI pipeline queue times spiked before the release cutoff. Pull requests waited longer for automated checks, pushing merges closer to the deadline.",
-          "feedback_ids": ["FB18"],
+          "feedback_ids": [
+            "FB18"
+          ],
           "status_tag": "factual_observation"
         }
       ]
@@ -38,14 +49,18 @@
     {
       "theme_id": "T03",
       "theme_title_en": "Code Review Coordination",
-      "theme_title_zh": "代码审查协作",
+      "theme_title_zh": "Code Review Coordination",
       "summary_en": "Code review comments were scattered across threads, and final sign-off before merge was inconsistent. Minor style and edge-case items were caught late during integration.",
-      "feedback_ids": ["FB19"],
+      "feedback_ids": [
+        "FB19"
+      ],
       "confirmation_status": "pending",
       "sub_points": [
         {
           "point_en": "Code review comments were scattered across threads and final sign-off before merge was inconsistent. Minor style and edge-case items were caught late during integration.",
-          "feedback_ids": ["FB19"],
+          "feedback_ids": [
+            "FB19"
+          ],
           "status_tag": "factual_observation"
         }
       ]
@@ -53,14 +68,18 @@
     {
       "theme_id": "T04",
       "theme_title_en": "Deployment Runbook Readiness",
-      "theme_title_zh": "部署操作手册准备",
+      "theme_title_zh": "Deployment Runbook Readiness",
       "summary_en": "The deployment runbook had missing steps for rollback. Release readiness felt less predictable during dry runs.",
-      "feedback_ids": ["FB20"],
+      "feedback_ids": [
+        "FB20"
+      ],
       "confirmation_status": "pending",
       "sub_points": [
         {
           "point_en": "The deployment runbook had missing steps for rollback. Release readiness felt less predictable during dry runs.",
-          "feedback_ids": ["FB20"],
+          "feedback_ids": [
+            "FB20"
+          ],
           "status_tag": "factual_observation"
         }
       ]
@@ -68,14 +87,18 @@
     {
       "theme_id": "T05",
       "theme_title_en": "Sprint Demo Preparation",
-      "theme_title_zh": "Sprint 演示准备",
+      "theme_title_zh": "Sprint Demo Preparation",
       "summary_en": "Sprint demo preparation felt rushed at the end, and some context was not explained clearly enough.",
-      "feedback_ids": ["FB21"],
+      "feedback_ids": [
+        "FB21"
+      ],
       "confirmation_status": "pending",
       "sub_points": [
         {
           "point_en": "Sprint demo preparation felt rushed at the end. Some context was not explained clearly enough.",
-          "feedback_ids": ["FB21"],
+          "feedback_ids": [
+            "FB21"
+          ],
           "status_tag": "opinion_or_incomplete_info"
         }
       ]

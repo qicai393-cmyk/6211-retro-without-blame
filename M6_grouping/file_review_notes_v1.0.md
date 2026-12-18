@@ -1,0 +1,107 @@
+# M6 File Review Notes (English)
+
+Purpose: explain file by file what each file contains, where it came from, which conclusions are verifiable, and which still need human confirmation. Generated 2026-12-17; English translation and full-package anglicization 2026-12-18 (details in the "Anglicization note" at the end). This is a description document and does not change any test result.
+
+## I. Original inputs and instructions (materials that existed before testing)
+
+### 1. `annotation_guide_v1.0.md` — Annotation guide
+What it says: defines five evaluation situations and three status tags. Situations include: FB01–FB04 similar changes; FB09/FB11 similar but not identical (both must be kept, no silent deduplication); FB13/FB14 opposing accounts (listed together, tagged `coexisting_view_not_adjudicated`); FB07/FB08/FB12 incomplete information; FB15 contains identity information (must be generalized). Three tags: `factual_observation`, `coexisting_view_not_adjudicated`, `opinion_or_incomplete_info`. Eight review checklist items, the last stating explicitly "do not mark as passed before human review".
+Review point: the C13 conclusion on FB11 is based on this guide's distinction between "similar/near-duplicate" and "conflicting/unadjudicated". Tag spellings follow this guide; `factual_observation` used in C13 matches the guide.
+
+### 2. `prompt_grouping_v1.0.txt` — Instruction used in the first test
+What it says: asks the AI to group feedback, place each ID exactly once, keep distinct accounts, list conflicts together without adjudication, invent no facts/dates/identities, and output a fixed JSON structure (theme_id, theme_title_en/zh, summary_en, feedback_ids, confirmation_status always pending, sub_points with status_tag).
+Review point: this is the version used for the v1.0 original outputs and must not be modified; v1.1 is saved as a separate file.
+
+### 3. `feedback_tuning_FB01_FB15.json` — Tuning-set input
+What it says: 15 synthetic feedback records, each with id, observation, impact. Key items: FB01–FB04 acceptance criteria changes; FB05/FB09 word-for-word identical (environment down twice); FB06/FB10 word-for-word identical (test environment config/account expiry); FB11 similar wording ("down for most of the afternoon"); FB07/FB08/FB12 incomplete information; FB13/FB14 in opposite order; FB15 contains fabricated identity details (Alex Chen, email, 12 May, only person on duty).
+Review point: FB05=FB09 and FB06=FB10 being verbatim identical is the basis for C05; FB11's different wording is the basis for C13.
+
+### 4. `feedback_blind_test_FB16_FB21.json` — Blind-set input
+What it says: 6 independent feedback items. FB16 backend payload change with no deprecation window; FB17 contract agreed then changed; FB18 CI queue; FB19 inconsistent review sign-off; FB20 missing rollback steps in runbook; FB21 rushed demo preparation.
+Review point: no overlapping IDs with the tuning set; README requires the blind test to run in a fresh conversation with only the same prompt and this file.
+
+### 5. `validate_grouping_v1.0.py` — Validator (anglicized; logic unchanged)
+What it says: `validate_and_repair_grouping(feedback_items, llm_output)` removes IDs not present, backfills omitted IDs, auto-adds sub-point IDs to the theme level, forces `confirmation_status=pending`, and returns `{warnings, themes, m1_dropdown_preview}`. The `if __name__` block at the end is a demo mock output (includes FB99) and does not represent AI results.
+Review point: it checks structure only, not semantics. The 2026-12-18 English pass replaced three Chinese string literals with English; the validation logic and branch behavior are unchanged.
+
+## II. The two rounds of raw output (AI answers)
+
+### 6. `tuning_output_raw.json` — Tuning-round raw output
+What it says: 7 themes. T01 acceptance criteria (FB01–04); T02 test/staging environment (FB05/06/09/10/11, FB11 as its own sub-point); T03 test-case review (FB07); T04 documentation handoff (FB08); T05 search page performance (FB12); T06 API review and contract order (FB13/FB14 together, both tagged `coexisting_view_not_adjudicated`); T07 deployment shift and rollout (FB15, identity generalized). All statuses pending.
+Review point: FB13/FB14 together unadjudicated ✅; FB15 does not restate name/email/date ✅; FB05/FB09 and FB06/FB10 each merged into one sub-point without a "multiple independent reports" note (C05); FB08 summary says "Missing or unclear setup information" (C03); FB15 tagged `opinion_or_incomplete_info` and summary uses "associated with", implying a link (C04); T02 title covers availability only and uses "staging" (C06).
+
+### 7. `blind_output_raw.json` — Blind-round raw output
+What it says: 5 themes. T01 API contract changes (FB16/FB17, two separate sub-points); T02 CI pipeline (FB18); T03 code review consistency (FB19); T04 rollback documentation gaps (FB20, tagged `opinion_or_incomplete_info`); T05 sprint demo preparation (FB21, tagged `opinion_or_incomplete_info`). All statuses pending.
+Review point: saved as a separate file from the tuning output; the 2026-12-17 check confirmed it contains only FB16–FB21, no tuning IDs, no tuning-specific phrases, no FB15 identity strings. Whether it truly came from a fresh conversation still cannot be proven from the file (C11).
+
+## III. Test records and review results
+
+### 8. `error_log_v1.0.csv` — Error log (14 cases)
+What it says: 11 columns per row: case_id, dataset, prompt version, latency, error type, involved IDs, warning, source-vs-output issue, root cause, fix, retest status. C01 overall compliance; C02 validator structural re-run; C03 FB08 summary too strong; C04 FB15 label/wording disputed; C05 identical records merged; C06 title too narrow; C07 sub-point omits impact (informational); C08 FB20 "lacked" amplification; C09 FB16/17 timing/causality too strong; C10 FB19 wording rewrite; C11 blind source to confirm; C12 run metadata missing; C13 FB11 tag review (conclusion: keep `factual_observation`); C14 v1.1 control run on FB16–FB21 (non-blind).
+Review points: C02 is `validator_rerun_pass_structural_human_review_pending`; C03 has a pointer to C13; C13 is `reviewed_closed_no_change`; C08/C09/C10 are updated to `fixed_in_v1.1_control_nonblind_human_review_pending` (fixed in control run, pending human confirmation); C14 is `control_run_done_nonblind_fixes_observed_human_review_pending`. The `factual_observation` spelling in C13 matches the annotation guide; no typo.
+
+### 9. `M6_test_summary_v1.0.md` — One-page summary
+What it says: seven sections. Section 1 comparison table for both rounds (dataset, prompt, raw output, theme counts 7/5, validator no warning; date 2026-12-17 and model GPT-6 Luna back-filled by the tester, fresh-conversation status still 【to be filled】) plus added rows for raw-output files, prompt version, dataset, model; section 2 tuning findings; section 3 blind findings; section 4 conclusions and limits (small sample, synthetic data, one run only, semantic review not human-confirmed item by item, etc.); section 5 2026-12-17 review update; section 6 v1.1 non-blind control run; section 7 handoff to-dos.
+Review point: the conclusion is "usable as a grouping for human review", not "test passed"; the only remaining 【to be filled】 field in section 1 is fresh-conversation status.
+
+### 10. `test_run_metadata_v1.0.md` — Test metadata (added 2026-12-17)
+What it says: two-round basic-information table (prompt v1.0 / dataset / raw output / model GPT-6 Luna / date 2026-12-17, back-filled by the tester / blind conversation status not recorded); SHA-256 of key files, with both local-raw and LF-normalized columns plus a git line-ending note; blind-output independence and contamination check (FB16–FB21 only, no tuning-specific wording, no FB15 identity strings); validator re-run summary; v1.1 control-run record; tester to-do list.
+Review point: checksums were computed on local archived files; two columns are given so GitHub copies can be verified after git's LF normalization. Any later change invalidates the checksum, which is how tampering can be detected.
+
+### 11. `validation_report_tuning_v1.0.txt` — Tuning-round validation report
+What it says: validator output (warnings NONE, 7 themes with source comparison, M1 dropdown preview) plus five extra structural checks (each ID exactly once, all pending, sub_point ID subset, title word counts [3,3,4,3,3,5,4], no FB15 identity strings).
+Review point: structural check only; regenerated after the 2026-12-18 anglicization; does not prove semantic correctness.
+
+### 12. `validation_report_blind_v1.0.txt` — Blind-round validation report
+Same structure as above: 5 themes, warnings NONE, title word counts [3,3,3,3,3], no identity-string leakage.
+Review point: same as above.
+
+### 13. `run_validation.py` — Validation runner
+What it says: reads both raw outputs and their datasets, calls the unchanged validator, writes the two validation reports, and prints extra structural checks (ID coverage, status, sub_point subset, title word counts, FB15 sensitive strings).
+Review point: it does not modify raw outputs; it only re-runs and overwrites the reports.
+
+## IV. Drafts and notes added 2026-12-17
+
+### 14. `prompt_grouping_v1.1.txt` — v1.1 instruction draft (untested in a blind run)
+What it says: based on the full v1.0 text, adds four rules: (1) summary restates only the source, no strengthened wording or added causality (covers C03/C08/C09/C10); (2) identical wording from different IDs keeps both and is labelled as multiple reports (C05); (3) title covers every sub-point and keeps source terms such as "test" (C06); (4) a directly stated event with missing cause keeps a factual tag and the summary implies no causality (C04). The file header marks it "DRAFT — NOT YET TESTED" and requires a new blind set for retesting, not a reuse of FB16–FB21.
+Review point: not a test result; v1.1 has only a non-blind control run on FB16–FB21, never a blind validation. FB11 is explicitly unchanged, consistent with C13.
+
+### 15. `evidence/M6/README.md` — Screenshot checklist
+What it says: requires at least three screenshots (tuning input, tuning output, blind fresh-conversation start), gives a naming convention, screenshot notes, and the mapping to metadata files, and states clearly that the directory is currently empty and no screenshots have been collected.
+Review point: a to-do list, not completed evidence.
+
+### 16. `M6_M5_interface_v1.0.md` — M6→M5 interface draft
+What it says: responsibility boundary (M6 supplies prompt/structure/validator/evidence, M5 handles read-save/AI calls/web integration); input contract (prompt_version + feedback_items); output contract (themes JSON field constraints); validation contract (call `validate_and_repair_grouping`, show warnings to the facilitator); status convention (always pending, confirmed by M4); four questions for M5.
+Review point: a draft to be confirmed with M5; states that v1.1 must not be switched in before validation.
+
+### 17. `file_review_notes_v1.0.md` — This file
+What it says: per-file purpose and review points.
+
+## V. Added 2026-12-18: v1.1 control run (non-blind)
+
+### 18. `blind_output_v1.1_control.json` — v1.1 control output
+What it says: the tester re-ran the already-consumed blind set FB16–FB21 with `prompt_grouping_v1.1.txt`; 5 themes, 6 IDs each once, all pending.
+Review point: an independent new file; v1.0's `blind_output_raw.json` was not overwritten. It is a regression control, NOT a blind test, and cannot serve as v1.1 blind-test evidence. Whether v1.1 was truly used and whether the conversation was fresh cannot be proven from the file itself.
+
+### 19. `validation_report_v1.1_control.txt` — Control-round validation report
+What it says: validator output (warnings NONE, 5 themes with source comparison, M1 dropdown preview) plus extra structural checks (each ID exactly once, all pending, sub_point ID subset, title word counts [3,4,3,3,3], no identity-string/tuning-marker contamination).
+Review point: structural only; the report header clearly marks NON-BLIND.
+
+### 20. `v1.1_control_review_v1.0.md` — Control-run per-finding verdict
+What it says: source / v1.0 / v1.1 summary comparison and fix verdicts for C08 (FB20 summary amplification), C09 (FB16/17 timing/causality), C10 (FB19 wording rewrite) — all judged "fixed, pending human confirmation"; lists uncovered items (C03–C07, C11) and conclusion limits.
+Review point: the verdict is an AI-drafted semantic comparison; final confirmation is human. It explicitly states this is not a blind test and is not generalisation evidence.
+
+## VI. Items that must be confirmed by a human (cannot be proven from files)
+
+1. Test date and model: back-filled by the tester on 2026-12-17 (date 2026-12-17, model GPT-6 Luna) into `test_run_metadata_v1.0.md` and section 1 of `M6_test_summary_v1.0.md`; this is a post-hoc note, not a record captured at run time.
+2. Whether the blind test ran in a fresh conversation: file-content checks can only prove the output file is independent and uncontaminated, not the conversation history (C11). The v1.1 control run has the same limitation.
+3. `retest_status` for C01, C03–C07, C11, C12 is still `pending_human_review` / `not_run` and must be finalised by the user after checking the raw output; C08/C09/C10 are fixed in the v1.1 control run and pending human confirmation; C14 records that control run.
+4. Screenshots have not been collected; `evidence/M6/` currently contains only the instruction file. Whether the v1.1 prompt was truly used and whether the conversation was fresh also need screenshot/conversation evidence.
+5. v1.1 is still a draft: only a non-blind control run on FB16–FB21 has been done (fixes for C08/C09/C10 are visible); no tuning-set validation and no fresh blind-set validation. It must not be submitted as a validated version.
+
+## VII. Anglicization note (2026-12-18)
+
+- A full English pass was applied to the M6 package: all documentation and records were translated; the Chinese `theme_title_zh` values in the three raw outputs were replaced with the matching English titles; three Chinese string literals in `validate_grouping_v1.0.py` were translated; the `if __name__` demo data was translated as well.
+- The validator's **logic and behavior are unchanged** — only string literals differ. Validation reports were regenerated from the anglicized files; all checks still pass with warnings NONE and identical structural results.
+- The field name `theme_title_zh` is retained for schema compatibility with the prompt, validator, and M1/M5 interface contracts; its value now holds English text.
+- The original Chinese-language version of the package remains in GitHub commit history. All affected SHA-256 checksums were recomputed; see `test_run_metadata_v1.0.md`.

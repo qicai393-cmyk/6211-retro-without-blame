@@ -1,61 +1,69 @@
-# M6 分组测试总结（prompt v1.0，第一轮）
+# M6 Grouping Test Summary (prompt v1.0, first round)
 
-状态：**草稿，待人工复核**。结论是“可作为待审核分组使用”，不是“测试通过”。
+Status: **draft, pending human review**. The conclusion is "usable as a grouping for human review", not "test passed".
 
-## 1. 测试记录
-| 项目 | 调优测试 | 盲测 |
+## 1. Test record
+
+| Item | Tuning test | Blind test |
 |---|---|---|
-| 数据集 | `feedback_tuning_FB01_FB15.json`（15 条） | `feedback_blind_test_FB16_FB21.json`（6 条） |
-| Prompt | `prompt_grouping_v1.0.txt`（未修改） | 同一版本（未修改） |
-| 原始输出 | `tuning_output_raw.json` | `blind_output_raw.json` |
-| 输出主题数 | 7 | 5 |
-| 校验器 | 已运行，无 warning（`validation_report_tuning_v1.0.txt`） | 已运行，无 warning（`validation_report_blind_v1.0.txt`） |
-| 测试日期 | 2026-12-17（测试者补填） | 2026-12-17（测试者补填） |
-| 被测模型/版本 | GPT-6 Luna（测试者补填） | GPT-6 Luna（测试者补填） |
-| 是否全新对话 | 【待填】 | 【待测试者确认】 |
-| 原始输出文件 | `tuning_output_raw.json` | `blind_output_raw.json`（单独另存，未与调优输出合并） |
-| Prompt 版本 | v1.0 | v1.0（同一版本，未修改） |
-| 数据集 | `feedback_tuning_FB01_FB15.json`（15 条） | `feedback_blind_test_FB16_FB21.json`（6 条） |
-| 模型/版本 | GPT-6 Luna（测试者补填） | GPT-6 Luna（测试者补填） |
+| Dataset | `feedback_tuning_FB01_FB15.json` (15 items) | `feedback_blind_test_FB16_FB21.json` (6 items) |
+| Prompt | `prompt_grouping_v1.0.txt` (unmodified) | Same version (unmodified) |
+| Raw output | `tuning_output_raw.json` | `blind_output_raw.json` |
+| Themes produced | 7 | 5 |
+| Validator | run, no warning (`validation_report_tuning_v1.0.txt`) | run, no warning (`validation_report_blind_v1.0.txt`) |
+| Test date | 2026-12-17 (back-filled by tester) | 2026-12-17 (back-filled by tester) |
+| Model / version | GPT-6 Luna (back-filled by tester) | GPT-6 Luna (back-filled by tester) |
+| Fresh conversation | [to be filled] | [to be confirmed by tester] |
+| Raw-output file | `tuning_output_raw.json` | `blind_output_raw.json` (saved separately, not merged with tuning output) |
 
-## 2. 调优测试发现（FB01–FB15）
-- **符合要求：** 15 个 ID 各归组一次；状态均为 `pending`；FB09/FB11 分开保留；FB13/FB14 并列且未裁决；FB07/FB08/FB12 注明缺失细节；FB15 的姓名、邮箱、日期、“唯一值班人”均未复述。
-- **待判断的小问题（均低严重度，见 error log C03–C07）：**
-  - FB08 摘要多写了“Missing”（C03）。
-  - FB15 标签与“associated with”措辞存在争议（C04）。
-  - 完全相同的记录被合并呈现，未注明是多条独立上报（C05）。
-  - T02 标题范围偏窄，且把 test 与 staging 混用（C06）。
-- **已做修正：** 无。prompt、指南、校验器均未改动，因此没有重测。
+## 2. Tuning findings (FB01–FB15)
 
-## 3. 盲测发现（FB16–FB21）
-- 结构检查通过：6 个 ID 各一次，状态均为 `pending`，标题均 3 词。
-- FB16/FB17 归为同一主题并分开 sub-point；FB18–FB21 各自独立，没有强行合并。
-- 轻微措辞问题：FB20 摘要写 “lacked”、FB16 摘要的时间表述、FB19 的 “coordinated”（C08–C10）。
-- 盲测未做修改。本次盲测仍作为一轮独立记录保留；若之后根据它改 prompt，需要准备新的盲测集再测。
+- **Met requirements:** all 15 IDs grouped exactly once; all statuses `pending`; FB09/FB11 kept separate; FB13/FB14 listed together unadjudicated; FB07/FB08/FB12 state missing details; FB15's name, email, date and "only person on duty" were not restated.
+- **Minor issues to judge (all low severity, see error log C03–C07):**
+  - FB08 summary added "Missing" (C03).
+  - FB15 tag and the "associated with" wording are debatable (C04).
+  - Identical records were merged in presentation without noting multiple independent reports (C05).
+  - T02 title too narrow, and mixes test with staging (C06).
+- **Fix applied in v1.0:** none. Prompt, guide and validator were unchanged, so there was no retest. The v1.1 draft and its non-blind control run are recorded in section 6.
 
-## 4. 结论与限制
-- **结论：** 在本数据范围内，v1.0 对相似反馈、不同说法、信息不足、身份线索的处理基本符合标注指南，分组结果可交给人工审核；校验器无报错，但它只检查结构。
-- **必须由人判断：** FB15 标签归属；FB13/FB14 的并列呈现是否足够；FB16/FB17 是否应合并；相同记录的呈现方式；所有 `pending` 状态的确认。
-- **限制：**
-  - 样本很小：调优 15 条，盲测 6 条，全是合成数据，没有标准答案。
-  - 盲测只含常规分组，不含冲突、重复、身份信息，因此没有检验最难的情形。
-  - 每组只运行一次、一个模型，未测试输出的稳定性。
-  - 语义审阅由 AI 起草，未经人工逐条对照原始响应确认。
-  - 运行日期与模型由测试者于复核时补填（2026-12-17，GPT-6 Luna），非运行当时留存；时延仍未记录。
-  - 盲测是否在全新对话中完成，无法从材料验证。
+## 3. Blind findings (FB16–FB21)
 
-## 5. 2026-12-17 复核更新
-- 校验器已实测重跑（未改动 validator）：两轮 warnings 均为 NONE，结构检查全部通过。实际数值见 `error_log_v1.0.csv` 的 C02 与 `test_run_metadata_v1.0.md`，报告文件已重新生成。
-- C03 关联的 FB11 标签问题已复核并闭环（C13）：FB09/FB11 属“相似/近重复”案例，不是相反陈述的冲突案例；保持 `factual_observation`，不改为 `coexisting_view_not_adjudicated`，原始输出未改动。
-- 测试元数据已归档到 `test_run_metadata_v1.0.md`：含 prompt 版本、数据集、原始输出文件名与 SHA-256、盲测独立性/污染检查。测试日期（2026-12-17）与模型（GPT-6 Luna）已由测试者于 2026-12-17 补填；盲测是否全新对话仍未确认，保留待填。
-- 盲测原始输出确认为单独文件：仅含 FB16–FB21，无调优 ID 与调优特征内容混入；对话层面是否全新仍需测试者确认（C11）。
+- Structural check passed: 6 IDs each once, all statuses `pending`, 3-word titles.
+- FB16/FB17 grouped into one theme with separate sub-points; FB18–FB21 each independent, not forcibly merged.
+- Minor wording issues: FB20 summary used "lacked", FB16's timing wording, FB19's "coordinated" (C08–C10).
+- No change was made to the blind round. It remains an independent record; if the prompt is changed based on it, a new blind set must be prepared for retesting. All three issues were later addressed in the v1.1 non-blind control run (section 6).
 
-## 6. v1.1 对照测试（2026-12-18，非盲测）
-- 测试者用 v1.1 prompt 在已用过的盲测集 FB16–FB21 上重跑，输出另存 `blind_output_v1.1_control.json`；v1.0 的 `blind_output_raw.json` 保留未覆盖。
-- 结构校验 warnings=NONE、5 主题、6 个 ID 各一次；语义上 C08（FB20 摘要放大）、C09（FB16/17 时间/因果偏强）、C10（FB19 措辞改写）三条均判定**已修复**，逐条证据见 `v1.1_control_review_v1.0.md`。
-- **重要限制**：这是对照/回归测试，**不是盲测**，不构成 v1.1 泛化能力的证据。C03–C07（调优集）未验证；是否确用 v1.1 prompt、是否全新对话需测试者确认。v1.1 仍为 DRAFT，不得当作已验证版本提交。正式验证须用 v1.1 跑调优集 FB01–FB15，并另备全新盲测集。
+## 4. Conclusions and limits
 
-## 7. 交接前待办
-1. 补全第 1 节与 `test_run_metadata_v1.0.md` 中仍标【待填】的字段：盲测是否在全新对话中完成（测试日期与模型已补填）。
-2. 人工核对原始输出，确认 C01–C12 后将 `retest_status` 改为实际结果；C13 已复核关闭；C08/C09/C10 在 v1.1 对照中已修复、待人工确认（C14）。
-3. v1.1 仅完成 FB16–FB21 非盲测对照。正式验证仍需：用 v1.1 跑调优集 FB01–FB15 验证 C03–C07，并另备全新盲测集在全新对话中重测；在此之前 v1.1 保持 DRAFT。
+- **Conclusion:** within this data range, v1.0 broadly handles similar feedback, differing accounts, insufficient information and identity cues in line with the annotation guide; the grouping can be passed to human review; the validator reports no errors but checks structure only.
+- **Requires human judgement:** the FB15 tag; whether listing FB13/FB14 together is sufficient; whether FB16/FB17 should be merged; how identical records are presented; confirmation of all `pending` statuses.
+- **Limits:**
+  - Small sample: 15 tuning items, 6 blind items, all synthetic, no gold labels.
+  - The blind set contains only ordinary grouping, not conflicts, duplicates or identity information, so the hardest cases were not tested.
+  - One run per group, one model; output stability not tested.
+  - Semantic review was AI-drafted and not confirmed by a human item by item.
+  - Run date and model were back-filled by the tester on 2026-12-17 (date 2026-12-17, model GPT-6 Luna), not captured at run time; latency unrecorded.
+  - Whether the blind test ran in a fresh conversation cannot be verified from the materials.
+
+## 5. Review update, 2026-12-17
+
+- Validator re-run unchanged: both rounds warnings NONE, all structural checks passed. Actual values in error-log C02 and `test_run_metadata_v1.0.md`; report files were regenerated.
+- The FB11 tag issue linked to C03 was reviewed and closed (C13): FB09/FB11 are a "similar/near-duplicate" case, not opposing accounts; keep `factual_observation`, do not change to `coexisting_view_not_adjudicated`. The original output was not modified at review time; a later anglicization pass changed title values only (C15).
+- Test metadata archived in `test_run_metadata_v1.0.md`: prompt version, datasets, raw-output filenames and SHA-256, blind-output independence/contamination checks. Test date (2026-12-17) and model (GPT-6 Luna) were back-filled; fresh-conversation status remains to be confirmed.
+- The blind raw output is confirmed as a separate file containing only FB16–FB21, with no tuning IDs or tuning-specific content; whether the conversation was fresh still needs tester confirmation (C11).
+
+## 6. v1.1 control run, 2026-12-18 (non-blind)
+
+- The tester re-ran the already-used blind set FB16–FB21 with the v1.1 prompt, saving the output as `blind_output_v1.1_control.json`; the v1.0 `blind_output_raw.json` was preserved.
+- Structural check: warnings NONE, 5 themes, 6 IDs each once. Semantically, C08 (FB20 amplified summary), C09 (FB16/17 timing/causality) and C10 (FB19 wording) are all judged **fixed**, with per-item evidence in `v1.1_control_review_v1.0.md`.
+- **Important limit:** this is a control/regression test, **not a blind test**, and is not evidence of v1.1 generalisation. C03–C07 (tuning set) were not verified; whether the v1.1 prompt was actually used and whether the conversation was fresh need tester confirmation. v1.1 remains DRAFT and must not be submitted as a validated version. Formal validation requires running v1.1 on tuning set FB01–FB15 and on a fresh blind set.
+
+## 7. Anglicization, 2026-12-18
+
+At the tester's request, all remaining Chinese text in the M6 package was translated to English: raw-output `theme_title_zh` values, validator string literals and demo data, all documentation and records. The validator's logic is unchanged, all three validation reports were regenerated with identical structural results (warnings NONE), and the previous Chinese version is preserved in GitHub history. No test conclusion was reinterpreted. See error-log C15 and `test_run_metadata_v1.0.md`.
+
+## 8. Handoff to-dos
+
+1. Fill the remaining [to be filled] field: whether the blind test ran in a fresh conversation (date and model already filled).
+2. Review raw outputs item by item and finalise `retest_status` for C01–C12; C13 is closed; C08/C09/C10 were fixed in the v1.1 control run and are pending human confirmation (C14); C15 records the full anglicization.
+3. Formal v1.1 validation is still required: run v1.1 on tuning set FB01–FB15 to verify C03–C07, and use a fresh blind set in a fresh conversation. Until then v1.1 stays DRAFT.
