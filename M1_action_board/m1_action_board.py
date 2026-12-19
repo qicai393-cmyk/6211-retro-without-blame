@@ -1,8 +1,7 @@
-"""M1 action board for Retro Without Blame.
+"""M1 page three: turn team decisions into actions and follow up.
 
-Demo: python -m streamlit run m1_action_board.py
-Integration: call render_action_board with this round's M4 results and M5
-callbacks. The upsert callback should raise if persistence fails.
+Run the session-only demo with `python -m streamlit run m1_action_board.py`.
+M5 integrates render_action_board with callbacks scoped to one retrospective.
 """
 
 from collections.abc import Callable, Mapping, Sequence
@@ -12,169 +11,206 @@ from uuid import uuid4
 import streamlit as st
 
 
-STATUSES = {"待开始": "To do · 待开始", "进行中": "In progress · 进行中", "已完成": "Done · 已完成"}
-DONE = "已完成"
-SAMPLE_THEMES = (
-    {"id": "T01", "title": "Changes after kickoff", "summary": "Late scope changes caused rework.",
-     "feedback_ids": ["FB01", "FB02"], "status": "accepted"},
-    {"id": "T02", "title": "Handoff expectations", "summary": "Handoffs need a shared checklist.",
-     "feedback_ids": ["FB03", "FB04"], "status": "accepted"},
-    {"id": "T03", "title": "Meeting length", "summary": "The facilitator is still reviewing this.",
-     "feedback_ids": ["FB05"], "status": "pending"},
-)
+STATUSES = {"todo": "To do · 待开始", "in_progress": "In progress · 进行中", "done": "Done · 已完成"}
+LEGACY_STATUSES = {"待开始": "todo", "进行中": "in_progress", "已完成": "done"}
+DECISION_STATUSES = {"adopted": "Adopted · 已采纳", "trial": "Trial · 先试行"}
+DEMO_DECISIONS = [
+    {"decision_id": "D01", "theme_id": "T01", "theme_title": "Acceptance changes",
+     "decision_status": "trial", "decision_text": "Record acceptance changes on the task card."},
+    {"decision_id": "D02", "theme_id": "T02", "theme_title": "Handoffs",
+     "decision_status": "adopted", "decision_text": "Use a shared handoff checklist."},
+    {"decision_id": "D03", "theme_id": "T03", "theme_title": "Meeting length",
+     "decision_status": "deferred", "decision_text": "Discuss meeting length next time."},
+]
+
+
+def normalize_action(record):
+    """Read first-version actions while preserving stored IDs and metadata."""
+    action = dict(record)
+    action["action_id"] = record.get("action_id") or record.get("id")
+    action["due_date"] = record.get("due_date", record.get("due", ""))
+    action["success_criteria"] = record.get("success_criteria", record.get("criteria", ""))
+    action["status"] = LEGACY_STATUSES.get(record.get("status"), record.get("status", "todo"))
+    return action
 
 
 def render_action_board(
-    review_results: Sequence[Mapping],
+    decisions: Sequence[Mapping],
     load_actions: Callable[[], Sequence[Mapping]],
     upsert_action: Callable[[dict], None],
+    *,
+    retro_id: str,
+    demo_mode: bool = False,
 ) -> None:
-    """Display accepted themes and saved actions.
+    """Read this round's saved decisions, then create or edit linked actions.
 
-    Review results use the demo schema above; map M4 fields at the call site.
-    The M5 loader supplies actions visible in this retrospective. Saving
-    inserts or updates by action ID and should preserve the original source.
+    M5 supplies callbacks restricted to the selected round and authorised user.
+    The upsert callback raises on failure and updates by action_id. See README.
     """
-    cleanup = st.session_state.pop("m1_clear_prefix", None)
+    if not isinstance(retro_id, str) or not retro_id.strip():
+        st.error("Select a retrospective before opening the action board.")
+        return
+    state = st.session_state
+    prefix = f"m1_{retro_id}_"
+    cleanup = state.pop(prefix + "clear", None)
     if cleanup:
-        for widget_key in list(st.session_state):
-            if widget_key.startswith(cleanup):
-                del st.session_state[widget_key]
+        for key in list(state):
+            if key.startswith(cleanup):
+                del state[key]
 
     st.html("""<style>
     .stApp {background:#FAFAF6;color:#183B33}
-    h1 {font-size:40px!important;color:#183B33}
+    h1 {color:#183B33;font-size:40px!important}
     [data-testid="stBaseButton-primary"] {background:#166552;border-color:#166552}
-    [data-testid="stVerticalBlockBorderWrapper"] {border-color:#DCE6DC}
-    input,textarea {background:#FFFEFA}
+    textarea,input {background:#FFFEFA}
+    @media(max-width:640px){h1{font-size:30px!important}}
     </style>""")
     st.title("Next Sprint Action Board")
     st.caption("行动看板 · 第三步 形成行动")
+    st.caption(f"Retrospective · {retro_id}")
+    if demo_mode:
+        st.info("Demo mode · 演示模式，尚未写入数据库。记录仅暂存在本次会话。")
+
     try:
-        actions = list(load_actions())
+        actions = [normalize_action(item) for item in load_actions()]
+        # M5 must scope legacy records with no retro_id before returning them.
+        actions = [item for item in actions if item.get("retro_id", retro_id) == retro_id]
+        if any(not item["action_id"] for item in actions):
+            raise ValueError("Missing action ID")
+        if len({item["action_id"] for item in actions}) != len(actions):
+            raise ValueError("Duplicate action IDs")
     except Exception:
-        st.error("Could not load saved actions. Please reopen the board and retry.")
+        st.error("Could not read actions. Please retry · 读取行动失败，请重试。")
         return
 
-    state = st.session_state
-    if state.pop("m1_saved", False):
-        st.success("Action saved · 已保存")
+    eligible = {}
+    for item in decisions:
+        if item.get("retro_id", retro_id) != retro_id:
+            continue
+        if item.get("decision_status") not in DECISION_STATUSES:
+            continue
+        if not all(isinstance(item.get(field), str) and item[field].strip()
+                   for field in ("decision_id", "theme_id", "theme_title", "decision_text")):
+            st.warning("A decision is missing required fields. Ask the facilitator to check it.")
+            continue
+        if item["decision_id"] in eligible:
+            st.error("Duplicate decision IDs. Please check the saved decisions.")
+            return
+        eligible[item["decision_id"]] = dict(item)
 
-    st.subheader("Saved actions · 已保存的行动与进度")
+    if state.pop(prefix + "saved", False):
+        st.success("Demo action stored · 已暂存演示行动" if demo_mode else "Action saved · 行动已保存")
+    st.subheader("Saved actions · 已有行动与进度")
     for column, (status, label) in zip(st.columns(3), STATUSES.items()):
-        column.metric(label, sum(action.get("status") == status for action in actions))
+        column.metric(label, sum(item.get("status") == status for item in actions))
     if not actions:
-        st.info("No saved actions yet. Create one from a confirmed theme below.")
-
+        st.info("No actions yet. Choose a team decision below · 从下方小组决定创建行动。")
     for action in actions:
         with st.container(border=True):
-            st.text(action["task"])
-            st.text(f"{action['owner']} · {action['due']} · {STATUSES.get(action['status'], action['status'])}")
-            st.text(f"Success criterion · {action['criteria']}")
-            st.text("Source · " + " / ".join(filter(None, (
-                action.get("source_theme_id"),
-                action.get("source_theme_title"),
-                ", ".join(action.get("source_feedback_ids") or []),
-            ))))
-            if action["status"] == DONE and action.get("evidence"):
-                st.text(f"Evidence · {action['evidence']}")
-            if st.button("Edit action", key=f"m1_edit_{action['id']}"):
-                state["m1_editor"] = ("edit", action["id"])
+            st.text(action.get("task", "Untitled action"))
+            st.text(f"{action.get('owner', '—')} · {action['due_date']} · {STATUSES.get(action['status'], action['status'])}")
+            st.text("Success criterion · " + action["success_criteria"])
+            st.caption("Decision · " + (action.get("decision_id") or "Needs linking · 待关联决定"))
+            if action.get("evidence"):
+                st.text("Completion evidence · " + action["evidence"])
+            if st.button("Edit action · 编辑行动", key=prefix + "edit_" + action["action_id"]):
+                state[prefix + "editor"] = ("edit", action["action_id"])
 
-    st.subheader("Confirmed themes · 主持人已确认的主题")
-    themes = {
-        theme["id"]: theme for theme in review_results
-        if theme.get("status") == "accepted" and theme.get("id") and theme.get("feedback_ids")
-    }
-    if not themes:
-        st.info("Waiting for the facilitator to confirm a theme.")
-    for theme in themes.values():
+    st.subheader("Team decisions · 小组决定")
+    if not eligible:
+        st.info("Waiting for an adopted or trial decision · 等待已采纳或先试行的决定。")
+    for decision in eligible.values():
         with st.container(border=True):
-            st.text(f"{theme['id']} · {theme['title']}")
-            if theme.get("summary"):
-                st.text(theme["summary"])
-            st.text("Source feedback · " + ", ".join(theme["feedback_ids"]))
-            if st.button(f"Create action for {theme['id']}", key=f"m1_add_{theme['id']}"):
-                state["m1_editor"] = ("new", theme["id"])
+            st.text(f"{decision['decision_id']} · {decision['theme_title']}")
+            st.caption(DECISION_STATUSES[decision["decision_status"]])
+            st.text(decision["decision_text"])
+            if st.button("Create action · 创建行动", key=prefix + "new_" + decision["decision_id"]):
+                state[prefix + "editor"] = ("new", decision["decision_id"])
 
-    selection = state.get("m1_editor")
+    selection = state.get(prefix + "editor")
     if selection:
         mode, identifier = selection
-        existing = next((action for action in actions if action["id"] == identifier), None) if mode == "edit" else None
-        theme = themes.get(identifier) if mode == "new" else None
-        if existing is None and theme is None:
-            st.warning("The selected action or confirmed theme is no longer available.")
-            state.pop("m1_editor", None)
+        existing = next((item for item in actions if item["action_id"] == identifier), None) if mode == "edit" else None
+        decision = eligible.get(identifier) if mode == "new" else None
+        if existing is None and decision is None:
+            st.warning("The selected record is no longer available · 所选记录已变更，请重新选择。")
+            state.pop(prefix + "editor", None)
             return
-        render_editor(identifier, existing, theme, upsert_action)
+        render_editor(prefix, retro_id, identifier, existing, decision, eligible, upsert_action)
 
 
-def render_editor(identifier, existing, theme, upsert_action):
+def render_editor(prefix, retro_id, identifier, existing, decision, eligible, upsert_action):
+    state = st.session_state
     original = existing or {}
-    key = f"m1_form_{'edit' if existing else 'new'}_{identifier}"
-    st.subheader("Edit action · 编辑行动" if existing else "Create action · 新建行动")
-    if st.button("Close editor · 收起表单", key=f"{key}_cancel"):
-        st.session_state.pop("m1_editor", None)
+    key = prefix + ("edit_" if existing else "new_") + identifier + "_field_"
+    st.subheader("Edit action · 编辑行动" if existing else "Create action · 创建行动")
+    if st.button("Close editor · 收起", key=key + "cancel"):
+        state.pop(prefix + "editor", None)
         st.rerun()
 
-    source = original if existing else {
-        "source_theme_id": theme["id"], "source_theme_title": theme["title"],
-        "source_feedback_ids": theme["feedback_ids"], "confirmation_status": theme["status"],
-    }
-    st.text("Source · " + " / ".join(filter(None, (
-        source.get("source_theme_id"), source.get("source_theme_title"),
-        ", ".join(source.get("source_feedback_ids") or []),
-    ))))
-    status_choices = list(STATUSES)
-    initial_status = original.get("status", status_choices[0])
-    status = st.selectbox(
-        "Status · 进度", status_choices, format_func=STATUSES.get,
-        index=status_choices.index(initial_status) if initial_status in STATUSES else 0,
-        key=f"{key}_status",
-    )
-    task = st.text_input("Action · 行动", value=original.get("task", ""), key=f"{key}_task").strip()
-    owner = st.text_input("Owner · 负责人", value=original.get("owner", ""), key=f"{key}_owner").strip()
-    due = st.date_input(
-        "Due date · 截止日期",
-        value=date.fromisoformat(original["due"]) if original.get("due") else None,
-        key=f"{key}_due",
-    )
-    criteria = st.text_area("Success criterion · 完成标准", value=original.get("criteria", ""), key=f"{key}_criteria").strip()
-    evidence = original.get("evidence", "")
-    if status == DONE:
-        evidence = st.text_area("Completion evidence · 完成证据", value=evidence, key=f"{key}_evidence").strip()
+    decision_id = original.get("decision_id") if existing else decision["decision_id"]
+    if existing and not decision_id:
+        st.warning("This older action needs a team decision · 请为旧版行动手动关联小组决定。")
+        decision_id = st.selectbox(
+            "Link decision · 关联决定", list(eligible), index=None,
+            format_func=lambda value: f"{value} · {eligible[value]['decision_text']}", key=key + "decision",
+        )
+    linked = eligible.get(decision_id)
+    st.caption("Decision · " + (decision_id or "请选择小组决定"))
+    if linked:
+        st.text(linked["decision_text"])
 
-    if not st.button("Save action · 保存行动", type="primary", key=f"{key}_save"):
+    status = st.selectbox(
+        "Status · 进度", list(STATUSES), format_func=STATUSES.get,
+        index=list(STATUSES).index(original.get("status", "todo")) if original.get("status", "todo") in STATUSES else 0,
+        key=key + "status",
+    )
+    task = st.text_input("Action · 行动", value=original.get("task", ""), key=key + "task").strip()
+    owner = st.text_input("Owner code · 负责人组内代号", value=original.get("owner", ""), key=key + "owner").strip()
+    due = original.get("due_date")
+    try:
+        initial_date = date.fromisoformat(due) if due else None
+    except (TypeError, ValueError):
+        initial_date = None
+        st.warning("Please correct the stored due date · 请重新填写截止日期。")
+    due_date = st.date_input("Due date · 截止日期", value=initial_date, key=key + "due_date")
+    criteria = st.text_area("Success criterion · 完成标准", value=original.get("success_criteria", ""), key=key + "criteria").strip()
+    evidence = original.get("evidence", "")
+    if status == "done":
+        evidence = st.text_area("Completion evidence · 完成证据", value=evidence, key=key + "evidence").strip()
+    if not st.button("Save action · 保存行动", type="primary", key=key + "save"):
         return
-    if not all((task, owner, due, criteria)):
-        st.error("Fill in action, owner, due date and success criterion.")
+    if not decision_id:
+        st.error("Choose a team decision first · 请先关联小组决定。")
         return
-    if status == DONE and not evidence:
-        st.error("Add completion evidence before marking the action done.")
+    if not all((task, owner, due_date, criteria)):
+        st.error("Fill in action, owner, due date and success criterion · 请完整填写四个必填项。")
         return
-    action_id = original.get("id") or st.session_state.setdefault(f"{key}_action_id", str(uuid4()))
+    if status == "done" and not evidence:
+        st.error("Add completion evidence · 标记完成前请填写证据。")
+        return
+
     now = datetime.now(timezone.utc).isoformat()
+    action_id = original.get("action_id") or state.setdefault(key + "action_id", "A-" + uuid4().hex)
     action = {
-        **source,
-        "id": action_id,
-        "created_at": original.get("created_at") or now,
-        "updated_at": now,
-        "task": task,
-        "owner": owner,
-        "due": due.isoformat(),
-        "criteria": criteria,
-        "status": status,
-        "evidence": evidence,
+        **original, "retro_id": retro_id, "action_id": action_id,
+        "decision_id": decision_id, "task": task, "owner": owner,
+        "due_date": due_date.isoformat(), "status": status,
+        "success_criteria": criteria, "evidence": evidence,
+        "created_at": original.get("created_at") or now, "updated_at": now,
     }
+    # Older clients can still read their original field names after an edit.
+    for old, current in (("id", "action_id"), ("due", "due_date"), ("criteria", "success_criteria")):
+        if old in original:
+            action[old] = action[current]
     try:
         upsert_action(action)
     except Exception:
-        st.error("Could not save the action. Your entries are still in the form.")
+        st.error("Could not save. Entries retained · 保存失败，输入已保留，请重试。")
         return
-
-    st.session_state.pop("m1_editor", None)
-    st.session_state["m1_saved"] = True
-    st.session_state["m1_clear_prefix"] = key + "_"
+    state.pop(prefix + "editor", None)
+    state[prefix + "saved"] = True
+    state[prefix + "clear"] = key
     st.rerun()
 
 
@@ -183,12 +219,11 @@ def load_demo_actions():
 
 
 def upsert_demo_action(action):
-    by_id = {item["id"]: item for item in load_demo_actions()}
-    by_id[action["id"]] = action
-    st.session_state["m1_demo_actions"] = list(by_id.values())
+    actions = {item.get("action_id", item.get("id")): item for item in load_demo_actions()}
+    actions[action["action_id"]] = action
+    st.session_state["m1_demo_actions"] = list(actions.values())
 
 
 if __name__ == "__main__":
     st.set_page_config(page_title="Action Board | Retro Without Blame", layout="wide")
-    st.caption("Demo uses sample themes. Records are kept for this session only.")
-    render_action_board(SAMPLE_THEMES, load_demo_actions, upsert_demo_action)
+    render_action_board(DEMO_DECISIONS, load_demo_actions, upsert_demo_action, retro_id="R01", demo_mode=True)
