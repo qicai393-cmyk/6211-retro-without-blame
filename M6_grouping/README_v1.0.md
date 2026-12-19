@@ -41,6 +41,14 @@ Screenshots (by 2026-12-18): six AI-conversation screenshots archived in `eviden
 
 - `v1.1_tuning_review_template.md`: BLANK template (not a result) for judging C03–C07 after the tester's v1.1 run on FB01–FB15; includes per-case pass criteria and guardrail re-checks.
 
+Added (2026-12-19) — full v1.1 tuning output:
+- `tuning_output_v1.1.json`: the tester's complete v1.1 reply on FB01–FB15, matching the second v1.1 tuning screenshot. Screenshots remain the AI-use evidence; this JSON is the machine-checkable content evidence.
+- `validation_report_tuning_v1.1.txt`: validator warnings NONE; 15 IDs each once, all pending, 7 themes, title word counts `[3,3,3,2,3,3,3]`, no FB15 identity strings, all four v1.1 rules verified.
+- `v1.1_tuning_verdicts_v1.0.md`: final verdicts from the full JSON — C03/C04/C05/C06 fixed, C07 not fixed (note-level, no fix required), all guardrails hold; pending human confirmation.
+- `error_log_v1.0.csv`: C03–C07 retest status updated from the full JSON; C21 added.
+
+This is a regression check on the already-used tuning set, not a blind test. v1.1 stays DRAFT until a tester-run fresh blind set is validated.
+
 Anglicization (2026-12-18): at the tester's request, the whole package was made English-only. The Chinese `theme_title_zh` values in the three raw outputs were replaced with matching English titles, Chinese string literals in `validate_grouping_v1.0.py` (logic unchanged) were translated, all documentation was translated, and the Chinese-named review-notes file was renamed `file_review_notes_v1.0.md`. All three validation reports were regenerated from the anglicized files with identical structural results; all affected SHA-256 values were recomputed (see `test_run_metadata_v1.0.md`). The original Chinese-language version remains in GitHub commit history; see error-log C15.
 
 Correction (2026-12-18): at the tester's clarification, the previously mis-recorded model value "GPT-6 Luna" was replaced throughout with **ChatGPT default model (free version)**, and the tester confirmed that the relative "yesterday" timestamp in the two v1.0 screenshots refers to 2026-12-17. Both remain tester post-hoc statements; no test result was reinterpreted. See error-log C17 and the "Correction note" in `test_run_metadata_v1.0.md`.
@@ -49,6 +57,6 @@ Unchanged in content except the anglicization above: `prompt_grouping_v1.0.txt`,
 
 ## Handoff
 - `M6_test_summary_v1.0.md`: one-page summary of both rounds, limits and open items. Test date (2026-12-17) back-filled and model (ChatGPT default model, free version) corrected 2026-12-18 by the tester; the fresh-conversation confirmation remains [to be filled].
-- `error_log_v1.0.csv` also has C12 for missing run metadata, C13 for the closed FB11 tag review, C14 for the v1.1 control run, C15 for the anglicization record and C17 for the 2026-12-18 model/date correction.
+- `error_log_v1.0.csv` also has C12 for missing run metadata, C13 for the closed FB11 tag review, C14 for the v1.1 control run, C15 for the anglicization record, C17 for the 2026-12-18 model/date correction, C19 for the assistant-run fresh blind set and C21 for the full v1.1 tuning JSON validation.
 - `test_run_metadata_v1.0.md`: model (ChatGPT default model, free version, corrected 2026-12-18) and date (2026-12-17) recorded with both local-raw and LF-normalised SHA-256 columns; fresh-conversation confirmation still to be provided by the tester before final handoff. The blind raw output is saved separately and showed no tuning-material contamination in the 2026-12-17 file check; conversation-level confirmation is still the tester's responsibility.
 - `file_review_notes_v1.0.md`: per-file review notes (formerly the Chinese-named file).

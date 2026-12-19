@@ -56,7 +56,7 @@ Status: **draft, pending human review**. The conclusion is "usable as a grouping
 
 - The tester re-ran the already-used blind set FB16–FB21 with the v1.1 prompt, saving the output as `blind_output_v1.1_control.json`; the v1.0 `blind_output_raw.json` was preserved.
 - Structural check: warnings NONE, 5 themes, 6 IDs each once. Semantically, C08 (FB20 amplified summary), C09 (FB16/17 timing/causality) and C10 (FB19 wording) are all judged **fixed**, with per-item evidence in `v1.1_control_review_v1.0.md`.
-- **Important limit:** this is a control/regression test, **not a blind test**, and is not evidence of v1.1 generalisation. C03–C07 (tuning set) were not verified; use of the v1.1 prompt is confirmed by screenshot (section 10), but whether the conversation was fresh remains unproven. v1.1 remains DRAFT and must not be submitted as a validated version. Formal validation requires running v1.1 on tuning set FB01–FB15 and on a fresh blind set.
+- **Important limit:** this control run is **not a blind test** and is not evidence of v1.1 generalisation. Use of the v1.1 prompt is confirmed by screenshot (section 10). C03–C07 on the tuning set were later checked against the full v1.1 tuning JSON (section 11) — that is also a regression check on an already-used set, not a blind test. v1.1 remains DRAFT and must not be submitted as a validated version until a tester-run fresh blind set is validated.
 
 ## 7. Anglicization, 2026-12-18
 
@@ -72,7 +72,7 @@ At the tester's clarification, the model value was corrected from "GPT-6 Luna" t
 2. Review raw outputs item by item and finalise `retest_status` for C01–C12; C11 is closed by tester confirmation (C18); C13 is closed; C08/C09/C10 were fixed in the v1.1 control run and are pending human confirmation (C14); C15 records the full anglicization; C17 records the 2026-12-18 model/date correction.
 3. Formal v1.1 validation is still required: save the v1.1 tuning-run reply on FB01–FB15 as `tuning_output_v1.1.json` to verify C03–C07 (the screenshot is archived but not machine-checkable), and use a fresh blind set in a fresh conversation. Until then v1.1 stays DRAFT.
 4. Six screenshots were archived by 2026-12-18 (section 10), including a blind conversation-start frame (C11 closed by tester confirmation) and two v1.1 tuning-run frames; run date recorded as 2026-12-17 by tester note (C20); a legible model-selector frame and an absolute-date frame are still missing.
-5. C03–C07 verdicts drafted from the visible v1.1 tuning screenshot (`v1.1_tuning_verdicts_v1.0.md`): C03/C05/C06 fixed, C04 fixed on tag/no-causality with an identity caveat, C07 not verifiable from clipped text. Pending human confirmation and a full `tuning_output_v1.1.json`.
+5. ~~C03–C07 verdicts from the clipped screenshot~~: superseded by the full `tuning_output_v1.1.json` supplied 2026-12-19. Validator warnings NONE; C03/C04/C05/C06 fixed, C07 not fixed (note-level, no fix required), all guardrails hold (`v1.1_tuning_verdicts_v1.0.md`, section 11). Pending human confirmation.
 6. A fresh blind set FB22–FB29 was run with v1.1 by the assistant (`v1.1_fresh_blind_run_v1.0.md`); structural check passed. Supporting evidence only — tester must reproduce in a fresh ChatGPT conversation; v1.1 remains DRAFT.
 
 ## 10. Screenshot evidence, 2026-12-18
@@ -84,6 +84,13 @@ Six AI-conversation screenshots are archived in `evidence/M6/` (hashes and full 
 - v1.1 control run: `M6_v1.1_control_run_FB16_FB21.png` — directly confirms `prompt_grouping_v1.1.txt` was used with FB16–FB21 (C14).
 - Blind conversation start (added 2026-12-18): `M6_blind_run_v1.0_conversation_start_FB16_FB21.png` — scrolled to the conversation top, showing the blind input as the first message with no tuning context above; tester confirmed this is the FB16–FB21 blind run at the conversation top, closing C11.
 - v1.1 tuning run (added 2026-12-18): `M6_v1.1_tuning_run_FB01_FB15.png` — `prompt_grouping_v1.1.txt` + FB01–FB15 + JSON answer; evidences v1.1 was applied to the tuning set.
-- Second v1.1 tuning run (added 2026-12-18): `M6_v1.1_tuning_run_FB01_FB15_second.png` — content differs from the first; tester identified this as the `tuning_output_v1.1.json` run. Code block clipped on the right; C03–C07 verdicts drafted from visible text in `v1.1_tuning_verdicts_v1.0.md` (pending confirmation).
+- Second v1.1 tuning run (added 2026-12-18): `M6_v1.1_tuning_run_FB01_FB15_second.png` — content differs from the first; tester identified this as the `tuning_output_v1.1.json` run. The full JSON supplied 2026-12-19 matches this frame; C03–C07 verdicts finalised from that JSON in section 11.
 
 These confirm which prompt, dataset and answer belong to each round; the conversation-start frame plus the tester's 2026-12-18 confirmation closes C11 (fresh conversation). They **do not confirm** the model name (no selector in frame). The tester confirmed 2026-12-18 that "yesterday" means 2026-12-17, but no frame shows an absolute date. The two blind frames carry different relative times (13:38 vs 15:56); the tester confirmed both are the same FB16–FB21 run. Screenshots are preserved unedited; Chinese titles visible in the v1.0 and v1.1 tuning frames are pre-anglicization originals.
+
+## 11. Full v1.1 tuning output, 2026-12-19
+
+- The tester supplied the complete v1.1 tuning reply as `tuning_output_v1.1.json` (FB01–FB15), matching the archived second v1.1 tuning screenshot. Screenshots remain the AI-use evidence; this JSON is the machine-checkable content evidence — neither replaces the other.
+- `validation_report_tuning_v1.1.txt`: validator warnings NONE; 15 IDs each once, all `pending`, 7 themes, title word counts `[3,3,3,2,3,3,3]`, no FB15 identity strings, all four v1.1 rules verified.
+- Verdicts (`v1.1_tuning_verdicts_v1.0.md`, now final): **C03, C04, C05, C06 fixed**; **C07 not fixed** (note-level, no fix required); guards FB11 / FB13–FB14 / FB07–FB08–FB12 / FB15 identity all hold. Error-log C03–C07 updated, C21 added.
+- This is a regression check on the already-used tuning set, **not a blind test**. Final confirmation is human and v1.1 stays DRAFT until a tester-run fresh blind set is validated.

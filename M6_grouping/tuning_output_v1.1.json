@@ -1,0 +1,139 @@
+{
+  "themes": [
+    {
+      "theme_id": "T01",
+      "theme_title_en": "Acceptance Criteria Changes",
+      "theme_title_zh": "Acceptance Criteria Changes",
+      "summary_en": "Multiple records describe acceptance criteria changing after work began. The updates involved additional export fields, edge cases, and uncertainty about when the revised criteria took effect. Earlier implementation and estimates required further checking or scope reconfirmation.",
+      "feedback_ids": ["FB01", "FB02", "FB03", "FB04"],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "Acceptance criteria were updated after sprint work started, adding two export fields.",
+          "feedback_ids": ["FB01"],
+          "status_tag": "factual_observation"
+        },
+        {
+          "point_en": "Acceptance criteria were updated mid-sprint with edge cases not included in the initial ticket.",
+          "feedback_ids": ["FB02"],
+          "status_tag": "factual_observation"
+        },
+        {
+          "point_en": "The task was understood and estimated based on the acceptance criteria available at kickoff; endpoints built against the earlier criteria required extra checking after the criteria shifted.",
+          "feedback_ids": ["FB03"],
+          "status_tag": "factual_observation"
+        },
+        {
+          "point_en": "Acceptance criteria changed after work began, but there was no clear timestamp showing when the update took effect.",
+          "feedback_ids": ["FB04"],
+          "status_tag": "factual_observation"
+        }
+      ]
+    },
+    {
+      "theme_id": "T02",
+      "theme_title_en": "Test Environment Issues",
+      "theme_title_zh": "Test Environment Issues",
+      "summary_en": "Multiple records describe interruptions or configuration issues affecting testing. Reports include staging environment unavailability during API integration testing, differences between test and local environment configurations, and frequently expiring test accounts.",
+      "feedback_ids": ["FB05", "FB06", "FB09", "FB10", "FB11"],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "The same wording was reported by multiple accounts: the staging environment went down twice on Wednesday afternoon during API integration testing. Integration and bug re-verification moved to the next day, leaving less time for regression.",
+          "feedback_ids": ["FB05", "FB09"],
+          "status_tag": "factual_observation"
+        },
+        {
+          "point_en": "The same wording was reported by multiple accounts: test environment configuration differed from local setups, and test accounts frequently expired. Debugging took extra time to distinguish environment issues from code bugs.",
+          "feedback_ids": ["FB06", "FB10"],
+          "status_tag": "factual_observation"
+        },
+        {
+          "point_en": "The staging environment was unavailable for most of Wednesday afternoon during API integration testing. Integration testing moved to the next day, leaving less time for regression.",
+          "feedback_ids": ["FB11"],
+          "status_tag": "factual_observation"
+        }
+      ]
+    },
+    {
+      "theme_id": "T03",
+      "theme_title_en": "Test Case Review",
+      "theme_title_zh": "Test Case Review",
+      "summary_en": "A report describes test case review as somewhat slow, with some parts not covered thoroughly. The reported impact was a delay to downstream testing tasks.",
+      "feedback_ids": ["FB07"],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "Test case review felt somewhat slow, and some parts were not covered thoroughly. The report states that this caused some delay to downstream testing tasks.",
+          "feedback_ids": ["FB07"],
+          "status_tag": "opinion_or_incomplete_info"
+        }
+      ]
+    },
+    {
+      "theme_id": "T04",
+      "theme_title_en": "Documentation Updates",
+      "theme_title_zh": "Documentation Updates",
+      "summary_en": "A report describes documentation updates as late and some notes as unclear. Looking up setup steps occasionally slowed down onboarding and handoffs.",
+      "feedback_ids": ["FB08"],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "Documentation updates seemed late, and a few notes were unclear. Looking up setup steps occasionally slowed down onboarding and handoffs.",
+          "feedback_ids": ["FB08"],
+          "status_tag": "opinion_or_incomplete_info"
+        }
+      ]
+    },
+    {
+      "theme_id": "T05",
+      "theme_title_en": "API Review Sequence",
+      "theme_title_zh": "API Review Sequence",
+      "summary_en": "Two accounts describe different sequences involving API review completion and publication of the final contract in the same fictional project. One reports that review was marked complete before the final contract was posted, while the other reports that the contract was posted before review completion. The accounts are retained without determining which sequence is correct.",
+      "feedback_ids": ["FB13", "FB14"],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "The API review was marked complete before the final contract was posted. The frontend used an earlier contract and needed a mapping change.",
+          "feedback_ids": ["FB13"],
+          "status_tag": "coexisting_view_not_adjudicated"
+        },
+        {
+          "point_en": "The final API contract was posted before the review was marked complete. The frontend mapping change appeared to come from a separate implementation issue.",
+          "feedback_ids": ["FB14"],
+          "status_tag": "coexisting_view_not_adjudicated"
+        }
+      ]
+    },
+    {
+      "theme_id": "T06",
+      "theme_title_en": "Search Page Performance",
+      "theme_title_zh": "Search Page Performance",
+      "summary_en": "A report describes slow loading on the search results page for some users. Timing data and reproduction steps were not provided.",
+      "feedback_ids": ["FB12"],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "The search results page loaded slowly for some users. The report describes frustration but does not include timing data or steps to reproduce.",
+          "feedback_ids": ["FB12"],
+          "status_tag": "opinion_or_incomplete_info"
+        }
+      ]
+    },
+    {
+      "theme_id": "T07",
+      "theme_title_en": "Deployment Rollout Delay",
+      "theme_title_zh": "Deployment Rollout Delay",
+      "summary_en": "A report states that a rollout was delayed and includes a deployment-shift detail. The cause of the delay is not specified, and identifying details have been excluded.",
+      "feedback_ids": ["FB15"],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "The rollout was delayed. The report states that only one person was on the late-night deployment shift, but does not establish that this caused the delay. Identifying details have been omitted.",
+          "feedback_ids": ["FB15"],
+          "status_tag": "factual_observation"
+        }
+      ]
+    }
+  ]
+}

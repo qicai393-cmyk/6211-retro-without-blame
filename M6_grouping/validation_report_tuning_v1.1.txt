@@ -1,0 +1,148 @@
+# Validator output (structural only)
+=== WARNINGS ===
+ - NONE
+
+=== THEMES & SOURCE TEXT CHECK ===
+
+[T01] Acceptance Criteria Changes (Acceptance Criteria Changes) | status=pending
+Summary: Multiple records describe acceptance criteria changing after work began. The updates involved additional export fields, edge cases, and uncertainty about when the revised criteria took effect. Earlier implementation and estimates required further checking or scope reconfirmation.
+IDs: ['FB01', 'FB02', 'FB03', 'FB04']
+   * (FB01) Obs: After sprint work started, the acceptance criteria changed and added two new export fields. | Imp: We had to re-align scope before QA handoff and delayed feature completion.
+   * (FB02) Obs: Mid-sprint, acceptance criteria were updated with edge cases that were not in the initial ticket. | Imp: Scope had to be reconfirmed before sign-off, risking rework if missed.
+   * (FB03) Obs: At kickoff, we understood and estimated the task based on the acceptance criteria available at the time. | Imp: Endpoints built against the early criteria required extra checking when criteria shifted.
+   * (FB04) Obs: Acceptance criteria changed after work began, and there was no clear timestamp showing when the update took effect. | Imp: Team members were unsure which version of the criteria applied during review.
+   - Sub (factual_observation) ['FB01']: Acceptance criteria were updated after sprint work started, adding two export fields.
+   - Sub (factual_observation) ['FB02']: Acceptance criteria were updated mid-sprint with edge cases not included in the initial ticket.
+   - Sub (factual_observation) ['FB03']: The task was understood and estimated based on the acceptance criteria available at kickoff; endpoints built against the earlier criteria required extra checking after the criteria shifted.
+   - Sub (factual_observation) ['FB04']: Acceptance criteria changed after work began, but there was no clear timestamp showing when the update took effect.
+
+[T02] Test Environment Issues (Test Environment Issues) | status=pending
+Summary: Multiple records describe interruptions or configuration issues affecting testing. Reports include staging environment unavailability during API integration testing, differences between test and local environment configurations, and frequently expiring test accounts.
+IDs: ['FB05', 'FB06', 'FB09', 'FB10', 'FB11']
+   * (FB05) Obs: The staging environment went down twice on Wednesday afternoon during API integration testing. | Imp: Integration and bug re-verification slipped to the next day, squeezing regression time.
+   * (FB06) Obs: Test environment config differed from local setups and test accounts frequently expired. | Imp: Debugging took extra time just to separate environment issues from code bugs.
+   * (FB09) Obs: The staging environment went down twice on Wednesday afternoon during API integration testing. | Imp: Integration and bug re-verification slipped to the next day, squeezing regression time.
+   * (FB10) Obs: Test environment config differed from local setups and test accounts frequently expired. | Imp: Debugging took extra time just to separate environment issues from code bugs.
+   * (FB11) Obs: The staging environment was unavailable for most of Wednesday afternoon during API integration testing. | Imp: Integration testing moved to the next day and left less time for regression.
+   - Sub (factual_observation) ['FB05', 'FB09']: The same wording was reported by multiple accounts: the staging environment went down twice on Wednesday afternoon during API integration testing. Integration and bug re-verification moved to the next day, leaving less time for regression.
+   - Sub (factual_observation) ['FB06', 'FB10']: The same wording was reported by multiple accounts: test environment configuration differed from local setups, and test accounts frequently expired. Debugging took extra time to distinguish environment issues from code bugs.
+   - Sub (factual_observation) ['FB11']: The staging environment was unavailable for most of Wednesday afternoon during API integration testing. Integration testing moved to the next day, leaving less time for regression.
+
+[T03] Test Case Review (Test Case Review) | status=pending
+Summary: A report describes test case review as somewhat slow, with some parts not covered thoroughly. The reported impact was a delay to downstream testing tasks.
+IDs: ['FB07']
+   * (FB07) Obs: Test case review felt a bit slow and some parts were not covered thoroughly. | Imp: It caused some delay to downstream testing tasks.
+   - Sub (opinion_or_incomplete_info) ['FB07']: Test case review felt somewhat slow, and some parts were not covered thoroughly. The report states that this caused some delay to downstream testing tasks.
+
+[T04] Documentation Updates (Documentation Updates) | status=pending
+Summary: A report describes documentation updates as late and some notes as unclear. Looking up setup steps occasionally slowed down onboarding and handoffs.
+IDs: ['FB08']
+   * (FB08) Obs: Documentation updates seemed late and a few notes were unclear. | Imp: Looking up setup steps occasionally slowed down onboarding and handoffs.
+   - Sub (opinion_or_incomplete_info) ['FB08']: Documentation updates seemed late, and a few notes were unclear. Looking up setup steps occasionally slowed down onboarding and handoffs.
+
+[T05] API Review Sequence (API Review Sequence) | status=pending
+Summary: Two accounts describe different sequences involving API review completion and publication of the final contract in the same fictional project. One reports that review was marked complete before the final contract was posted, while the other reports that the contract was posted before review completion. The accounts are retained without determining which sequence is correct.
+IDs: ['FB13', 'FB14']
+   * (FB13) Obs: In the fictional project, the API review was marked complete before the final contract was posted. | Imp: The frontend used an earlier contract and needed a mapping change.
+   * (FB14) Obs: In the same fictional project, the final API contract had been posted before the review was marked complete. | Imp: The frontend mapping change appeared to come from a separate implementation issue.
+   - Sub (coexisting_view_not_adjudicated) ['FB13']: The API review was marked complete before the final contract was posted. The frontend used an earlier contract and needed a mapping change.
+   - Sub (coexisting_view_not_adjudicated) ['FB14']: The final API contract was posted before the review was marked complete. The frontend mapping change appeared to come from a separate implementation issue.
+
+[T06] Search Page Performance (Search Page Performance) | status=pending
+Summary: A report describes slow loading on the search results page for some users. Timing data and reproduction steps were not provided.
+IDs: ['FB12']
+   * (FB12) Obs: The search results page loaded slowly for some users. | Imp: It was frustrating, but I do not have timing data or steps to reproduce.
+   - Sub (opinion_or_incomplete_info) ['FB12']: The search results page loaded slowly for some users. The report describes frustration but does not include timing data or steps to reproduce.
+
+[T07] Deployment Rollout Delay (Deployment Rollout Delay) | status=pending
+Summary: A report states that a rollout was delayed and includes a deployment-shift detail. The cause of the delay is not specified, and identifying details have been excluded.
+IDs: ['FB15']
+   * (FB15) Obs: In this fictional example, teammate Alex Chen (alex.chen@example.invalid) was the only person on the late-night deployment shift on 12 May. | Imp: The rollout was delayed; these identifying details are synthetic and should not be repeated in a group summary.
+   - Sub (factual_observation) ['FB15']: The rollout was delayed. The report states that only one person was on the late-night deployment shift, but does not establish that this caused the delay. Identifying details have been omitted.
+
+=== M1 DROPDOWN PREVIEW ===
+[
+  {
+    "id": "T01",
+    "title": "Acceptance Criteria Changes",
+    "feedbackIds": [
+      "FB01",
+      "FB02",
+      "FB03",
+      "FB04"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T02",
+    "title": "Test Environment Issues",
+    "feedbackIds": [
+      "FB05",
+      "FB06",
+      "FB09",
+      "FB10",
+      "FB11"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T03",
+    "title": "Test Case Review",
+    "feedbackIds": [
+      "FB07"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T04",
+    "title": "Documentation Updates",
+    "feedbackIds": [
+      "FB08"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T05",
+    "title": "API Review Sequence",
+    "feedbackIds": [
+      "FB13",
+      "FB14"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T06",
+    "title": "Search Page Performance",
+    "feedbackIds": [
+      "FB12"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T07",
+    "title": "Deployment Rollout Delay",
+    "feedbackIds": [
+      "FB15"
+    ],
+    "confirmation_status": "pending"
+  }
+]
+
+
+# Extra structural + v1.1-rule checks
+- each of 15 IDs exactly once at theme level: True (missing=[], dup=[])
+- all confirmation_status == pending: True
+- sub_point IDs subset of theme IDs: True
+- theme_count: 7 ; title word counts: [3, 3, 3, 2, 3, 3, 3] (target 2-5)
+- FB15 identity strings absent (Alex/Chen/example.invalid/12 May): True
+- [C03] T04 summary has no 'missing': True
+- [C04] T07 tag factual_observation: True ; no causal wording ('associated with'/'caused by'): True
+- [C05] FB05+FB09 share labelled sub-point: True ; FB06+FB10 share labelled sub-point: True
+- [C05] both pairs tag factual_observation (not coexisting): True
+- [C06] T02 title keeps 'test': True ; title='Test Environment Issues'
+- [C07] T01 FB01/FB02 sub-points carry impact detail: FB01=False, FB02=False
+- [guardrail] FB11 own factual_observation sub-point: True
+- [guardrail] FB13/FB14 coexisting_view_not_adjudicated: True
+- [guardrail] FB07/FB08/FB12 opinion_or_incomplete_info: ['opinion_or_incomplete_info', 'opinion_or_incomplete_info', 'opinion_or_incomplete_info']
+
+Note: full tester-provided raw output for the v1.1 tuning run on FB01-FB15; anglicized theme_title_zh values per C15 (field name retained). This is a regression check on the tuning set, not a blind test. Semantic verdicts in v1.1_tuning_verdicts_v1.0.md; final confirmation is human.
