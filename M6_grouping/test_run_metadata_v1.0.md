@@ -29,9 +29,13 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `run_validation.py` | `774fda9039a3d18b9dbccb67e5dd23d34be72452600be0004eadffb35dbad81c` | same (LF only) |
 | `blind_output_v1.1_control.json` | `7aa996b9196e014b53abe5add625d937601ab7cae3ec370737bc5fe673fc50b0` | same (LF only) |
 | `validation_report_v1.1_control.txt` | `df5784c1c1466d7b76ed13fcedc9c68a2d79cb284592d160b165f54215b7dbd2` | `f232c2e09b25fe01c584da580c6f04a419ecef85518d1ed3c808938bbff5085c` |
-| `v1.1_control_review_v1.0.md` | `5cf18c2baac917b18b5f77458d1b29c94941a36c584849cf292ea619796a799b` | same (LF only) |
+| `v1.1_control_review_v1.0.md` | `2cc77e689bf8ef72504de8adcd23ec101a279870b57775303f82c89bca579a1b` | same (LF only) |
 | `tuning_output_v1.1.json` | `3dbdfb7214c21d4a6d207797bc73950365bf969ff2136c0ab7a666d2296c9437` | same (LF only) |
-| `validation_report_tuning_v1.1.txt` | `8c303f8744a02c13a23ea64e048ae6be68c6571dcdcfbb128b1e1b01d759dab5` | same (LF only) |
+| `validation_report_tuning_v1.1.txt` | `8c303f8744a02c13a23ea64e048ae6be68c6571dcdcfbb128b1e1b01d759dab5` | `a433aeda4b3262b3e09413565ac6a23dd63132528ef77784b96575a09efa0ff6` |
+| `blind_output_v1.1_FB22_FB29_tester.json` | `ca7cc27c4bb34435aab333a96a3dd46910bf49332baa195b08e06caf9a1fc790` | same (LF only) |
+| `validation_report_v1.1_FB22_FB29_tester.txt` | `03e70a9eecbd21164c6e969ffc1297b5c37ec460dca45eda865c4e21d4c6ff44` | `dfae9c61e0af2776b2b83fe0b115797896963bf2238f2e85e98c55d1679bf282` |
+| `v1.1_blind_run_verdicts_v1.0.md` | `54e8a15daccdb59c550b713adc3bdcc10bda3e2a67e195e44ecb839956620764` | same (LF only) |
+| `error_log_v1.0.csv` | `e4bb573dd81d074bafe13b10bd1fb3917b7350b3f548a14fc24c4c08e57933d3` | `e8ad80bbafb572140f8c3812af3e4c738a388fb545ad241416aa0345355bdbee` |
 
 Checksums were first computed on 2026-12-17 and recomputed on 2026-12-18 after the anglicization pass; recompute is expected because the Chinese title values and validator strings changed. The pre-anglicization version remains in GitHub commit history. Checksums detect later unauthorised changes.
 
@@ -44,7 +48,7 @@ Checksums were first computed on 2026-12-17 and recomputed on 2026-12-18 after t
 
 ## Screenshot evidence collected (2026-12-18)
 
-Six AI-conversation screenshots were archived under `evidence/M6/` (see that directory's README for hashes and evidentiary limits):
+Seven AI-conversation screenshots were archived under `evidence/M6/` (see that directory's README for hashes and evidentiary limits):
 
 - `M6_tuning_run_v1.0_FB01_FB15.png`: tuning round, 2026-12-17 13:34 (relative time), prompt v1.0 + `feedback_tuning_FB01_FB15.json` + model JSON answer.
 - `M6_blind_run_v1.0_FB16_FB21.png`: blind round, 2026-12-17 15:56 (relative time), v1.0 prompt pasted inline + only `feedback_blind_test_FB16_FB21.json` as data, with the 5-theme answer. The visible input contains no tuning output/labels/expected groupings — input-side evidence that no tuning material was pasted into this round.
@@ -52,6 +56,7 @@ Six AI-conversation screenshots were archived under `evidence/M6/` (see that dir
 - `M6_blind_run_v1.0_conversation_start_FB16_FB21.png` (added 2026-12-18): blind round scrolled to the conversation top, "yesterday 13:38", with the `feedback_blind_test_FB16_FB21.json` upload + full v1.0 prompt as the **first message** and the 5-theme answer below (same output as `blind_output_raw.json`). This is fresh-conversation evidence for C11: no tuning context above the blind input. The tester confirmed 2026-12-18 that this frame is the FB16–FB21 blind run scrolled to the conversation top ("starts from the very top") and that the 13:38 and 15:56 blind frames are the same run — this closes C11.
 - `M6_v1.1_tuning_run_FB01_FB15.png` (added 2026-12-18): v1.1 tuning run, uploads `prompt_grouping_v1.1.txt` + `feedback_tuning_FB01_FB15.json`, instruction "using the prompt to run fb1-15, output json", with the JSON answer below (Chinese `theme_title_zh` values visible). Direct evidence that v1.1 was applied to the tuning set; screenshot only, not a machine-checkable raw JSON (see C18).
 - `M6_v1.1_tuning_run_FB01_FB15_second.png` (added 2026-12-18): a **second** v1.1 tuning run, content differs from the first (e.g. T02 titled "Test Environment Issues", T07 tag `factual_observation`). The tester stated this run corresponds to `tuning_output_v1.1.json`; the full JSON supplied 2026-12-19 matches this frame (T01 summary opening, T02 title, T07 tag). The chat UI clips the right of the code block, so long strings are not fully legible in the image; see C20 and evidence README note 6.
+- `M6_v1.1_blind_run_FB22_FB29_tester.png` (added 2026-12-19): the **formal v1.1 blind test** — tester's own ChatGPT run on the fresh unseen set FB22–FB29 in a "New chat" scrolled to the top, showing the dataset + `prompt_grouping_v1.1.txt` as the first message with no tuning material above, instruction "run the test with prompt 1.1", followed by the 5-theme answer. This is the fresh-conversation + v1.1-prompt + unseen-data evidence that promotes v1.1 from DRAFT to VALIDATED (error-log C22); the answer matches `blind_output_v1.1_FB22_FB29_tester.json`. SHA-256 `8f6fdaf3b89bf21ed3832ee0b2d38ae12a8df8e5e6eb0ee612ab6e6fac8e269a`.
 
 Limits, stated explicitly: none of the frames shows the model selector, so screenshots do **not** confirm the model value (ChatGPT default model, free version, remains the tester's post-hoc statement); timestamps are relative, not absolute — the tester confirmed on 2026-12-18 that the "yesterday" label in the two v1.0 frames refers to 2026-12-17, so the relative times 13:34 / 15:56 map to 2026-12-17, but the frames still contain no absolute date. C11 (fresh conversation) is closed by the tester's explicit confirmation of the conversation-start frame. Chinese titles visible in the first two frames and in the v1.1 tuning frame are the original pre-anglicization strings, left unedited to preserve evidence.
 
@@ -64,7 +69,7 @@ Called `validate_grouping_v1.0.py` via `run_validation.py`, writing `validation_
 - The tester re-ran the already-consumed blind set FB16–FB21 with `prompt_grouping_v1.1.txt`, saving output separately as `blind_output_v1.1_control.json`; v1.0's `blind_output_raw.json` was preserved and not overwritten.
 - Nature: **control/regression test, not blind**. FB16–FB21 was already used by v1.0 to discover C08/C09/C10, and the v1.1 rules were written from these three findings; reuse can only verify whether fixes appear, not prove generalisation or serve as blind-test evidence.
 - Structural check: warnings=NONE, 6 IDs each once, all pending, sub_point ID subset, title word counts `[3,4,3,3,3]`, no identity strings / tuning IDs / tuning-specific wording leaked; see `validation_report_v1.1_control.txt`.
-- Per-finding verdict: C08/C09/C10 all judged fixed (pending human confirmation); evidence and source / v1.0 / v1.1 summary comparison in `v1.1_control_review_v1.0.md`; error log C08/C09/C10 updated and C14 added.
+- Per-finding verdict: C08/C09/C10 all judged fixed (confirmed by the human review on 2026-12-19); evidence and source / v1.0 / v1.1 summary comparison in `v1.1_control_review_v1.0.md`; error log C08/C09/C10 updated and C14 added.
 - Not covered: C03–C07 (tuning set) unverified — the v1.1 tuning screenshot exists but a machine-checkable raw JSON is still needed; C11 fresh conversation is now closed by tester confirmation (C18); whether the v1.1 prompt was truly used in the control run is evidenced by screenshot (C14).
 - Model/date: uses the tester's corrected model (ChatGPT default model, free version); the control file was saved 2026-12-18 08:58 (file timestamp).
 
@@ -80,7 +85,17 @@ A new synthetic blind set `feedback_blind_test_FB22_FB29.json` was written and `
 
 ## Full v1.1 tuning output (2026-12-19)
 
-The tester supplied the complete v1.1 tuning reply as `tuning_output_v1.1.json` (FB01–FB15). It matches the archived second v1.1 tuning screenshot, so the screenshot is confirmed as the run that produced this JSON. Per C15, `theme_title_zh` values were anglicized and the field name retained; the original Chinese titles remain visible in the screenshot. `validation_report_tuning_v1.1.txt` records the validator re-run (warnings NONE) plus explicit checks: 15 IDs each once, all `pending`, 7 themes, title word counts `[3,3,3,2,3,3,3]`, no FB15 identity strings, and all four v1.1 rules verified. Verdicts: C03/C04/C05/C06 fixed; C07 not fixed but note-level (no fix required); all guardrails hold. Full detail in `v1.1_tuning_verdicts_v1.0.md`; error-log C03–C07 updated and C21 added. This is a regression check on the tuning set, not a blind test; final confirmation is human and v1.1 stays DRAFT until a tester-run fresh blind set is validated.
+The tester supplied the complete v1.1 tuning reply as `tuning_output_v1.1.json` (FB01–FB15). It matches the archived second v1.1 tuning screenshot, so the screenshot is confirmed as the run that produced this JSON. Per C15, `theme_title_zh` values were anglicized and the field name retained; the original Chinese titles remain visible in the screenshot. `validation_report_tuning_v1.1.txt` records the validator re-run (warnings NONE) plus explicit checks: 15 IDs each once, all `pending`, 7 themes, title word counts `[3,3,3,2,3,3,3]`, no FB15 identity strings, and all four v1.1 rules verified. Verdicts: C03/C04/C05/C06 fixed; C07 not fixed but note-level (no fix required); all guardrails hold. Full detail in `v1.1_tuning_verdicts_v1.0.md`; error-log C03–C07 updated and C21 added. This is a regression check on the tuning set, not a blind test; final confirmation was given by the human review on 2026-12-19, and the tester-run fresh blind set required to validate v1.1 was completed the same day (see "Formal v1.1 blind validation" above).
+
+## Formal v1.1 blind validation (FB22–FB29, 2026-12-19)
+
+The tester ran `prompt_grouping_v1.1.txt` on the fresh unseen blind set `feedback_blind_test_FB22_FB29.json` (8 items, disjoint from FB01–FB21) in a brand-new ChatGPT conversation, and supplied both the conversation screenshot (`evidence/M6/M6_v1.1_blind_run_FB22_FB29_tester.png`, scrolled to the top of a "New chat", no tuning material above) and the verbatim output (`blind_output_v1.1_FB22_FB29_tester.json`, original Chinese `theme_title_zh` retained, saved untouched). This is a genuine blind test — not the earlier assistant-run supporting evidence (C19) and not the non-blind control (C14).
+
+- Structural check `validation_report_v1.1_FB22_FB29_tester.txt`: warnings NONE, 8 IDs each once, all `pending`, sub_point IDs subset, title word counts `[3,3,4,5,3]`, no identity leaks, rule-2 shared-sub-point check pass, FB26/FB27 both `coexisting_view_not_adjudicated`.
+- Semantic verdicts: all four v1.1 rules pass and all guardrails hold; see `v1.1_blind_run_verdicts_v1.0.md`.
+- **Outcome: v1.1 is promoted from DRAFT to VALIDATED.** Error-log C19 is marked superseded by C22; C22 records the formal blind run.
+- Saved untouched rather than anglicized: per the README "save the untouched response" rule and because no anglicization was requested for this run (contrast C15); schema field name `theme_title_zh` retained. The Chinese titles are also visible in the screenshot.
+- Limits: the frame shows no legible model selector and no absolute date, so model identity (ChatGPT default model, free version) and run date remain tester statements (C16/C17/C20); 8 synthetic items, one run per set, so stability across repeated runs/models is not tested.
 
 ## Correction note (2026-12-18)
 
@@ -95,5 +110,7 @@ Both values remain tester statements (post-hoc), not facts captured at run time 
 
 1. ~~Two-round test date and model~~: date 2026-12-17 back-filled by the tester; model = ChatGPT default model (free version), corrected by the tester 2026-12-18. Recorded in this table and section 1 of `M6_test_summary_v1.0.md`.
 2. ~~Confirmation of whether the blind test used a fresh conversation~~: closed 2026-12-18 by tester confirmation of the conversation-start blind frame (C11/C18); the same confirmation is not separately required for the v1.1 control run, which is non-blind. A legible model-selector frame and an absolute-date frame are still missing.
-2b. ~~For the v1.1 tuning run (FB01–FB15), save the full JSON reply as `tuning_output_v1.1.json`~~: closed 2026-12-19. The tester supplied the complete JSON; validator ran with warnings NONE and C03–C07 verdicts are finalised from the full text in `v1.1_tuning_verdicts_v1.0.md` (pending human confirmation).
+2b. ~~For the v1.1 tuning run (FB01–FB15), save the full JSON reply as `tuning_output_v1.1.json`~~: closed 2026-12-19. The tester supplied the complete JSON; validator ran with warnings NONE and C03–C07 verdicts are finalised from the full text in `v1.1_tuning_verdicts_v1.0.md` (confirmed by the human review on 2026-12-19).
+2c. ~~Formal v1.1 blind validation on a fresh unseen set in a fresh conversation~~: closed 2026-12-19. The tester ran v1.1 on FB22–FB29 in a new chat, supplied the screenshot and verbatim JSON; validator warnings NONE, all four rules pass, guardrails hold (`v1.1_blind_run_verdicts_v1.0.md`, error-log C22). **v1.1 is now VALIDATED, no longer DRAFT.**
 3. If `latency_ms` is needed, fill in run duration; if not captured, leave blank.
+4. Optional (not required for v1.1 validation): a legible model-selector frame and an absolute-date frame would close the remaining screenshot limits (C16/C17/C20); these are tester statements for now.

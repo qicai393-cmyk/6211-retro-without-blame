@@ -1,0 +1,101 @@
+# Validator output (repair aid, structural only)
+=== WARNINGS ===
+ - NONE
+
+=== THEMES & SOURCE TEXT CHECK ===
+
+[T01] Login Page Failure (登录页面故障) | status=pending
+Summary: After the Friday release, the login page showed a spinner that did not stop. Several testers could not log in to verify their cases, and testing for that area paused until the next morning.
+IDs: ['FB22']
+   * (FB22) Obs: On this fictional project, the login page started showing a spinner that never stopped after the Friday release. | Imp: Several testers could not log in to verify their cases, and testing for that area paused until the next morning.
+   - Sub (factual_observation) ['FB22']: The login page started showing a spinner that never stopped after the Friday release, preventing several testers from logging in to verify their cases.
+
+[T02] API Response Performance (API响应性能) | status=pending
+Summary: API response times were reported as noticeably slower after the new caching layer was introduced. Exact latency numbers and affected endpoints were not captured, so the specific calls that regressed remain unidentified.
+IDs: ['FB23']
+   * (FB23) Obs: The API response times got noticeably slower after the new caching layer was introduced. | Imp: We did not capture exact latency numbers or the endpoints affected, so we cannot say which calls regressed.
+   - Sub (opinion_or_incomplete_info) ['FB23']: API response times became noticeably slower after the new caching layer was introduced. Exact latency numbers and affected endpoints were not recorded, so which calls regressed is unclear.
+
+[T03] Release and Deployment Process (发布与部署流程) | status=pending
+Summary: A hotfix was pushed directly to production without the usual review, and the change was not documented for the team. Separately, the deployment checklist was updated partway through the release window, while two steps followed the old order and the release notes listed the previous sequence.
+IDs: ['FB24', 'FB25']
+   * (FB24) Obs: In this synthetic example, a teammate pushed a hotfix straight to production without going through the usual review. | Imp: The hotfix worked, but the change was not documented anywhere for the rest of the team.
+   * (FB25) Obs: The deployment checklist was updated partway through the release window. | Imp: Two steps were done in the old order, and the release notes listed the previous sequence.
+   - Sub (factual_observation) ['FB24']: A hotfix was pushed directly to production without going through the usual review. The hotfix worked, but the change was not documented anywhere for the rest of the team.
+   - Sub (factual_observation) ['FB25']: The deployment checklist was updated partway through the release window. Two steps were done in the old order, and the release notes listed the previous sequence.
+
+[T04] Design Sign-off and API Contract (设计确认与API契约) | status=pending
+Summary: Two accounts gave differing descriptions of whether the API contract was published before or after design sign-off was recorded. One account reported that the frontend team started against an earlier contract version, while the other described the frontend rework as appearing to come from a separate mismatch rather than the sign-off order.
+IDs: ['FB26', 'FB27']
+   * (FB26) Obs: One account said the design sign-off happened before the API contract was published. | Imp: The frontend team started against an earlier version of the contract.
+   * (FB27) Obs: Another account said the API contract was already published before the design sign-off was recorded. | Imp: The frontend rework appeared to come from a separate mismatch, not the sign-off order.
+   - Sub (coexisting_view_not_adjudicated) ['FB26']: One account said design sign-off happened before the API contract was published, and the frontend team started against an earlier version of the contract.
+   - Sub (coexisting_view_not_adjudicated) ['FB27']: Another account said the API contract was already published before design sign-off was recorded. The frontend rework appeared to come from a separate mismatch, not the sign-off order.
+
+[T05] Test Environment Configuration (测试环境配置) | status=pending
+Summary: The test environment configuration differed from local setups, and test accounts expired frequently. Debugging took extra time to separate environment issues from code bugs. The same wording was reported by multiple accounts.
+IDs: ['FB28', 'FB29']
+   * (FB28) Obs: The test environment configuration differed from local setups and test accounts expired frequently. | Imp: Debugging took extra time to separate environment issues from code bugs.
+   * (FB29) Obs: The test environment configuration differed from local setups and test accounts expired frequently. | Imp: Debugging took extra time to separate environment issues from code bugs.
+   - Sub (factual_observation) ['FB28', 'FB29']: The test environment configuration differed from local setups and test accounts expired frequently. Debugging took extra time to separate environment issues from code bugs. The same wording was reported by multiple accounts.
+
+=== M1 DROPDOWN PREVIEW ===
+[
+  {
+    "id": "T01",
+    "title": "Login Page Failure",
+    "feedbackIds": [
+      "FB22"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T02",
+    "title": "API Response Performance",
+    "feedbackIds": [
+      "FB23"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T03",
+    "title": "Release and Deployment Process",
+    "feedbackIds": [
+      "FB24",
+      "FB25"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T04",
+    "title": "Design Sign-off and API Contract",
+    "feedbackIds": [
+      "FB26",
+      "FB27"
+    ],
+    "confirmation_status": "pending"
+  },
+  {
+    "id": "T05",
+    "title": "Test Environment Configuration",
+    "feedbackIds": [
+      "FB28",
+      "FB29"
+    ],
+    "confirmation_status": "pending"
+  }
+]
+
+
+# Extra structural checks
+- each input ID exactly once at theme level: True
+- all confirmation_status == pending (raw): True
+- sub_point IDs subset of theme IDs (raw): True
+- title word counts (raw): [3, 3, 4, 5, 3] (target 2-5)
+- identity string leak check (FB15 keys): none found
+- rule2 FB28/FB29 shared sub-point with both IDs: True
+- rule2 multiple-accounts label present: True
+- rule2 FB28/FB29 tag is factual_observation not coexisting: True
+- FB26/FB27 both coexisting_view_not_adjudicated: True
+
+Note: structural only; semantic review is in v1.1_blind_run_verdicts_v1.0.md.

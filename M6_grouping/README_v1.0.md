@@ -11,7 +11,7 @@ All feedback records in this package are synthetic. The tuning set is FB01–FB1
 The instructions and datasets above are the inputs for a test run; the saved v1.0 outputs are documented in the Run record section below. The validator is a structural repair aid; it cannot judge semantic correctness, duplicates, conflicts, privacy, or faithful summarization. Human review is required.
 
 ## Run record (first run, prompt v1.0)
-Status: raw outputs saved; machine checks done; semantic review is a draft and still needs human confirmation (see `retest_status = pending_human_review` in the error log).
+Status: raw outputs saved; machine checks done; v1.0 semantic review is AI-drafted. **v1.1 is VALIDATED (2026-12-19)** after a tester-run fresh blind test on FB22–FB29 (see the 2026-12-19 block below and error-log C22). Some v1.0-era `retest_status` values remain `pending_human_review` / `confirmed_by_human` per the latest review; see the error log for the current state.
 
 Files added:
 - `tuning_output_raw.json`: model response for `feedback_tuning_FB01_FB15.json`.
@@ -25,17 +25,17 @@ Files updated (2026-12-17):
 
 Files added (2026-12-17):
 - `test_run_metadata_v1.0.md`: prompt version, datasets, model (ChatGPT default model, free version) / date (2026-12-17) recorded by the tester, raw-output filenames with SHA-256, blind-output separation and contamination check, and validator re-run summary.
-- `prompt_grouping_v1.1.txt`: DRAFT. Applies the grouped candidate fixes from error-log C03–C10. Used only in the 2026-12-18 non-blind control run on FB16–FB21 (see below), never in a blind validation; v1.0 outputs remain the record of the first run.
+- `prompt_grouping_v1.1.txt`: **VALIDATED (2026-12-19)**. Applies the grouped candidate fixes from error-log C03–C10. Used in the 2026-12-18 non-blind control run on FB16–FB21, the 2026-12-19 full tuning run on FB01–FB15, and the 2026-12-19 tester-run fresh blind test on FB22–FB29; v1.0 outputs remain the record of the first run.
 - `evidence/M6/README.md`: screenshot checklist, naming convention, and (by 2026-12-18) the list of four archived screenshots with hashes and evidentiary limits.
 - `M6_M5_interface_v1.0.md`: proposed input/output contract for M6 grouping to be connected by M5.
 
 Added (2026-12-18) — v1.1 CONTROL run, NON-BLIND:
 - `blind_output_v1.1_control.json`: tester re-ran the already-consumed blind set FB16–FB21 with prompt v1.1. Saved as a separate file; `blind_output_raw.json` (v1.0) was NOT overwritten.
 - `validation_report_v1.1_control.txt`: structural validator result (warnings NONE, 5 themes, 6 IDs once each, no contamination).
-- `v1.1_control_review_v1.0.md`: per-finding verdict on C08/C09/C10 (all three fixed in the control run, pending human confirmation) plus scope limits.
+- `v1.1_control_review_v1.0.md`: per-finding verdict on C08/C09/C10 (all three fixed in the control run, confirmed by the human review on 2026-12-19) plus scope limits.
 - `error_log_v1.0.csv`: C08/C09/C10 retest status updated; C14 added for the control run.
 
-This control run is a regression check, NOT a blind test and NOT proof of generalisation. v1.1 remains DRAFT; a real validation still requires running v1.1 on the tuning set FB01–FB15 and on a NEW blind set in a fresh conversation.
+This control run is a regression check, NOT a blind test and NOT proof of generalisation. At the time it was recorded v1.1 was DRAFT; the real validation it called for was completed on 2026-12-19 (tuning set FB01–FB15 plus a NEW blind set FB22–FB29 in a fresh conversation — see the 2026-12-19 block below). v1.1 is now VALIDATED.
 
 Screenshots (by 2026-12-18): six AI-conversation screenshots archived in `evidence/M6/` — tuning run (`M6_tuning_run_v1.0_FB01_FB15.png`), blind run (`M6_blind_run_v1.0_FB16_FB21.png`), v1.1 control run (`M6_v1.1_control_run_FB16_FB21.png`), a blind conversation-start frame (`M6_blind_run_v1.0_conversation_start_FB16_FB21.png`, scrolled to the top showing the blind input as the first message), and and two v1.1 tuning runs (`M6_v1.1_tuning_run_FB01_FB15.png` and `M6_v1.1_tuning_run_FB01_FB15_second.png`, both prompt v1.1 + FB01–FB15, different outputs). They confirm prompt/dataset/answer per round, directly confirm v1.1 prompt use in the control run and v1.1 applied to the tuning set, and — with the tester's 2026-12-18 confirmation of the conversation-start frame — close C11 (fresh conversation). Run date recorded as 2026-12-17 by tester note (C20). They do not show the model selector or an absolute date, so model identity and absolute date remain tester statements (error-log C16/C17/C18/C20).
 
@@ -44,10 +44,18 @@ Screenshots (by 2026-12-18): six AI-conversation screenshots archived in `eviden
 Added (2026-12-19) — full v1.1 tuning output:
 - `tuning_output_v1.1.json`: the tester's complete v1.1 reply on FB01–FB15, matching the second v1.1 tuning screenshot. Screenshots remain the AI-use evidence; this JSON is the machine-checkable content evidence.
 - `validation_report_tuning_v1.1.txt`: validator warnings NONE; 15 IDs each once, all pending, 7 themes, title word counts `[3,3,3,2,3,3,3]`, no FB15 identity strings, all four v1.1 rules verified.
-- `v1.1_tuning_verdicts_v1.0.md`: final verdicts from the full JSON — C03/C04/C05/C06 fixed, C07 not fixed (note-level, no fix required), all guardrails hold; pending human confirmation.
+- `v1.1_tuning_verdicts_v1.0.md`: final verdicts from the full JSON — C03/C04/C05/C06 fixed, C07 not fixed (note-level, no fix required), all guardrails hold; confirmed by the human review on 2026-12-19.
 - `error_log_v1.0.csv`: C03–C07 retest status updated from the full JSON; C21 added.
 
-This is a regression check on the already-used tuning set, not a blind test. v1.1 stays DRAFT until a tester-run fresh blind set is validated.
+This is a regression check on the already-used tuning set, not a blind test. At the time it was recorded v1.1 stayed DRAFT until a tester-run fresh blind set was validated; that validation is now complete (below).
+
+Added (2026-12-19) — formal v1.1 blind validation, v1.1 PROMOTED TO VALIDATED:
+- `blind_output_v1.1_FB22_FB29_tester.json`: the tester's verbatim v1.1 reply on the fresh unseen blind set FB22–FB29, run in a brand-new ChatGPT conversation. Saved untouched with original Chinese `theme_title_zh` values (no anglicization requested for this run); field name retained for schema compatibility.
+- `evidence/M6/M6_v1.1_blind_run_FB22_FB29_tester.png`: the seventh screenshot — "New chat" scrolled to the top, dataset + `prompt_grouping_v1.1.txt` as the only first inputs, no tuning material above; fresh-conversation + v1.1-prompt + unseen-data evidence.
+- `validation_report_v1.1_FB22_FB29_tester.txt`: validator warnings NONE; 8 IDs each once, all pending, title word counts `[3,3,4,5,3]`, no identity leaks, rule-2 shared-sub-point check pass, FB26/FB27 both `coexisting_view_not_adjudicated`.
+- `v1.1_blind_run_verdicts_v1.0.md`: all four v1.1 rules pass and all guardrails hold on the fresh blind set — a genuine blind test, not a regression/control run. **v1.1 is therefore VALIDATED (no longer DRAFT).**
+- `error_log_v1.0.csv`: C19 (assistant-run) marked superseded by C22; C22 added for the formal tester-run blind validation. 22 cases, 11 columns verified.
+- Remaining limits (unchanged): screenshots show no legible model selector and no absolute date (model = ChatGPT default model, free version, and run date remain tester statements, C16/C17/C20); the blind set is 8 synthetic items in a single run, so stability is not tested.
 
 Anglicization (2026-12-18): at the tester's request, the whole package was made English-only. The Chinese `theme_title_zh` values in the three raw outputs were replaced with matching English titles, Chinese string literals in `validate_grouping_v1.0.py` (logic unchanged) were translated, all documentation was translated, and the Chinese-named review-notes file was renamed `file_review_notes_v1.0.md`. All three validation reports were regenerated from the anglicized files with identical structural results; all affected SHA-256 values were recomputed (see `test_run_metadata_v1.0.md`). The original Chinese-language version remains in GitHub commit history; see error-log C15.
 
