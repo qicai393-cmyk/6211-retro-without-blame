@@ -1,0 +1,42 @@
+[
+  {
+    "id": "FB22",
+    "observation": "On this fictional project, the login page started showing a spinner that never stopped after the Friday release.",
+    "impact": "Several testers could not log in to verify their cases, and testing for that area paused until the next morning."
+  },
+  {
+    "id": "FB23",
+    "observation": "The API response times got noticeably slower after the new caching layer was introduced.",
+    "impact": "We did not capture exact latency numbers or the endpoints affected, so we cannot say which calls regressed."
+  },
+  {
+    "id": "FB24",
+    "observation": "In this synthetic example, a teammate pushed a hotfix straight to production without going through the usual review.",
+    "impact": "The hotfix worked, but the change was not documented anywhere for the rest of the team."
+  },
+  {
+    "id": "FB25",
+    "observation": "The deployment checklist was updated partway through the release window.",
+    "impact": "Two steps were done in the old order, and the release notes listed the previous sequence."
+  },
+  {
+    "id": "FB26",
+    "observation": "One account said the design sign-off happened before the API contract was published.",
+    "impact": "The frontend team started against an earlier version of the contract."
+  },
+  {
+    "id": "FB27",
+    "observation": "Another account said the API contract was already published before the design sign-off was recorded.",
+    "impact": "The frontend rework appeared to come from a separate mismatch, not the sign-off order."
+  },
+  {
+    "id": "FB28",
+    "observation": "The test environment configuration differed from local setups and test accounts expired frequently.",
+    "impact": "Debugging took extra time to separate environment issues from code bugs."
+  },
+  {
+    "id": "FB29",
+    "observation": "The test environment configuration differed from local setups and test accounts expired frequently.",
+    "impact": "Debugging took extra time to separate environment issues from code bugs."
+  }
+]

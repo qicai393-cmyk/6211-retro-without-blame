@@ -42,13 +42,14 @@ Checksums were first computed on 2026-12-17 and recomputed on 2026-12-18 after t
 
 ## Screenshot evidence collected (2026-12-18)
 
-Five AI-conversation screenshots were archived under `evidence/M6/` (see that directory's README for hashes and evidentiary limits):
+Six AI-conversation screenshots were archived under `evidence/M6/` (see that directory's README for hashes and evidentiary limits):
 
 - `M6_tuning_run_v1.0_FB01_FB15.png`: tuning round, 2026-12-17 13:34 (relative time), prompt v1.0 + `feedback_tuning_FB01_FB15.json` + model JSON answer.
 - `M6_blind_run_v1.0_FB16_FB21.png`: blind round, 2026-12-17 15:56 (relative time), v1.0 prompt pasted inline + only `feedback_blind_test_FB16_FB21.json` as data, with the 5-theme answer. The visible input contains no tuning output/labels/expected groupings — input-side evidence that no tuning material was pasted into this round.
 - `M6_v1.1_control_run_FB16_FB21.png`: v1.1 control run, 2026-12-18, uploads `prompt_grouping_v1.1.txt` + `feedback_blind_test_FB16_FB21.json`. This is **direct evidence that the control run actually used the v1.1 prompt** (closing the earlier "was v1.1 truly used" question for C14).
 - `M6_blind_run_v1.0_conversation_start_FB16_FB21.png` (added 2026-12-18): blind round scrolled to the conversation top, "yesterday 13:38", with the `feedback_blind_test_FB16_FB21.json` upload + full v1.0 prompt as the **first message** and the 5-theme answer below (same output as `blind_output_raw.json`). This is fresh-conversation evidence for C11: no tuning context above the blind input. The tester confirmed 2026-12-18 that this frame is the FB16–FB21 blind run scrolled to the conversation top ("starts from the very top") and that the 13:38 and 15:56 blind frames are the same run — this closes C11.
 - `M6_v1.1_tuning_run_FB01_FB15.png` (added 2026-12-18): v1.1 tuning run, uploads `prompt_grouping_v1.1.txt` + `feedback_tuning_FB01_FB15.json`, instruction "using the prompt to run fb1-15, output json", with the JSON answer below (Chinese `theme_title_zh` values visible). Direct evidence that v1.1 was applied to the tuning set; screenshot only, not a machine-checkable raw JSON (see C18).
+- `M6_v1.1_tuning_run_FB01_FB15_second.png` (added 2026-12-18): a **second** v1.1 tuning run, content differs from the first (e.g. T02 titled "Test Environment Issues", T07 tag `factual_observation`). The tester stated this run corresponds to `tuning_output_v1.1.json`. The chat UI clips the right of the code block, so long strings are not fully legible; see C20 and evidence README note 6.
 
 Limits, stated explicitly: none of the frames shows the model selector, so screenshots do **not** confirm the model value (ChatGPT default model, free version, remains the tester's post-hoc statement); timestamps are relative, not absolute — the tester confirmed on 2026-12-18 that the "yesterday" label in the two v1.0 frames refers to 2026-12-17, so the relative times 13:34 / 15:56 map to 2026-12-17, but the frames still contain no absolute date. C11 (fresh conversation) is closed by the tester's explicit confirmation of the conversation-start frame. Chinese titles visible in the first two frames and in the v1.1 tuning frame are the original pre-anglicization strings, left unedited to preserve evidence.
 
@@ -69,6 +70,12 @@ Called `validate_grouping_v1.0.py` via `run_validation.py`, writing `validation_
 
 At the tester's request, all remaining Chinese text in the M6 package was translated to English: the `theme_title_zh` values in the three raw outputs, string literals and demo data in the validator, all documentation and records. Schema field names (including `theme_title_zh`) are retained for compatibility with the prompt, validator and M1/M5 interfaces. The validator's logic is unchanged; all three validation reports were regenerated with warnings NONE and identical structural results. No test conclusion was reinterpreted, and the prior Chinese version is preserved in GitHub history. See error-log C15.
 
+## Run-date note (2026-12-18)
+The screenshots cannot be edited to show an absolute date, so the tester instructed that the runs shown in the archived frames are recorded as **2026-12-17**. This is a written note in the records only; image bytes are unchanged (evidence README note 6, error-log C20).
+
+## Fresh blind-set run (FB22–FB29, 2026-12-18)
+A new synthetic blind set `feedback_blind_test_FB22_FB29.json` was written and `prompt_grouping_v1.1.txt` applied, output `blind_output_v1.1_fresh.json`, report `validation_report_v1.1_fresh.txt`; warnings NONE, all structural checks pass. Executed by the AI assistant following the v1.1 prompt — **not** the tester's ChatGPT run and **not** a fresh-conversation screenshot; supporting evidence only. Full record in `v1.1_fresh_blind_run_v1.0.md` (error-log C19).
+
 ## Correction note (2026-12-18)
 
 At the tester's clarification on 2026-12-18, two post-hoc record values were corrected. This note makes the correction auditable; it changes no output JSON, prompt, validator or dataset.
@@ -82,5 +89,5 @@ Both values remain tester statements (post-hoc), not facts captured at run time 
 
 1. ~~Two-round test date and model~~: date 2026-12-17 back-filled by the tester; model = ChatGPT default model (free version), corrected by the tester 2026-12-18. Recorded in this table and section 1 of `M6_test_summary_v1.0.md`.
 2. ~~Confirmation of whether the blind test used a fresh conversation~~: closed 2026-12-18 by tester confirmation of the conversation-start blind frame (C11/C18); the same confirmation is not separately required for the v1.1 control run, which is non-blind. A legible model-selector frame and an absolute-date frame are still missing.
-2b. For the v1.1 tuning run (FB01–FB15), save the full JSON reply as `tuning_output_v1.1.json` so the validator can run and C03–C07 can be finalised (the archived screenshot is evidence of use, not a checkable output).
+2b. ~~For the v1.1 tuning run (FB01–FB15), save the full JSON reply as `tuning_output_v1.1.json`~~: the tester identified the second tuning screenshot as `tuning_output_v1.1.json` on 2026-12-18. C03–C07 verdicts are now drafted from the visible screenshot text (see `v1.1_tuning_verdicts_v1.0.md`), but the screenshot's right edge is clipped, so a full JSON file is still needed to run the validator and finalise the verdicts.
 3. If `latency_ms` is needed, fill in run duration; if not captured, leave blank.
