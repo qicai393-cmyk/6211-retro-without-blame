@@ -2,6 +2,20 @@
 
 All feedback records in this package are synthetic. The tuning set is FB01–FB15. The independent blind set is FB16–FB21. Do not combine the datasets or show the blind records to the model during tuning.
 
+## Module summary (per root README requirement)
+
+**What is implemented.** An AI grouping capability for retrospective feedback: two prompt versions (`prompt_grouping_v1.0.txt`, `prompt_grouping_v1.1.txt` — the latter VALIDATED 2026-12-19), the annotation guide, a structural validator (`validate_grouping_v1.0.py`) that repairs IDs and forces `confirmation_status = pending`, a runnable LLM-call prototype (`grouping_client.py`), and a consolidated validation entry point (`run_validation.py`). The package also archives the full test record: raw outputs, error log C01–C22, verdict documents, seven AI-use screenshots and their hashes. It produces themes with English titles/summaries, per-ID sub-points and status tags, plus an M1-compatible dropdown preview.
+
+**How to run / call it.**
+- Offline check of the whole pipeline (no API key needed): `python grouping_client.py --items feedback_tuning_FB01_FB15.json --prompt prompt_grouping_v1.1.txt --mode mock --mock-output tuning_output_v1.1.json --out validated.json`
+- Live call to an OpenAI-compatible endpoint: set `GROUPING_API_KEY` (and optionally `GROUPING_ENDPOINT`, `GROUPING_MODEL`), then `python grouping_client.py --items <feedback.json> --prompt prompt_grouping_v1.1.txt --mode live --out validated.json`. Key/endpoint/model are read from the environment; no credentials are stored in the package.
+- Re-run all structural checks: `python run_validation.py` → `validation_report_all_runs.txt` (6 rounds, v1.1 rule checks included).
+- Manual test-run procedure (how the archived runs were produced) is in "First run" below.
+
+**Dependencies.** Python 3 standard library only (`json`, `urllib`, `argparse`, `importlib`) — no pip install. A live call needs network access and an OpenAI-compatible chat-completions endpoint plus an API key supplied by the caller. Mock mode and the validator need neither.
+
+**Not connected / open.** M5 owns the API key, the single run entry point, feedback storage and the web integration; the M6→M5 contract in `M6_M5_interface_v1.0.md` is still a proposal awaiting M5 confirmation. M6 does not own a database, web page, deployment or a hosted model. `latency_ms` is empty. Model identity and run date are tester post-hoc statements (no model-selector or absolute-date screenshot). The blind set has 8 synthetic items in a single run, so stability across runs/models is not tested.
+
 ## First run
 1. Upload `prompt_grouping_v1.0.txt` and `feedback_tuning_FB01_FB15.json` to the AI you intend to evaluate.
 2. Ask it to follow the prompt and return only the requested JSON. Save the untouched response as `tuning_output_raw.json`.
@@ -16,7 +30,8 @@ Status: raw outputs saved; machine checks done; v1.0 semantic review is AI-draft
 Files added:
 - `tuning_output_raw.json`: model response for `feedback_tuning_FB01_FB15.json`.
 - `blind_output_raw.json`: model response for `feedback_blind_test_FB16_FB21.json` (the blind output, saved without the leading note text). Whether it came from a fresh conversation without tuning material must be confirmed by the tester.
-- `run_validation.py`: runs `validate_grouping_v1.0.py` on both outputs and adds structural checks (ID coverage, status values, sub-point ID subset, title length, FB15 identity strings).
+- `run_validation.py`: runs `validate_grouping_v1.0.py` on all six saved outputs (v1.0 tuning/blind, v1.1 control/tuning/fresh/tester-blind) and adds structural checks plus v1.1 rule checks; writes `validation_report_all_runs.txt`. The historical per-round reports are kept unchanged.
+- `grouping_client.py`: runnable LLM-call prototype (mock + live modes); see "Module summary" above and `M6_M5_interface_v1.0.md` section 6.
 - `validation_report_tuning_v1.0.txt`, `validation_report_blind_v1.0.txt`: results of the above. Both have no validator warnings.
 
 Files updated (2026-12-17):
@@ -64,7 +79,13 @@ Correction (2026-12-18): at the tester's clarification, the previously mis-recor
 Unchanged in content except the anglicization above: `prompt_grouping_v1.0.txt`, `annotation_guide_v1.0.md`, both input datasets, the processing logic of `validate_grouping_v1.0.py`, `tuning_output_raw.json`, `blind_output_raw.json`.
 
 ## Handoff
-- `M6_test_summary_v1.0.md`: one-page summary of both rounds, limits and open items. Test date (2026-12-17) back-filled and model (ChatGPT default model, free version) corrected 2026-12-18 by the tester; the fresh-conversation confirmation remains [to be filled].
+- `M6_test_summary_v1.0.md`: one-page summary of both rounds, limits and open items. Test date (2026-12-17) back-filled and model (ChatGPT default model, free version) corrected 2026-12-18 by the tester; fresh-conversation confirmation closed by tester screenshot (C11/C18).
 - `error_log_v1.0.csv` also has C12 for missing run metadata, C13 for the closed FB11 tag review, C14 for the v1.1 control run, C15 for the anglicization record, C17 for the 2026-12-18 model/date correction, C19 for the assistant-run fresh blind set and C21 for the full v1.1 tuning JSON validation.
 - `test_run_metadata_v1.0.md`: model (ChatGPT default model, free version, corrected 2026-12-18) and date (2026-12-17) recorded with both local-raw and LF-normalised SHA-256 columns; fresh-conversation confirmation still to be provided by the tester before final handoff. The blind raw output is saved separately and showed no tuning-material contamination in the 2026-12-17 file check; conversation-level confirmation is still the tester's responsibility.
 - `file_review_notes_v1.0.md`: per-file review notes (formerly the Chinese-named file).
+- `human_confirmation_basis_v1.0.md`: per-case evidence trail for every `confirmed_by_human` entry (C03–C10, C21, C22) and for the cases deliberately left pending.
+- `validation_report_all_runs.txt`: consolidated structural + v1.1-rule check over all six saved outputs (regenerable with `python run_validation.py`).
+
+## Known field naming note (`theme_title_zh`)
+
+The field name `theme_title_zh` is retained in the output schema for compatibility with the prompt, validator and M1/M5 consumers. Its **value language differs by run**: the three anglicized runs (v1.0 tuning/blind, v1.1 control/tuning) hold English titles because the tester requested whole-package anglicization on 2026-12-18 (C15), while the verbatim tester blind run `blind_output_v1.1_FB22_FB29_tester.json` holds Chinese titles because untouched raw responses are preserved as evidence. Renaming the field would break the schema; overwriting the tester's verbatim output would break the evidence chain. Consumers should read `theme_title_en` for English display and treat `theme_title_zh` as a compatibility field whose content language is not guaranteed.

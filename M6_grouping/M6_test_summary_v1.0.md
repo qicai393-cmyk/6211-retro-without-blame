@@ -13,7 +13,7 @@ Status: **v1.0 first-round conclusion usable as a grouping for human review; v1.
 | Validator | run, no warning (`validation_report_tuning_v1.0.txt`) | run, no warning (`validation_report_blind_v1.0.txt`) |
 | Test date | 2026-12-17 (back-filled by tester) | 2026-12-17 (back-filled by tester) |
 | Model / version | ChatGPT default model (free version) (corrected by tester 2026-12-18) | ChatGPT default model (free version) (corrected by tester 2026-12-18) |
-| Fresh conversation | [to be filled] | [to be confirmed by tester] — screenshot shows clean input (no tuning material pasted) but not the conversation-start state; see section 10 |
+| Fresh conversation | confirmed by tester (C11/C18) | confirmed by tester via the conversation-start screenshot (scrolled to top, blind input as first message); see section 10 |
 | Raw-output file | `tuning_output_raw.json` | `blind_output_raw.json` (saved separately, not merged with tuning output) |
 
 ## 2. Tuning findings (FB01–FB15)
@@ -41,9 +41,9 @@ Status: **v1.0 first-round conclusion usable as a grouping for human review; v1.
   - Small sample: 15 tuning items, 6 blind items, all synthetic, no gold labels.
   - The blind set contains only ordinary grouping, not conflicts, duplicates or identity information, so the hardest cases were not tested.
   - One run per group, one model; output stability not tested.
-  - Semantic review was AI-drafted and not confirmed by a human item by item.
+  - The v1.0 semantic review was AI-drafted. The v1.1 fixes (C03–C10, C21, C22) were subsequently checked item by item against the full raw JSON/control output and confirmed by the tester; the per-case evidence is in `human_confirmation_basis_v1.0.md`.
   - Run date (2026-12-17) was back-filled by the tester; model = ChatGPT default model (free version), corrected by the tester 2026-12-18 (previously mis-recorded). Neither was captured at run time; latency unrecorded.
-  - Whether the blind test ran in a fresh conversation cannot be verified from the materials.
+  - The FB16–FB21 blind run in a fresh conversation was confirmed by the tester via screenshot (C11/C18 closed); the formal FB22–FB29 blind run was likewise fresh-conversation (C22). Screenshots still cannot prove the model selector or an absolute date.
 
 ## 5. Review update, 2026-12-17
 
@@ -68,7 +68,7 @@ At the tester's clarification, the model value was corrected from "GPT-6 Luna" t
 
 ## 9. Handoff to-dos
 
-1. Fill the remaining [to be filled] field: whether the blind test ran in a fresh conversation (date and model already filled).
+1. ~~Fill the remaining [to be filled] field: fresh conversation~~: closed — tester confirmed via the conversation-start screenshot (C11/C18); date and model were back-filled 2026-12-18. No [to be filled] fields remain in this summary.
 2. Review raw outputs item by item and finalise `retest_status` for C01/C02/C12; C11 is closed by tester confirmation (C18); C13 is closed; C08/C09/C10 were fixed in the v1.1 control run and confirmed by the human review on 2026-12-19 (C14); C15 records the full anglicization; C17 records the 2026-12-18 model/date correction.
 3. ~~Formal v1.1 validation~~: closed 2026-12-19. The v1.1 tuning reply was saved as `tuning_output_v1.1.json` (C03–C07 finalised) and the tester ran v1.1 on a fresh blind set FB22–FB29 in a new chat (section 12, C22). **v1.1 is VALIDATED.**
 4. Seven screenshots were archived by 2026-12-19 (section 10/12), including a blind conversation-start frame (C11 closed), two v1.1 tuning-run frames, and the formal v1.1 blind-run frame; run date recorded as 2026-12-17 by tester note (C20); a legible model-selector frame and an absolute-date frame are still missing (optional).

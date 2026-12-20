@@ -1,12 +1,12 @@
-# M6 → M5 Interface Contract (Draft v1.0)
+# M6 → M5 Interface Contract (v1.0)
 
-Purpose: define the input/output contract between M6 (AI grouping) and M5 (save/read, connect web page and AI), so grouping can be wired into the facilitator confirmation page (page two). This is a draft and must be confirmed with M5 before it is finalised. M6 provides only the grouping capability and structural contract; it is not responsible for web integration or deployment.
+Purpose: define the input/output contract between M6 (AI grouping) and M5 (save/read, connect web page and AI), so grouping can be wired into the facilitator confirmation page (page two). The prompt is now VALIDATED (2026-12-19, error-log C22) and M6 ships a runnable call prototype (`grouping_client.py`), but the contract itself is still a PROPOSAL and must be confirmed with M5 before it is finalised. M6 owns the grouping capability, the call prototype and the structural contract; it is not responsible for web integration, deployment or API keys.
 
 ## 1. Responsibility boundary
 
-- M6 owns: the prompt (`prompt_grouping_v1.1.txt`, pending validation), the output structure, the annotation guide, the validator, and test evidence.
-- M5 owns: reading the current round's feedback from the page, saving/reading, calling the AI, passing results to the facilitator confirmation page, and the single run entry point.
-- M6 does not own: the database, the web pages, or AI service deployment and keys.
+- M6 owns: the prompt (`prompt_grouping_v1.1.txt`, VALIDATED 2026-12-19), the output structure, the annotation guide, the validator, a reusable runnable call prototype (`grouping_client.py`), and test evidence.
+- M5 owns: reading the current round's feedback from the page, saving/reading, deciding when to call the AI, passing results to the facilitator confirmation page, and the single run entry point.
+- M6 does not own: the database, the web pages, or AI service deployment and keys. The API key, endpoint and model are supplied by the caller through environment variables (`GROUPING_API_KEY`, `GROUPING_ENDPOINT`, `GROUPING_MODEL`); M6 never hard-codes credentials.
 
 ## 2. Input contract
 
@@ -64,9 +64,14 @@ Before passing results to the confirmation page, M5 runs structural repair with 
 - AI output status is always `pending`; after the facilitator (M4) confirms/edits/rejects, M5 saves the final result.
 - Do not write AI suggestions directly as confirmed conclusions.
 
-## 6. Questions to confirm with M5
+## 6. Call prototype and questions to confirm with M5
 
-1. AI call method: wrapped centrally by M5, or should M6 provide a reusable function? Currently M6 provides only the prompt and structural contract, no runnable script.
-2. Who owns handling call failures, timeouts, and non-JSON returns.
-3. Whether v1.1 passes validation and when it may replace v1.0: see `README_v1.0.md` and error-log C03–C10; do not switch to v1.1 before retesting.
-4. Whether `latency_ms` should be written into feedback records; the field is currently empty in the error log.
+M6 now ships `grouping_client.py` (Python 3 standard library only), the reusable call function this section previously listed as missing. It reads the feedback JSON + prompt, calls an OpenAI-compatible chat-completions endpoint, unwraps fenced/prose-wrapped JSON, retries malformed replies, runs `validate_and_repair_grouping`, and writes validated JSON plus a `.warnings.txt` sidecar (warnings are never swallowed). A `--mode mock` path replays a saved reply through the identical parse/validate pipeline with no API key. See `README_v1.0.md` "How to run" for commands.
+
+Open items that still need an M5 decision:
+
+1. **Call owner (resolved on the M6 side, pending M5 acknowledgement):** M6 provides the reusable function; M5 decides whether to wrap it centrally or call it inline. The prototype is provider-agnostic and does not select a model for the team.
+2. **Failure handling (default implemented, confirm ownership):** the prototype handles timeouts (`--timeout`), HTTP errors and non-JSON returns with linear-backoff retries (`--max-retries`), and saves the raw reply to `<out>.raw.txt` before failing. M5 decides whether to surface that as a user-visible error or retry at the page layer.
+3. **v1.1 status (resolved):** v1.1 passed validation on 2026-12-19 (error-log C22, `v1.1_blind_run_verdicts_v1.0.md`) and may replace v1.0 for new runs. This is a proposal to M5; M5 owns the actual switch in the integrated flow.
+4. **latency_ms:** still empty in the error log. The prototype does not measure latency; if M5 needs it, time the call in the caller and write the value there.
+5. **theme_title_zh value language:** see `README_v1.0.md` "Known field naming note" — the field name is retained for schema compatibility; value language differs by run because the tester's verbatim output is preserved untouched. Downstream consumers should read `theme_title_en` for English display.

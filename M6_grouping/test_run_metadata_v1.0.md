@@ -12,7 +12,7 @@ This file records verifiable information for the two grouping test rounds. Test 
 | Model / version | ChatGPT default model (free version) (corrected by tester 2026-12-18) | ChatGPT default model (free version) (corrected by tester 2026-12-18) |
 | Test date | 2026-12-17 (back-filled by tester) | 2026-12-17 (back-filled by tester) |
 | latency_ms | not recorded | not recorded |
-| Fresh conversation | not applicable | not recorded (cannot be verified from materials; tester to confirm) |
+| Fresh conversation | not applicable | confirmed 2026-12-18 by tester via conversation-start screenshot (C11/C18) |
 
 ## Archived-file checksums (SHA-256)
 
@@ -26,7 +26,16 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `tuning_output_raw.json` | `b8fc6b58182911681f8e243ebfae0679b39266d5e4edb1812d0b9bd526191a01` | same (LF only) |
 | `blind_output_raw.json` | `c8da32d42bfc93ad5525a60fb2166ed44f9afa9c19a2f23d34d3ad5ee5bee717` | same (LF only) |
 | `validate_grouping_v1.0.py` | `dfb02f40f9ca0c1f9150ca4c5b955152515f49650f52fb02bb8e4db8796a0504` | same (LF only) |
-| `run_validation.py` | `774fda9039a3d18b9dbccb67e5dd23d34be72452600be0004eadffb35dbad81c` | same (LF only) |
+| `run_validation.py` | `3dd97f28c81db5a54f436684d909eb6b43dbd92c8af4953ed9eae95fe69c18cd` | same (LF only) |
+| `prompt_grouping_v1.1.txt` | `cb1bd912c2cc2b36e676e73c55d8c452fb3f7ee5344e55819733609e372c84b3` | same (LF only) |
+| `M6_M5_interface_v1.0.md` | `001b92bc5a1f03d7cdca42b5c8efa81388aa4d1d6821c2921a9c9e07a6331980` | same (LF only) |
+| `M6_test_summary_v1.0.md` | `0a3c49ff197d673629173164fc7585fccc659a70a32ddb1c211813b1c2b7ed84` | same (LF only) |
+| `README_v1.0.md` | `94d38dd8646a31db075fe776d67c639be5e41b8a90a94ec6c9388ab6fe9953be` | same (LF only) |
+| `file_review_notes_v1.0.md` | `c48475f82c696da2c338f3f0be6818445d1669c81a91b57647b6dbecc08b730c` | same (LF only) |
+| `grouping_client.py` | `afbfebc74eba7b794dbead016befd95fb4ae590d08b99e6c9f9198d69ada7959` | same (LF only) |
+| `validation_report_all_runs.txt` | `80cf767c051a90b0ac2e47ec984666c75fb763b93f5fe7f1ceab3229d4a333ed` | `b8a23da23b898364787fcda9c71dcd28232106f77601c60a3bf0004871ca5573` |
+| `human_confirmation_basis_v1.0.md` | `dad56818975e1dbc73ea6c059304d702e273dd3adf112dc2d2894a0b70b5dd77` | same (LF only) |
+| `.gitignore` | `501d8a81af367ee9276ab765a08e3b3564be73377c83f7838cb7d0313f3dd54b` | same (LF only) |
 | `blind_output_v1.1_control.json` | `7aa996b9196e014b53abe5add625d937601ab7cae3ec370737bc5fe673fc50b0` | same (LF only) |
 | `validation_report_v1.1_control.txt` | `df5784c1c1466d7b76ed13fcedc9c68a2d79cb284592d160b165f54215b7dbd2` | `f232c2e09b25fe01c584da580c6f04a419ecef85518d1ed3c808938bbff5085c` |
 | `v1.1_control_review_v1.0.md` | `2cc77e689bf8ef72504de8adcd23ec101a279870b57775303f82c89bca579a1b` | same (LF only) |

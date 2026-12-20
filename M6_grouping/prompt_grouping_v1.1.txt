@@ -1,6 +1,6 @@
-M6 GROUPING TASK — VERSION 1.1 (DRAFT — NOT YET TESTED)
+M6 GROUPING TASK — VERSION 1.1 (VALIDATED 2026-12-19)
 
-STATUS: Draft only. This version applies the grouped candidate fixes from error_log_v1.0.csv (C03–C10). It has NOT been used in any test run. Do not use it to rewrite or replace the v1.0 outputs. To validate it, run the tuning set FB01–FB15 in a fresh conversation, then prepare a NEW blind set (do not reuse FB16–FB21, which was consumed by v1.0).
+STATUS: Validated. This version applies the grouped candidate fixes from error_log_v1.0.csv (C03–C10). It has been checked on the tuning set FB01–FB15 (full JSON, C03–C07) and on a tester-run fresh blind set FB22–FB29 in a brand-new conversation (error-log C22). It may replace v1.0 for new runs; the v1.0 outputs remain the record of the first run. Validation evidence: `v1.1_blind_run_verdicts_v1.0.md`, `v1.1_tuning_verdicts_v1.0.md`, `validation_report_all_runs.txt`. Limits: 8 synthetic blind items, single run per set; model identity and run date are tester statements (no model-selector or absolute-date frame).
 
 CHANGES FROM v1.0 (four rules added; all other instructions unchanged):
 1. Summary faithfulness — added after the summary instruction (covers C03 FB08, C08 FB20, C09 FB16/FB17, C10 FB19).
