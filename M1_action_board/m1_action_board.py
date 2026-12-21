@@ -5,6 +5,7 @@ M5 integrates render_action_board with callbacks scoped to one retrospective.
 """
 
 from collections.abc import Callable, Mapping, Sequence
+from copy import deepcopy
 from datetime import date, datetime, timezone
 from uuid import uuid4
 
@@ -114,7 +115,12 @@ def render_action_board(
             if action.get("evidence"):
                 st.text("Completion evidence · " + action["evidence"])
             if st.button("Edit action · 编辑行动", key=prefix + "edit_" + action["action_id"]):
+                field_prefix = prefix + "edit_" + action["action_id"] + "_field_"
+                for widget_key in list(state):
+                    if widget_key.startswith(field_prefix):
+                        del state[widget_key]
                 state[prefix + "editor"] = ("edit", action["action_id"])
+                state[prefix + "snapshot"] = deepcopy(action)
 
     st.subheader("Team decisions · 小组决定")
     if not eligible:
@@ -126,26 +132,39 @@ def render_action_board(
             st.text(decision["decision_text"])
             if st.button("Create action · 创建行动", key=prefix + "new_" + decision["decision_id"]):
                 state[prefix + "editor"] = ("new", decision["decision_id"])
+                state.pop(prefix + "snapshot", None)
 
     selection = state.get(prefix + "editor")
     if selection:
         mode, identifier = selection
-        existing = next((item for item in actions if item["action_id"] == identifier), None) if mode == "edit" else None
+        current = next((item for item in actions if item["action_id"] == identifier), None) if mode == "edit" else None
+        existing = state.get(prefix + "snapshot") if mode == "edit" else None
         decision = eligible.get(identifier) if mode == "new" else None
-        if existing is None and decision is None:
+        if (mode == "edit" and current is None) or (existing is None and decision is None):
             st.warning("The selected record is no longer available · 所选记录已变更，请重新选择。")
             state.pop(prefix + "editor", None)
             return
-        render_editor(prefix, retro_id, identifier, existing, decision, eligible, upsert_action)
+        render_editor(prefix, retro_id, identifier, existing, decision, eligible, upsert_action, current)
 
 
-def render_editor(prefix, retro_id, identifier, existing, decision, eligible, upsert_action):
+def render_editor(prefix, retro_id, identifier, existing, decision, eligible, upsert_action, current=None):
     state = st.session_state
     original = existing or {}
     key = prefix + ("edit_" if existing else "new_") + identifier + "_field_"
     st.subheader("Edit action · 编辑行动" if existing else "Create action · 创建行动")
     if st.button("Close editor · 收起", key=key + "cancel"):
         state.pop(prefix + "editor", None)
+        state.pop(prefix + "snapshot", None)
+        st.rerun()
+
+    stale = bool(existing is not None and current != existing)
+    if stale:
+        st.warning("This action changed after you opened it. Your draft is retained · 其他成员已更新此行动，当前草稿已保留。")
+    if existing and st.button("Reload saved action · 放弃草稿并读取最新记录", key=key + "reload"):
+        state[prefix + "snapshot"] = deepcopy(current)
+        for widget_key in list(state):
+            if widget_key.startswith(key):
+                del state[widget_key]
         st.rerun()
 
     decision_id = original.get("decision_id") if existing else decision["decision_id"]
@@ -178,7 +197,7 @@ def render_editor(prefix, retro_id, identifier, existing, decision, eligible, up
     evidence = original.get("evidence", "")
     if status == "done":
         evidence = st.text_area("Completion evidence · 完成证据", value=evidence, key=key + "evidence").strip()
-    if not st.button("Save action · 保存行动", type="primary", key=key + "save"):
+    if not st.button("Save action · 保存行动", type="primary", key=key + "save", disabled=stale):
         return
     if not decision_id:
         st.error("Choose a team decision first · 请先关联小组决定。")
@@ -206,9 +225,10 @@ def render_editor(prefix, retro_id, identifier, existing, decision, eligible, up
     try:
         upsert_action(action)
     except Exception:
-        st.error("Could not save. Entries retained · 保存失败，输入已保留，请重试。")
+        st.error("Could not save. Entries retained; reload if another editor changed this action · 保存失败，输入已保留。如有编辑冲突，请核对后读取最新记录。")
         return
     state.pop(prefix + "editor", None)
+    state.pop(prefix + "snapshot", None)
     state[prefix + "saved"] = True
     state[prefix + "clear"] = key
     st.rerun()

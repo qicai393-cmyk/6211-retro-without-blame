@@ -40,8 +40,34 @@
 
 导出的每条行动只取 action_id、decision_id、task、owner、due_date、status、success_criteria。原始反馈、原文编号、未选方案、追问、完成证据和内部时间戳留在网页及存储中。
 
+## M5 数据库接入与多人编辑
+
+M5 的实现位于小组仓库 `m5/shared-backend` 分支，接口为 WorkflowRepository.action_board_inputs(retro_id)。在同一个本地检出中具备 M1_action_board 和 M5_backend 时，可以直接运行本目录的 m1_connected_app.py。
+
+首次打开既有数据库可能执行 M5 的表结构迁移，请先备份数据库，并与 M5 确认路径和轮次。PowerShell 示例中的路径应替换为真实共用数据库位置。
+
+    $env:PE6211_DB_PATH = 'C:\path\to\shared-retro.db'
+    $env:PE6211_RETRO_ID = 'R01'
+    .\.venv_m3\Scripts\python.exe -m streamlit run .\M1_action_board\m1_connected_app.py --server.address 127.0.0.1 --server.port 8502 --server.headless true --browser.gatherUsageStats false
+
+该入口只读取已有数据库，通过 M5 保存与读取已确认决定及行动。创建反馈、生成 AI 主题、主持人确认和团队决定仍由前两页提供。未配置数据库、后端缺失或没有决定时会提示当前状态。
+
+编辑时保存打开表单时的完整记录和 version。其他成员修改后，保留本人的草稿并阻止直接覆盖，点击“放弃草稿并读取最新记录”后再重新填写。即使其他修改发生在点击保存的瞬间，M5 仍使用原 version 拒绝冲突，页面保留输入。
+
+本机入口用于可信任成员联调。公开部署、用户认证和服务端访问控制由整合层继续完成。
+
+## 已执行的离线联调
+
+使用 M5 分支提交 7414ca9b73ea0c4548669d154fe706b6d88427de 的实际 SQLite 实现，在独立临时数据库上验证，未使用 AI API 或真实团队记录。
+
+    python -m unittest M1_action_board.test_m5_integration -v
+
+3 项 Streamlit 联调测试覆盖数据库重新打开后读取、行动进度更新、决定关联与导出字段、其他轮次隔离，以及多人编辑时保留草稿和显式读取最新版本。另运行 M5 的 test_sprint2_workflow.py，24 项测试通过。
+
+这些测试使用合成反馈和人工构造的已确认决定。实际 M4 页面操作、用户权限与整合部署仍需全组验证。
+
 ## 当前交付范围
 
-已提供可独立运行的第三页和回调入口。M4、M5 的实际接口尚未进入小组仓库，需确认此约定并联调。当前无法验证真实数据库下的跨会话读取、权限控制或并发更新。
+已提供独立演示、第三页回调入口和 M5 本机接入入口。M5 的分支尚需整合到小组统一入口。实际 M4 页面流、最终用户权限和部署仍待全组联调。
 
 产品价值在于将小组讨论落到具体负责人、期限和可检查的完成标准，方便下一轮按行动和证据跟进。
