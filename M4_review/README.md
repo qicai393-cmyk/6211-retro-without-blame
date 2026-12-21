@@ -42,3 +42,7 @@ Optional render_page keywords for the group launcher:
 From this folder run python test_m4.py -v with the installed environment. Tests use temporary databases. See TEST_RESULTS.txt for the local run. Live M5, Gemini, Windows launcher and cross-page integration were not tested.
 
 Inter font distributed under SIL OFL 1.1. See assets/OFL.txt.
+
+### Verification prompt
+
+Pass optional verification_en and verification_zh strings per theme in extras or the theme itself. A nonempty point or question triggers verification. For sufficient evidence pass an empty question with no point. If the integration supplies no context the UI requests manual verification. The prompt follows saved evidence in this session. Editing evidence or unchecking verification restores it. No individual report is flagged.

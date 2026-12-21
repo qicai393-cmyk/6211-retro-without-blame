@@ -162,6 +162,7 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                 )
         st.caption("AI draft · 原始建议")
         html(escape(t["summary_en"]))
+        verification = st.empty()
 
     def notice(msg):
         S.pop(key("snapshot"), None)
@@ -177,7 +178,10 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
         uncheck()
 
     question = extra.get("question", "")
-    requires = bool(question) or (not demo and "question" not in extra)
+    # M2/M6 can provide a short, neutral verification point per theme.
+    point = extra.get("verification_en") or t.get("verification_en")
+    point_zh = extra.get("verification_zh") or t.get("verification_zh")
+    requires = bool(point or point_zh or question) or (not demo and "question" not in extra)
     saved = review.get("summary", t["summary_en"])
     if key("notes") in S and key("details") not in S:
         S[key("details")], S[key("enough")] = S[key("notes")]
@@ -221,6 +225,17 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
         else:
             ready = True
             st.success("No follow-up needed · 信息充分，无需追问")
+    if not ready:
+        line = point or ("Check the details raised in the follow-up below." if question else "Check the available evidence with the team.")
+        zh = point_zh or ("" if point else "请与小组核对下方追问涉及的信息。")
+        with verification.container():
+            html(
+                '<div style="border-left:4px solid #d4a44b;border-radius:10px;background:#fcf7eb;padding:12px 18px">'
+                '<b style="color:#76500e">Needs Verification · 待核实</b><br>'
+                + escape(str(line)) + '<small>' + escape(str(zh)) + '</small></div>'
+            )
+    else:
+        verification.empty()
     with st.container(key="m4review"):
         heading("Facilitator Review", "主持人审核")
         summary = st.text_area(
