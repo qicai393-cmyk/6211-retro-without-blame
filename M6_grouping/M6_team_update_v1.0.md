@@ -29,7 +29,7 @@ Checked against `main` `6e8c8b3` and branch `origin/m5/shared-backend` (not yet 
 ## 3. What M6 needs from teammates
 
 **M5 (4 concrete items):**
-1. Re-sync `M5_backend/vendor_m6/` to a current M6 `main` commit so the bundled header reads VALIDATED rather than DRAFT (functionally harmless — M5 strips the header — but avoids contradictory docs).
+1. ~~Re-sync `M5_backend/vendor_m6/`~~ **Done 2026-12-22** on `m5/shared-backend` commit `c5dea9a`: both files synced to M6 `main` `4bce3aa` (header now VALIDATED; prompt body and validator logic unchanged; M5 offline suite 57 tests OK).
 2. Decide on reply parsing: `group_feedback` currently uses a single `json.loads`. M6's `grouping_client.py` also unwraps fenced/prose JSON and retries malformed replies. Adopt that logic in M5 or keep the current "recoverable error + manual fallback" behaviour.
 3. Model regression: M5 live calls are pinned to `gemini-3.1-flash-lite`, while M6's validation evidence used ChatGPT default model (free version). A regression run on the M6 tuning set (FB01–FB15) and blind set (FB22–FB29) is needed before claiming equivalent grouping quality on Gemini.
 4. Confirm call ownership and failure surfacing (section 6 of `M6_M5_interface_v1.0.md`), and whether M5 will time calls and fill `latency_ms`.

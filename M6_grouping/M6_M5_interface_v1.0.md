@@ -91,7 +91,7 @@ This section records what actually exists in the GitHub repository as of `main` 
 **M2 dependency found on `main`:** `M2_questions/README.md` states "M6 · Grouping supplies the theme and associated feedback IDs and text." M2's 15 synthetic items use IDs `F01–F15` versus M6's `FB01–FB29`, but both share the `id / observation / impact` record shape used by M6's input contract. No joint M2–M6 run has been performed.
 
 **Concrete follow-ups for M5 (no M6 code change required):**
-1. Re-sync `M5_backend/vendor_m6/` to a current M6 `main` commit so the bundled header reads VALIDATED rather than DRAFT (functionally harmless since M5 strips the header, but avoids contradictory documentation).
+1. ~~Re-sync `M5_backend/vendor_m6/`~~ **Done 2026-12-22** on `m5/shared-backend` commit `c5dea9a`: both files synced to M6 `main` `4bce3aa` (header now VALIDATED; prompt body and validator logic unchanged; M5 offline suite 57 tests OK).
 2. `group_feedback` currently parses the reply with a single `json.loads`. M6's `grouping_client.py` additionally unwraps fenced/prose-wrapped JSON and retries malformed replies; M5 should decide whether to adopt that logic or keep its "recoverable error, manual fallback" behaviour.
 3. M5's live client is pinned to `gemini-3.1-flash-lite`, whereas M6's validation evidence was produced with the ChatGPT default model (free version). Switching models requires a regression run on the M6 tuning and blind sets before claiming equivalent grouping quality.
 4. `latency_ms` remains empty; if needed, time the call in M5 and pass the value to the error log.

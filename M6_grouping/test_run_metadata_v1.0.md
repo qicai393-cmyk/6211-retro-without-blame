@@ -28,14 +28,14 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `validate_grouping_v1.0.py` | `dfb02f40f9ca0c1f9150ca4c5b955152515f49650f52fb02bb8e4db8796a0504` | same (LF only) |
 | `run_validation.py` | `3dd97f28c81db5a54f436684d909eb6b43dbd92c8af4953ed9eae95fe69c18cd` | same (LF only) |
 | `prompt_grouping_v1.1.txt` | `cb1bd912c2cc2b36e676e73c55d8c452fb3f7ee5344e55819733609e372c84b3` | same (LF only) |
-| `M6_M5_interface_v1.0.md` | `8d22ecd179c9c9b3a88bf0e2a16852ac030899dca81a8d09a800bd4bd6dd7a25` | same (LF only) |
+| `M6_M5_interface_v1.0.md` | `ae0b3ecfde7e9e44e5ffb002dfaef2ae5ec73af87b2b7c2ef0731c6074a2b9ed` | same (LF only) |
 | `M6_test_summary_v1.0.md` | `0a3c49ff197d673629173164fc7585fccc659a70a32ddb1c211813b1c2b7ed84` | same (LF only) |
 | `README_v1.0.md` | `d0021dd2b92b5901f02fd14a8ce4630cc1eeecbe0aaebd082570223f2706b6e7` | same (LF only) |
-| `file_review_notes_v1.0.md` | `934f59b8ef5f452cad33e14414256cdb0304512e4f45aa377a0c1869a6cc0c00` | same (LF only) |
+| `file_review_notes_v1.0.md` | `ae10dc3f58f5504fc4a8a908790bc87a47c8e1d59a187340efa12026b57e7402` | same (LF only) |
 | `grouping_client.py` | `afbfebc74eba7b794dbead016befd95fb4ae590d08b99e6c9f9198d69ada7959` | same (LF only) |
 | `validation_report_all_runs.txt` | `80cf767c051a90b0ac2e47ec984666c75fb763b93f5fe7f1ceab3229d4a333ed` | `b8a23da23b898364787fcda9c71dcd28232106f77601c60a3bf0004871ca5573` |
 | `human_confirmation_basis_v1.0.md` | `dad56818975e1dbc73ea6c059304d702e273dd3adf112dc2d2894a0b70b5dd77` | same (LF only) |
-| `M6_team_update_v1.0.md` | `05c5511a4546cf5cf3a8c77be76cd4c19d6f0bb7d5b23c503664a0aecd27368d` | same (LF only) |
+| `M6_team_update_v1.0.md` | `2e58a57210398220c9fd3c58472369214b99e665749c1074056a5fb36298a8c4` | same (LF only) |
 | `.gitignore` | `501d8a81af367ee9276ab765a08e3b3564be73377c83f7838cb7d0313f3dd54b` | same (LF only) |
 | `blind_output_v1.1_control.json` | `7aa996b9196e014b53abe5add625d937601ab7cae3ec370737bc5fe673fc50b0` | same (LF only) |
 | `validation_report_v1.1_control.txt` | `df5784c1c1466d7b76ed13fcedc9c68a2d79cb284592d160b165f54215b7dbd2` | `f232c2e09b25fe01c584da580c6f04a419ecef85518d1ed3c808938bbff5085c` |
