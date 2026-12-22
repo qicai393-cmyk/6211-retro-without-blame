@@ -14,10 +14,10 @@ class Flow(unittest.TestCase):
             a=start()
             a.text_area[0].input("Changed scope")
             a.text_area[1].input("Rework")
-            get(a.button,"Submit").click().run()
-            get(a.button,"Prepare topics").click().run()
+            get(a.button,"**Submit Feedback").click().run()
             a.sidebar.radio[0].set_value("Discussion").run()
             self.assertFalse(a.exception)
+            get(a.button,"Prepare topics").click().run()
             self.assertTrue(get(a.button,"Confirm").disabled)
             get(a.text_area,"Supporting").input("private-note").run()
             get(a.checkbox,"Information").check().run()
@@ -59,3 +59,41 @@ class Flow(unittest.TestCase):
             repo.save_feedback("R01","New","Impact","new")
             with self.assertRaises(ConflictError):
                 repo.review_notes("R01",rev,"TFB01")
+
+    def test_m3_retry(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, PE6211_DB_PATH=tmp+"/test.db",PE6211_RETRO_ID="R01"):
+            a=AppTest.from_file("app.py",default_timeout=20).run()
+            get(a.button,"**Submit").click().run()
+            self.assertEqual(len(a.error),2)
+            a.text_area[0].input("A change")
+            a.text_area[1].input("Rework")
+            original=WorkflowRepository.save_feedback
+            def uncertain(repo,*args,**kwargs):
+                original(repo,*args,**kwargs)
+                raise sqlite3.OperationalError("lost acknowledgement")
+            with patch.object(WorkflowRepository,"save_feedback",uncertain):
+                get(a.button,"**Submit").click().run()
+            self.assertEqual(a.text_area[0].value,"A change")
+            get(a.button,"**Submit").click().run()
+            self.assertTrue(a.success)
+            self.assertEqual(len(WorkflowRepository(tmp+"/test.db").list_feedback("R01")),1)
+
+    def test_gemini_mock(self):
+        import json
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, PE6211_DB_PATH=tmp+"/test.db",PE6211_RETRO_ID="R01",M5_GOOGLE_FREE_TIER_CONFIRMED="YES"):
+            repo=WorkflowRepository(tmp+"/test.db")
+            repo.save_feedback("R01","Scope changed","Rework","req")
+            a=AppTest.from_file("app.py",default_timeout=20).run()
+            a.sidebar.radio[0].set_value("Discussion").run()
+            self.assertTrue(get(a.button,"Group once").disabled)
+            a.checkbox[0].check().run()
+            client=Mock()
+            client.generate.return_value=json.dumps({"themes":[dict(theme_id="T01",theme_title_en="Scope",theme_title_zh="Scope",summary_en="Scope changed",feedback_ids=["FB01"],confirmation_status="pending",sub_points=[dict(point_en="Scope changed",feedback_ids=["FB01"],status_tag="factual_observation")])]})
+            with patch("M5_backend.ai.OpenAICompatible.from_env",return_value=client):
+                get(a.button,"Group once").click().run()
+            client.generate.assert_called_once()
+            self.assertFalse(a.exception)
+            self.assertTrue(repo.get_review_context("R01"))
+            self.assertTrue(get(a.button,"Confirm").disabled)
