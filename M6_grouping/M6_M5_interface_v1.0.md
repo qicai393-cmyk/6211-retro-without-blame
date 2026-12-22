@@ -75,3 +75,23 @@ Open items that still need an M5 decision:
 3. **v1.1 status (resolved):** v1.1 passed validation on 2026-12-19 (error-log C22, `v1.1_blind_run_verdicts_v1.0.md`) and may replace v1.0 for new runs. This is a proposal to M5; M5 owns the actual switch in the integrated flow.
 4. **latency_ms:** still empty in the error log. The prototype does not measure latency; if M5 needs it, time the call in the caller and write the value there.
 5. **theme_title_zh value language:** see `README_v1.0.md` "Known field naming note" — the field name is retained for schema compatibility; value language differs by run because the tester's verbatim output is preserved untouched. Downstream consumers should read `theme_title_en` for English display.
+
+## 7. Observed integration status (2026-12-22, cross-branch check)
+
+This section records what actually exists in the GitHub repository as of `main` `6e8c8b3`; it is factual observation, not a claim that cross-module integration has been approved or tested end to end.
+
+**M5 implementation found on branch `origin/m5/shared-backend` (not yet merged into `main`):**
+- `M5_backend/ai.py` — `group_feedback(repository, retro_id, client, synthetic_data_confirmed=False)` sends `grouping_prompt()` + `{"feedback_items": items}` to an OpenAI-compatible endpoint, parses the reply with `json.loads`, calls `load_validator()` (`validate_and_repair_grouping`), enforces `confirmation_status == pending`, and stores the result via `repository.save_grouping_draft(...)`.
+- `M5_backend/storage.py` — `save_grouping_draft(retro_id, expected_feedback, result)` requires all themes to be `pending` and rejects the save if the current-round feedback changed since it was read.
+- `M5_backend/workflow.py` — `WorkflowRepository` consumes `theme_id`, `theme_title_en`, `summary_en`, `feedback_ids` and `confirmation_status` from the saved draft; `grouping_revision(draft)` fingerprints the draft so reviews cannot go stale.
+- `M5_backend/vendor_m6/` — copies of `prompt_grouping_v1.1.txt` and `validate_grouping_v1.0.py` pinned to upstream M6 `main` commit `c84eeac`. `M5_backend/Interface_Contract.md` explicitly cites M6's contract and includes `blind_output_v1.1_FB22_FB29_tester.json` as a test fixture.
+
+**Compatibility verdict from M6's side:** the M6 output contract in section 3 is a superset of what M5 stores and what M1's `test_m5_integration.py` passes to `save_grouping_draft`. The extra fields (`theme_title_zh`, `sub_points`, and the validator's `m1_dropdown_preview`) do not conflict. Line-by-line comparison shows the M5 vendor copy of the prompt **body** (after `--- PROMPT TEXT ---`) and the entire validator are byte-identical to M6's current files; the only differences are M6's later header update (DRAFT → VALIDATED) and trailing blank lines. No schema change is needed on either side.
+
+**M2 dependency found on `main`:** `M2_questions/README.md` states "M6 · Grouping supplies the theme and associated feedback IDs and text." M2's 15 synthetic items use IDs `F01–F15` versus M6's `FB01–FB29`, but both share the `id / observation / impact` record shape used by M6's input contract. No joint M2–M6 run has been performed.
+
+**Concrete follow-ups for M5 (no M6 code change required):**
+1. Re-sync `M5_backend/vendor_m6/` to a current M6 `main` commit so the bundled header reads VALIDATED rather than DRAFT (functionally harmless since M5 strips the header, but avoids contradictory documentation).
+2. `group_feedback` currently parses the reply with a single `json.loads`. M6's `grouping_client.py` additionally unwraps fenced/prose-wrapped JSON and retries malformed replies; M5 should decide whether to adopt that logic or keep its "recoverable error, manual fallback" behaviour.
+3. M5's live client is pinned to `gemini-3.1-flash-lite`, whereas M6's validation evidence was produced with the ChatGPT default model (free version). Switching models requires a regression run on the M6 tuning and blind sets before claiming equivalent grouping quality.
+4. `latency_ms` remains empty; if needed, time the call in M5 and pass the value to the error log.
