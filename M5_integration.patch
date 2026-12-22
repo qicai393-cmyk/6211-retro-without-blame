@@ -1,0 +1,152 @@
+diff --git a/M4_review/m4_review_app.py b/M4_review/m4_review_app.py
+--- a/M4_review/m4_review_app.py
++++ b/M4_review/m4_review_app.py
+@@ -183,6 +183,23 @@
+     point_zh = extra.get("verification_zh") or t.get("verification_zh")
+     requires = bool(point or point_zh or question) or (not demo and "question" not in extra)
+     saved = review.get("summary", t["summary_en"])
++    persistent = requires and hasattr(repo, "review_notes")
++    if persistent:
++        try:
++            text, checked, ver = repo.review_notes(rid, revision, tid)
++        except (RuntimeError, sqlite3.Error):
++            st.error("Reload the discussion to read current notes.")
++            return
++        if S.setdefault(key("nv"), ver) != ver:
++            st.warning("Notes updated elsewhere. Copy your draft before reloading.")
++            st.text(S.get(key("details"), ""))
++            if st.button("Reload saved notes"):
++                for field in ("notes", "details", "enough", "nv", "team"):
++                    S.pop(key(field), None)
++                st.rerun()
++            return
++        if ver:
++            S[key("notes")] = (text, checked)
+     if key("notes") in S and key("details") not in S:
+         S[key("details")], S[key("enough")] = S[key("notes")]
+     with st.container(key="m4follow" if requires else "m4clear"):
+@@ -207,16 +224,23 @@
+                 on_change=uncheck,
+             )
+             if st.button(
+-                "Save details locally · 暂存补充", disabled=not details.strip()
++                "Save supporting notes" if persistent else "Save details locally · 暂存补充", disabled=not details.strip()
+             ):
++                if persistent:
++                    try:
++                        details, enough, S[key("nv")] = repo.review_notes(
++                            rid, revision, tid, notes=details, verified=enough, version=ver)
++                    except (ValueError, RuntimeError, sqlite3.Error):
++                        st.error("Save failed. Copy your draft and reload.")
++                        return
+                 S[key("notes")] = (details, enough)
+                 uncheck()
+-                st.success("Saved for this session · 已暂存于本次会话")
++                st.success("Saved to shared database" if persistent else "Saved for this session · 已暂存于本次会话")
+             st.caption(
+-                "Session only · 补充信息仅在本次会话保留，请把核实后的结论写入下方摘要。"
++                "Shared notes excluded from export" if persistent else "Session only · 补充信息仅在本次会话保留，请把核实后的结论写入下方摘要。"
+             )
+             ready = bool(
+-                enough and details.strip() and S.get(key("notes")) == (details, True)
++                enough and details.strip() and S.get(key("notes")) == (details.strip() if persistent else details, True)
+             )
+             if ready:
+                 st.success("Verified · 已核实")
+@@ -263,6 +287,7 @@
+                     dict(
+                         grouping_revision=revision,
+                         review_status=action,
++                        **({"notes_version": S[key("nv")]} if persistent else {}),
+                         summary=summary,
+                     ),
+                     expected_version=version,
+@@ -361,6 +386,7 @@
+                 decision_status=outcome,
+                 decision_text=text,
+                 team_confirmed=team,
++                **({"notes_version": S[key("nv")]} if persistent else {}),
+             )
+             try:
+                 repo.save_decision(rid, payload, expected_version=old.get("version", 0))
+diff --git a/M5_backend/workflow.py b/M5_backend/workflow.py
+--- a/M5_backend/workflow.py
++++ b/M5_backend/workflow.py
+@@ -82,6 +82,34 @@
+         super().__init__(path)
+         with self.connection() as conn:
+             conn.executescript(WORKFLOW_SCHEMA)
++            conn.execute("""CREATE TABLE IF NOT EXISTS review_notes(
++                retro TEXT, revision TEXT, theme TEXT, notes TEXT NOT NULL,
++                verified INTEGER NOT NULL, version INTEGER NOT NULL,
++                PRIMARY KEY(retro,revision,theme))""")
++
++    def review_notes(self, retro, revision, theme, *, notes=None, verified=False, version=0):
++        key = (retro, revision, theme)
++        with self.connection() as conn:
++            conn.execute("BEGIN IMMEDIATE" if notes is not None else "BEGIN")
++            row = conn.execute("SELECT payload FROM grouping_drafts WHERE retro_id=?", (retro,)).fetchone()
++            draft = json.loads(row[0]) if row else None
++            if not draft or grouping_revision(draft) != revision or not any(
++                    t["theme_id"] == theme for t in draft["themes"]):
++                raise ConflictError("Reload the current topic")
++            old = conn.execute("SELECT notes,verified,version FROM review_notes WHERE retro=? AND revision=? AND theme=?",key).fetchone()
++            current = (old[0],bool(old[1]),old[2]) if old else ("",False,0)
++            if notes is None:
++                return current
++            notes = self.required(notes,"notes")
++            if type(verified) is not bool or type(version) is not int:
++                raise ValueError("Invalid verification or version")
++            if current[:2] == (notes,verified):
++                return current
++            if current[2] != version:
++                raise ConflictError("Notes changed in another session")
++            new = (notes,verified,version+1)
++            conn.execute("INSERT OR REPLACE INTO review_notes VALUES (?,?,?,?,?,?)",key+new)
++            return new
+ 
+     def get_review_context(self, retro_id):
+         """Return an immutable fingerprint and source-linked current draft."""
+@@ -105,6 +133,12 @@
+             raise ValueError("Invalid review status")
+         with self.connection() as conn:
+             conn.execute("BEGIN IMMEDIATE")
++            if "notes_version" in review:
++                current_notes = conn.execute(
++                    "SELECT version FROM review_notes WHERE retro=? AND revision=? AND theme=?",
++                    (retro_id, review["grouping_revision"], theme_id)).fetchone()
++                if (current_notes[0] if current_notes else 0) != review["notes_version"]:
++                    raise ConflictError("Evidence changed. Reload before saving.")
+             row = conn.execute("SELECT payload FROM grouping_drafts WHERE retro_id=?", (retro_id,)).fetchone()
+             draft = json.loads(row["payload"]) if row else None
+             if not draft or grouping_revision(draft) != rev:
+@@ -145,6 +179,12 @@
+             raise ValueError("A final team decision requires explicit team confirmation")
+         with self.connection() as conn:
+             conn.execute("BEGIN IMMEDIATE")
++            if "notes_version" in decision:
++                current_notes = conn.execute(
++                    "SELECT version FROM review_notes WHERE retro=? AND revision=? AND theme=?",
++                    (retro_id, decision["grouping_revision"], decision['theme_id'])).fetchone()
++                if (current_notes[0] if current_notes else 0) != decision["notes_version"]:
++                    raise ConflictError("Evidence changed. Reload before saving.")
+             old = decoded(conn.execute("SELECT version,payload FROM team_decisions WHERE retro_id=? AND decision_id=?",
+                                         (retro_id,did)).fetchone())
+             if old is None:
+diff --git a/M5_backend/vendor_m6/prompt_grouping_v1.1.txt b/M5_backend/vendor_m6/prompt_grouping_v1.1.txt
+--- a/M5_backend/vendor_m6/prompt_grouping_v1.1.txt
++++ b/M5_backend/vendor_m6/prompt_grouping_v1.1.txt
+@@ -1,6 +1,6 @@
+-M6 GROUPING TASK — VERSION 1.1 (DRAFT — NOT YET TESTED)
++M6 GROUPING TASK — VERSION 1.1 (VALIDATED 2026-12-19)
+ 
+-STATUS: Draft only. This version applies the grouped candidate fixes from error_log_v1.0.csv (C03–C10). It has NOT been used in any test run. Do not use it to rewrite or replace the v1.0 outputs. To validate it, run the tuning set FB01–FB15 in a fresh conversation, then prepare a NEW blind set (do not reuse FB16–FB21, which was consumed by v1.0).
++STATUS: Validated. This version applies the grouped candidate fixes from error_log_v1.0.csv (C03–C10). It has been checked on the tuning set FB01–FB15 (full JSON, C03–C07) and on a tester-run fresh blind set FB22–FB29 in a brand-new conversation (error-log C22). It may replace v1.0 for new runs; the v1.0 outputs remain the record of the first run. Validation evidence: `v1.1_blind_run_verdicts_v1.0.md`, `v1.1_tuning_verdicts_v1.0.md`, `validation_report_all_runs.txt`. Limits: 8 synthetic blind items, single run per set; model identity and run date are tester statements (no model-selector or absolute-date frame).
+ 
+ CHANGES FROM v1.0 (four rules added; all other instructions unchanged):
+ 1. Summary faithfulness — added after the summary instruction (covers C03 FB08, C08 FB20, C09 FB16/FB17, C10 FB19).
+@@ -31,4 +31,3 @@
+ 
+ Return ONLY valid JSON matching this structure:
+ {"themes":[{"theme_id":"T01","theme_title_en":"...","theme_title_zh":"...","summary_en":"...","feedback_ids":["FB01"],"confirmation_status":"pending","sub_points":[{"point_en":"...","feedback_ids":["FB01"],"status_tag":"factual_observation"}]}]}
+-
