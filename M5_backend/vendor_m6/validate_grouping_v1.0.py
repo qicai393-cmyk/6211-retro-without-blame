@@ -170,4 +170,3 @@ if __name__ == "__main__":
     validated = validate_and_repair_grouping(sample_inputs, mock_llm_output)
     print_source_check(sample_inputs, validated)
 
-

@@ -22,7 +22,7 @@ The ID is unique within a round, not globally. Always address records by (retro_
 
 ## M6 adapter
 
-The actual prompt text and validator are copied from the immutable upstream baseline in vendor_m6. The historical header is not sent to the model. The grouping request sends only the prompt and current-round feedback items. The response must contain a JSON object with a themes array. M6's validator repairs ID coverage and reports warnings. Invalid responses cause a recoverable error; no new draft is saved. The draft is always pending and cannot directly create actions. A new feedback item invalidates the previous draft.
+The actual prompt text and validator are copied from the upstream baseline in vendor_m6 (synced to M6 main commit 4bce3aa on 2026-12-22; prompt body and validator logic unchanged). The upstream header is not sent to the model (ai.py splits on --- PROMPT TEXT ---). The grouping request sends only the prompt and current-round feedback items. The response must contain a JSON object with a themes array. M6's validator repairs ID coverage and reports warnings. Invalid responses cause a recoverable error; no new draft is saved. The draft is always pending and cannot directly create actions. A new feedback item invalidates the previous draft.
 
 M6's current contract: theme_id, theme_title_en, theme_title_zh, summary_en, feedback_ids, confirmation_status, sub_points. Each sub-point contains point_en, feedback_ids, status_tag. The output preview is not approval.
 
@@ -30,7 +30,7 @@ M6's current contract: theme_id, theme_title_en, theme_title_zh, summary_en, fee
 See Sprint2_Storage_Contract.md for implemented workflow calls. M2 neutral questions remain open.
 
 ## Sources and status
-Baseline: qicai393-cmyk/6211-retro-without-blame main commit c84eeac166f5c76652e493395cac7bb1eb969400; M1 and M3 READMEs, M6_M5_interface_v1.0.md and M6 validator. P0 interface and proposed storage are M5's draft. Team confirmation and actual cross-module integration are not claimed.
+Baseline: qicai393-cmyk/6211-retro-without-blame main commit 4bce3aaabe3c1534bf7619346d1ed0acd3711c2b (vendor_m6 synced from c84eeac on 2026-12-22; prompt body and validator logic unchanged); M1 and M3 READMEs, M6_M5_interface_v1.0.md and M6 validator. P0 interface and proposed storage are M5's draft. Team confirmation and actual cross-module integration are not claimed.
 
 ## M5 submission records
 Use save_feedback(retro_id, observation=what_happened, impact=impact, request_id=request_id).
