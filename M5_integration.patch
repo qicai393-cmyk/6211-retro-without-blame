@@ -1,7 +1,7 @@
 diff --git a/M4_review/m4_review_app.py b/M4_review/m4_review_app.py
 --- a/M4_review/m4_review_app.py
 +++ b/M4_review/m4_review_app.py
-@@ -183,6 +183,23 @@
+@@ -183,17 +183,38 @@
      point_zh = extra.get("verification_zh") or t.get("verification_zh")
      requires = bool(point or point_zh or question) or (not demo and "question" not in extra)
      saved = review.get("summary", t["summary_en"])
@@ -25,7 +25,29 @@ diff --git a/M4_review/m4_review_app.py b/M4_review/m4_review_app.py
      if key("notes") in S and key("details") not in S:
          S[key("details")], S[key("enough")] = S[key("notes")]
      with st.container(key="m4follow" if requires else "m4clear"):
-@@ -207,16 +224,23 @@
+-        heading("AI Follow-up", "中立追问")
++        heading("AI Follow-up" if demo else "Suggested question · Offline rules", "中立追问")
+         if requires:
+-            html(
+-                escape(
+-                    question
+-                    or "Please verify the source reports. 请核对原文，尚未接入追问。"
+-                )
+-            )
++            if not demo and question:
++                choice = st.radio("Follow-up", ["Use suggestion", "Edit", "Reject"], horizontal=True, key=key("follow"))
++                if choice == "Edit":
++                    st.text_area("Edit question",question,key=key("edited_question"))
++                elif choice == "Use suggestion":
++                    st.write(question)
++                else:
++                    st.caption("Suggestion rejected. Verify the evidence independently.")
++            else:
++                html(escape(question or "Verify the original reports."))
+             if extra.get("question_zh"):
+                 st.caption(extra["question_zh"])
+             if demo:
+@@ -207,16 +228,23 @@
                  on_change=uncheck,
              )
              if st.button(
@@ -53,7 +75,7 @@ diff --git a/M4_review/m4_review_app.py b/M4_review/m4_review_app.py
              )
              if ready:
                  st.success("Verified · 已核实")
-@@ -263,6 +287,7 @@
+@@ -263,6 +291,7 @@
                      dict(
                          grouping_revision=revision,
                          review_status=action,
@@ -61,7 +83,21 @@ diff --git a/M4_review/m4_review_app.py b/M4_review/m4_review_app.py
                          summary=summary,
                      ),
                      expected_version=version,
-@@ -361,6 +386,7 @@
+@@ -297,10 +326,12 @@
+                     + d["decision_text"]
+                 )
+         ids = [""] + [d["decision_id"] for d in decisions]
++        if S.get(key("select")) not in ids:
++            S[key("select")] = ids[-1]
+         selected = st.selectbox(
+             "Decision record · 决定记录",
+             ids,
+-            index=len(ids) - 1,
++            index=None,
+             format_func=lambda x: x or "New decision · 新建",
+             key=key("select"),
+             on_change=lambda: reset_fields(),
+@@ -361,6 +392,7 @@
                  decision_status=outcome,
                  decision_text=text,
                  team_confirmed=team,
@@ -133,3 +169,17 @@ diff --git a/M5_backend/workflow.py b/M5_backend/workflow.py
              old = decoded(conn.execute("SELECT version,payload FROM team_decisions WHERE retro_id=? AND decision_id=?",
                                          (retro_id,did)).fetchone())
              if old is None:
+diff --git a/M5_backend/ai.py b/M5_backend/ai.py
+--- a/M5_backend/ai.py
++++ b/M5_backend/ai.py
+@@ -58,6 +58,10 @@
+         return cls(GEMINI_ENDPOINT, key, model)
+ 
+     def generate(self, prompt, feedback):
++        import re
++        feedback = [{k:re.sub(r"(?i)\b(?:the )?only overnight reviewer ignored\b",
++                     "Acknowledgement is unverified for",v) if isinstance(v,str) else v
++                     for k,v in row.items()} for row in feedback]
+         body = {
+             "model": self.model,
+             "max_tokens": 2048,

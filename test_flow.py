@@ -50,6 +50,10 @@ class Flow(unittest.TestCase):
             self.assertEqual(action["task"],"Write checklist")
             self.assertEqual(action["decision_id"],decision["decision_id"])
             self.assertEqual(repo.load_actions("R02"),[])
+            a.sidebar.radio[0].set_value("Export").run()
+            self.assertFalse(a.exception)
+            self.assertEqual(len(a.get("download_button")),1)
+            self.assertEqual(len(a.dataframe),2)
             self.assertNotIn("private-note",str(repo.export_reviewed_round("R01")))
             rev=repo.get_review_context("R01")["grouping_revision"]
             with self.assertRaises(ConflictError):

@@ -1,41 +1,35 @@
-# M5 integration preview
-Local combined test baseline: main 9f62f88, PR #1 c5dea9a, PR #2 a766fe1.
-On a clean LF checkout combine those revisions with the preview branch first.
-Apply the patch only once, before starting. It changes M4 and M5 workflow only.
+Combine main 7cbd38b, #1 c5dea9a and #2 a766fe1 in a clean LF checkout with this branch.
+Run git apply --check M5_integration.patch then git apply M5_integration.patch once.
+Do not layer this over an older patch. Standalone ZIP already includes all changes.
 
-    git apply --check M5_integration.patch
-    git apply M5_integration.patch
+# Retro Without Blame | Local demonstration
 
-Stop if the check fails. Keep the PR in draft until dependencies and source changes land.
-## Run locally
-Python 3.13, Streamlit 1.63.0 on Windows. Only use synthetic data.
-Run from the project root with python -m streamlit run app.py --server.address=127.0.0.1
-Set PE6211_DB_PATH and PE6211_RETRO_ID for an isolated round.
-The default is ~/.pe6211-integration.db and round R01.
+Use fictional data only. No credentials are required. Windows with Python 3.13 on PATH:
+extract all files and run Start.cmd. First launch installs Streamlit in a local virtual environment
+and requires internet. Open http://127.0.0.1:8621 if needed. Stop with Ctrl+C.
+Windows data persists in %LOCALAPPDATA%\PE6211\retro.db. Use a new round for a new exercise.
+Other platforms: install requirements.txt in a virtual environment, then run
+python -m streamlit run app.py --server.address=127.0.0.1 --server.port=8621
+The default database without Start.cmd is ~/.pe6211-integration.db.
+Set PE6211_DB_PATH and PE6211_RETRO_ID before manual launch to isolate a run.
 
-Submit using the M3 form. Open Discussion and choose Prepare topics for the offline path.
-Each feedback becomes a separate topic. Verify supporting notes, confirm the review,
-record a trial decision and open Actions. Notes stay in SQLite and are excluded from
-the export fields. A later note edit does not revoke existing decisions.
-No authentication or deployment. M2 and M7 UI still pending.
+## Demonstration
+1. Feedback: enter "Release checklist changed" and "Tests had to be repeated". Submit once.
+2. Discussion: select Prepare topics. Offline mode gives each report its own topic.
+   Review the source and rule-based question. Edit or reject the suggestion if needed.
+   Enter "Checked the change record", tick Information verified, then save notes.
+   Confirm the summary, enter "Use a shared checklist", choose Trial, confirm with the team
+   and record the decision. The checkboxes simulate human actions in this example.
+3. Actions: create a task for the trial. Assign M1, a due date and a measurable criterion.
+   Save. Mark Done only after entering completion evidence.
+4. Export: inspect the approved decisions and actions, then download JSON.
+   Check typed fields for names before sharing. The export excludes source IDs,
+   raw report fields, topic titles and supporting/completion evidence.
 
-## Verification
-    python -B -m unittest discover -s M5_backend/tests
-    python -B -m unittest test_flow M1_action_board.test_m5_integration
-    python -B -m unittest discover -s M4_review -p test_m4.py
-    python -B m5_regression.py
-
-57 backend, 3 M1, 3 integrated and 6 M4 standalone tests passed locally.
-M4 standalone tests ran from M4_review using python -B test_m4.py.
-Includes a simulated lost save acknowledgment and mocked Gemini response.
-M6 archived replay returned 7 themes for FB01-FB15 and 5 for FB22-FB29,
-both with zero structural warnings. These are archived outputs, not Gemini results.
-
-## Optional online checks
-Keep M5_GOOGLE_FREE_TIER_CONFIRMED unset by default. Only after verifying the exact
-credential project, no paid billing and sufficient free quota may the operator set
-the flag to YES for the session. The flag cannot check billing. Use synthetic data only.
-The Discussion page then offers a single explicitly confirmed request.
-m5_regression.py --live tuning or --live blind requests one set per confirmation.
-A valid result is saved in the home folder with latency_ms. No automatic retries.
-Review the saved groups manually for meaning and conflicting accounts.
+## Boundaries
+Trusted local prototype only, no login or public hosting. New feedback invalidates the current draft.
+The six M2 examples guide rule-based suggestions, not trained predictions. Edits to the question
+are session-only. This is an M5 proposal for M2 and M7 review. The privacy rule handles the F10
+example only and is not general anonymisation. Do not send real reports. No live Gemini results
+are claimed. The live option is off in Start.cmd. No automatic retry or paid fallback.
+For regression setup see m5_regression.py. Review actual model outputs before claiming quality.
