@@ -1,0 +1,219 @@
+{
+  "dataset": "tuning",
+  "mode": "live",
+  "latency_ms": 9684,
+  "validated": {
+    "warnings": [],
+    "themes": [
+      {
+        "theme_id": "T01",
+        "theme_title_en": "Acceptance Criteria Changes",
+        "theme_title_zh": "验收标准变更",
+        "summary_en": "Acceptance criteria were updated after work began or during the sprint, requiring scope realignment and reconfirmation.",
+        "feedback_ids": [
+          "FB01",
+          "FB02",
+          "FB03",
+          "FB04"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "Acceptance criteria changed after work started, adding fields or edge cases.",
+            "feedback_ids": [
+              "FB01",
+              "FB02"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "Estimations were based on initial criteria, leading to extra checking when requirements shifted.",
+            "feedback_ids": [
+              "FB03"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "Criteria updates lacked clear timestamps, causing confusion over which version applied.",
+            "feedback_ids": [
+              "FB04"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T02",
+        "theme_title_en": "Environment and Tooling Issues",
+        "theme_title_zh": "环境与工具问题",
+        "summary_en": "Multiple reports of staging and test environment instability, configuration differences, and expired credentials.",
+        "feedback_ids": [
+          "FB05",
+          "FB06",
+          "FB09",
+          "FB10",
+          "FB11"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The staging environment went down twice on Wednesday afternoon during API integration testing (reported by multiple accounts).",
+            "feedback_ids": [
+              "FB05",
+              "FB09"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "The staging environment was unavailable for most of Wednesday afternoon during API integration testing.",
+            "feedback_ids": [
+              "FB11"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "Test environment config differed from local setups and test accounts frequently expired (reported by multiple accounts).",
+            "feedback_ids": [
+              "FB06",
+              "FB10"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T03",
+        "theme_title_en": "Process and Documentation Gaps",
+        "theme_title_zh": "流程与文档缺失",
+        "summary_en": "Feedback regarding testing thoroughness, documentation status, and performance issues lacking specific details.",
+        "feedback_ids": [
+          "FB07",
+          "FB08",
+          "FB12"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "Test case review speed and coverage were noted as areas of concern.",
+            "feedback_ids": [
+              "FB07"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          },
+          {
+            "point_en": "Documentation updates seemed late and some notes were unclear.",
+            "feedback_ids": [
+              "FB08"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          },
+          {
+            "point_en": "Search results page loaded slowly, but timing data or reproduction steps are missing.",
+            "feedback_ids": [
+              "FB12"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          }
+        ]
+      },
+      {
+        "theme_id": "T04",
+        "theme_title_en": "Conflicting API Review Reports",
+        "theme_title_zh": "API评审报告冲突",
+        "summary_en": "Conflicting accounts regarding the timing of the final API contract posting relative to the completion of the review.",
+        "feedback_ids": [
+          "FB13",
+          "FB14"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The API review was marked complete before the final contract was posted.",
+            "feedback_ids": [
+              "FB13"
+            ],
+            "status_tag": "coexisting_view_not_adjudicated"
+          },
+          {
+            "point_en": "The final API contract was posted before the review was marked complete.",
+            "feedback_ids": [
+              "FB14"
+            ],
+            "status_tag": "coexisting_view_not_adjudicated"
+          }
+        ]
+      },
+      {
+        "theme_id": "T05",
+        "theme_title_en": "Deployment Shift Details",
+        "theme_title_zh": "部署排班详情",
+        "summary_en": "A single person covered the late-night deployment shift on 12 May.",
+        "feedback_ids": [
+          "FB15"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "One person was assigned to the late-night deployment shift on 12 May.",
+            "feedback_ids": [
+              "FB15"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      }
+    ],
+    "m1_dropdown_preview": [
+      {
+        "id": "T01",
+        "title": "Acceptance Criteria Changes",
+        "feedbackIds": [
+          "FB01",
+          "FB02",
+          "FB03",
+          "FB04"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T02",
+        "title": "Environment and Tooling Issues",
+        "feedbackIds": [
+          "FB05",
+          "FB06",
+          "FB09",
+          "FB10",
+          "FB11"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T03",
+        "title": "Process and Documentation Gaps",
+        "feedbackIds": [
+          "FB07",
+          "FB08",
+          "FB12"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T04",
+        "title": "Conflicting API Review Reports",
+        "feedbackIds": [
+          "FB13",
+          "FB14"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T05",
+        "title": "Deployment Shift Details",
+        "feedbackIds": [
+          "FB15"
+        ],
+        "confirmation_status": "pending"
+      }
+    ]
+  }
+}

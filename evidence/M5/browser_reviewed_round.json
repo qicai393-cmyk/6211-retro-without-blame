@@ -1,0 +1,22 @@
+{
+  "retro_id": "DEMO",
+  "decisions": [
+    {
+      "decision_id": "D-f25f4a412229",
+      "theme_id": "TFB01",
+      "decision_status": "trial",
+      "decision_text": "Trial a shared release checklist in the next fictional sprint."
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "A-760732c9a8e34e2ea0067427f49834c7",
+      "decision_id": "D-f25f4a412229",
+      "task": "Pilot shared release checklist",
+      "owner": "M5-DEMO",
+      "due_date": "2026-12-31",
+      "status": "todo",
+      "success_criteria": "All fictional release tasks include a checklist link before handoff."
+    }
+  ]
+}

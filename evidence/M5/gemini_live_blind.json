@@ -1,0 +1,168 @@
+{
+  "dataset": "blind",
+  "mode": "live",
+  "latency_ms": 2284,
+  "validated": {
+    "warnings": [],
+    "themes": [
+      {
+        "theme_id": "T01",
+        "theme_title_en": "Login Page Spinner Issue",
+        "theme_title_zh": "登录页面加载圈问题",
+        "summary_en": "The login page experienced a non-ending spinner following a release, which halted testing for certain users.",
+        "feedback_ids": [
+          "FB22"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The login page spinner failed to stop after the Friday release, preventing tester access.",
+            "feedback_ids": [
+              "FB22"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T02",
+        "theme_title_en": "API Performance and Documentation",
+        "theme_title_zh": "API 性能与文档",
+        "summary_en": "Reports concerning API latency following cache updates and un-documented production hotfixes.",
+        "feedback_ids": [
+          "FB23",
+          "FB24"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "API response times slowed following the introduction of a new caching layer, though specific metrics and endpoints were not recorded.",
+            "feedback_ids": [
+              "FB23"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          },
+          {
+            "point_en": "A hotfix was deployed directly to production bypassing standard reviews, and the changes were not documented.",
+            "feedback_ids": [
+              "FB24"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T03",
+        "theme_title_en": "Deployment Process Inconsistencies",
+        "theme_title_zh": "部署流程的不一致性",
+        "summary_en": "The deployment checklist was updated during the release window, resulting in procedural sequence errors.",
+        "feedback_ids": [
+          "FB25"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The deployment checklist was updated during the release window, leading to out-of-order execution and inaccurate release notes.",
+            "feedback_ids": [
+              "FB25"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T04",
+        "theme_title_en": "API Contract Timing Accounts",
+        "theme_title_zh": "API 契约时间记录",
+        "summary_en": "Conflicting accounts regarding the sequence of design sign-off and API contract publication.",
+        "feedback_ids": [
+          "FB26",
+          "FB27"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "One account reports design sign-off occurred before the API contract was published.",
+            "feedback_ids": [
+              "FB26"
+            ],
+            "status_tag": "coexisting_view_not_adjudicated"
+          },
+          {
+            "point_en": "Another account reports the API contract was published prior to the design sign-off.",
+            "feedback_ids": [
+              "FB27"
+            ],
+            "status_tag": "coexisting_view_not_adjudicated"
+          }
+        ]
+      },
+      {
+        "theme_id": "T05",
+        "theme_title_en": "Test Environment Configuration Challenges",
+        "theme_title_zh": "测试环境配置挑战",
+        "summary_en": "Reports of differences between test and local environments and frequent expiration of test accounts.",
+        "feedback_ids": [
+          "FB28",
+          "FB29"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "Identical wording reported by multiple accounts: The test environment configuration differed from local setups and test accounts expired frequently.",
+            "feedback_ids": [
+              "FB28",
+              "FB29"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      }
+    ],
+    "m1_dropdown_preview": [
+      {
+        "id": "T01",
+        "title": "Login Page Spinner Issue",
+        "feedbackIds": [
+          "FB22"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T02",
+        "title": "API Performance and Documentation",
+        "feedbackIds": [
+          "FB23",
+          "FB24"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T03",
+        "title": "Deployment Process Inconsistencies",
+        "feedbackIds": [
+          "FB25"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T04",
+        "title": "API Contract Timing Accounts",
+        "feedbackIds": [
+          "FB26",
+          "FB27"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T05",
+        "title": "Test Environment Configuration Challenges",
+        "feedbackIds": [
+          "FB28",
+          "FB29"
+        ],
+        "confirmation_status": "pending"
+      }
+    ]
+  }
+}
