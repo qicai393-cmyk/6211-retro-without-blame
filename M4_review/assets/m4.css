@@ -1,0 +1,34 @@
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,FONTDATA);font-weight:100 900}
+.stApp{background:#FAFAF6;color:#183B33}
+.stMainBlockContainer{max-width:1184px;padding:2rem 1.2rem 4rem}
+[data-testid=stHeader]{background:transparent;height:1.8rem}
+.stApp,.stApp p,.stApp textarea,.stApp input,.m4{font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+.m4{color:#183B33;line-height:1.55}
+.m4 small{font-size:13px;color:#526b60;font-weight:400;display:block}
+.m4 strong,.stApp label[data-testid=stWidgetLabel] p{font-size:18px;font-weight:600}
+.m4bar,.m4hero,.m4row,.m4brand{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.m4bar{border-bottom:1px solid #DCE6DC;padding:10px 0 20px;font-size:14px}
+.m4brand{font-size:19px;font-weight:700;letter-spacing:-.5px}
+.m4bar b{color:#166552;background:#EDF4EB;border-radius:12px;padding:9px}
+.m4hero{padding:17px 2% 0 0}
+.m4title{font-size:40px;line-height:1.2;letter-spacing:-1.5px;font-weight:700}
+.m4hero img{width:220px}
+.m4tag{font-size:12px;color:#166552;font-weight:700;letter-spacing:1.6px}
+.m4head{font-size:21px;font-weight:700;border-left:5px solid #166552;padding-left:13px;line-height:1.3;margin:2px 0 5px}
+.m4head small{display:inline;margin-left:10px}
+.m4pill{font-size:14px;padding:6px 14px;background:#F3E6C9;border-radius:30px}
+.m4green{background:#EDF4EB}
+.m4topic{padding:18px 22px;background:#EDF4EB;border-radius:17px}
+.st-key-m4card,.st-key-m4review,.st-key-m4decision,.st-key-m4follow{background:#FFFEFA;border:1px solid #DCE6DC;border-radius:26px;padding:24px 28px}
+.st-key-m4follow{background:#FCF7EB}
+.st-key-m4left,.st-key-m4right{padding:18px;border:1px solid #DCE6DC;background:white;border-radius:16px}
+.stApp .stButton button{border-radius:11px;color:#166552;border:1px solid #b4ccbd;min-height:44px;background:#FFFEFA}
+.stApp .stButton button p{font-size:17px;font-weight:600}
+.stApp .stButton button[kind=primary]{color:white;background:#166552;border-color:#166552}
+.stApp .stButton button:disabled{opacity:.48}
+.stApp .stButton button:not(:disabled):hover{box-shadow:0 0 0 2px #accdbc}
+.stApp textarea,.stApp input{font-size:16px}
+.stApp [data-baseweb=textarea],.stApp [data-baseweb=input],.stApp [data-baseweb=select]>div{background:white;border-color:#DCE6DC}
+@media(max-width:740px){.m4hero img,.m4steps{display:none}.m4title{font-size:32px}.st-key-m4card,.st-key-m4review,.st-key-m4decision,.st-key-m4follow{padding:16px}}
+.stApp textarea,.stApp input{background:white!important}
+.stApp .st-key-m4clear{background:#EDF4EB;border-radius:20px;padding:20px}
