@@ -1,0 +1,1 @@
+Historical preview patch retired. Changes are integrated directly in M4_review/m4_review_app.py, M5_backend/workflow.py and M5_backend/ai.py. Do not apply this file.
