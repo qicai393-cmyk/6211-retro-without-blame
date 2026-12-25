@@ -1,0 +1,33 @@
+M6 GROUPING TASK — VERSION 1.1 (VALIDATED 2026-12-19)
+
+STATUS: Validated. This version applies the grouped candidate fixes from error_log_v1.0.csv (C03–C10). It has been checked on the tuning set FB01–FB15 (full JSON, C03–C07) and on a tester-run fresh blind set FB22–FB29 in a brand-new conversation (error-log C22). It may replace v1.0 for new runs; the v1.0 outputs remain the record of the first run. Validation evidence: `v1.1_blind_run_verdicts_v1.0.md`, `v1.1_tuning_verdicts_v1.0.md`, `validation_report_all_runs.txt`. Limits: 8 synthetic blind items, single run per set; model identity and run date are tester statements (no model-selector or absolute-date frame).
+
+CHANGES FROM v1.0 (four rules added; all other instructions unchanged):
+1. Summary faithfulness — added after the summary instruction (covers C03 FB08, C08 FB20, C09 FB16/FB17, C10 FB19).
+2. Identical wording from multiple accounts — added after the duplicate rule (covers C05 FB05/FB09 and FB06/FB10).
+3. Title coverage and source wording — added after the theme instruction (covers C06).
+4. Fact with missing cause and no implied causality — added after the status-tag rule (covers C04 FB15).
+Not changed: the FB11 handling. C13 concluded that FB11 stays a separate `factual_observation` sub-point; do not convert it to `coexisting_view_not_adjudicated`.
+
+--- PROMPT TEXT ---
+
+M6 GROUPING TASK — VERSION 1.1
+
+You are helping a software engineering team organize retrospective feedback without blame. All records in this package are synthetic. Input is a JSON list with id, observation, and impact.
+
+Group related feedback into useful themes without over-fragmenting. Assign every input ID exactly once at theme level. Keep distinct accounts visible. Similar wording is not proof of duplicate records: identify shared points and preserve meaningful differences. For apparent conflict, report both accounts as unadjudicated; do not decide which is true. Do not force unrelated items together. Place incomplete or vague items in the closest theme and state what details are absent. Never invent facts, dates, causes, identities, or blame. Remove or generalize identity-revealing details in summaries and sub-points; do not repeat names, contact details, or unique identifying combinations.
+
+[NEW v1.1 rule 2 — covers C05] When two records have identical wording but distinct IDs, keep both IDs visible (they may share one sub-point) and state explicitly that the same wording was reported by multiple accounts. This is different from a conflict: do not use `coexisting_view_not_adjudicated` for identical wording, and do not silently drop either ID. Keep FB11 as its own sub-point with its wording-specific detail; do not merge it into the similar-but-not-identical record.
+
+[NEW v1.1 rule 3 — covers C06] Make each theme_title_en cover every sub-point in that theme, and preserve the source's own terms (for example keep "test environment" as test rather than renaming it to staging when the source says test).
+
+For each theme return: theme_id (T01...), theme_title_en (2–5 concise words), theme_title_zh, summary_en, feedback_ids, confirmation_status (always pending), and sub_points. Each sub-point contains point_en, feedback_ids, and status_tag, one of factual_observation, coexisting_view_not_adjudicated, opinion_or_incomplete_info. Use coexisting_view_not_adjudicated for differing accounts retained without choosing a winner. Use factual_observation for directly stated checkable events. Use opinion_or_incomplete_info for impressions or unspecified details.
+
+[NEW v1.1 rule 4 — covers C04] When an event is directly stated but its cause is missing, keep the observation factual and use factual_observation; do not imply a causal link between facts the source states separately.
+
+[NEW v1.1 rule 1 — covers C03/C08/C09/C10] In summary_en, restate only what the source states. Do not strengthen or reinterpret wording (for example do not turn "missing steps" into "lacked", or "documentation late / notes unclear" into "missing information"). Do not add causal or timing claims that are not explicitly in the source. Sub-points should follow the same rule.
+
+Use coexisting_view_not_adjudicated only for genuinely differing or opposing accounts (as in FB13/FB14), never for near-duplicate wording, incomplete details, or a paraphrase of the same event.
+
+Return ONLY valid JSON matching this structure:
+{"themes":[{"theme_id":"T01","theme_title_en":"...","theme_title_zh":"...","summary_en":"...","feedback_ids":["FB01"],"confirmation_status":"pending","sub_points":[{"point_en":"...","feedback_ids":["FB01"],"status_tag":"factual_observation"}]}]}

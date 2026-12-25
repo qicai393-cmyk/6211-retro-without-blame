@@ -1,12 +1,21 @@
-"""M3 提交页：反馈仅暂存在当前 Streamlit 会话中，不连接数据库。"""
+"""M3 提交页：通过 M5 的共享存储保存本轮反馈。"""
 
 import base64
+import os
+import sqlite3
+from contextlib import closing
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+from uuid import uuid4
 
 import streamlit as st
 
+from M5_backend.workflow import WorkflowRepository
+
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+DEFAULT_DB_PATH = ASSETS_DIR.parents[1] / "data" / "retro.db"
+DEFAULT_RETRO_ID = "R01"
 
 
 def svg_image(filename, alt=""):
@@ -60,35 +69,40 @@ def render_field_heading(number, english, chinese):
     )
 
 
-def initialize_state():
-    """为当前浏览器会话准备输入内容、提示和临时反馈。"""
-    defaults = {
-        "what_happened": "",
-        "impact": "",
-        "field_errors": {},
-        "submission_status": "",
-        "demo_feedbacks": [],
-    }
-    for key, value in defaults.items():
-        if key not in st.session_state:
-            st.session_state[key] = value
+@st.cache_resource
+def open_repository(path: Path) -> WorkflowRepository:
+    """在本地打开 M5 数据库，先为待升级的旧库保留快照。"""
+    if path.exists():
+        with closing(sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)) as source:
+            columns = {row[1] for row in source.execute("PRAGMA table_info(feedback)")}
+            tables = {row[0] for row in source.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )}
+            if "submitted_time" not in columns or not {
+                "theme_reviews", "team_decisions", "action_cards"
+            }.issubset(tables):
+                # SQLite 的备份接口也会纳入已提交到 WAL 的记录。
+                with NamedTemporaryFile(
+                    dir=path.parent, prefix=f"{path.stem}.pre-upgrade-",
+                    suffix=".db", delete=False,
+                ) as file:
+                    backup_path = Path(file.name)
+                try:
+                    with closing(sqlite3.connect(backup_path)) as backup:
+                        source.backup(backup)
+                except sqlite3.Error:
+                    backup_path.unlink(missing_ok=True)
+                    raise
+    return WorkflowRepository(path)
 
 
-def save_demo_feedback(what_happened, impact):
-    """只更新当前会话的内存列表，不写文件或数据库。"""
-    feedback = {"what_happened": what_happened, "impact": impact}
-    st.session_state["demo_feedbacks"] = [
-        *st.session_state["demo_feedbacks"],
-        feedback,
-    ]
-
-
-def submit_feedback():
-    """提交按钮的回调：先检查，再暂存，成功后才清空输入框。"""
-    what_happened = st.session_state["what_happened"].strip()
-    impact = st.session_state["impact"].strip()
+def submit_feedback(repository, retro_id, observation_key, impact_key, state):
+    """用同一请求编号重试相同反馈，保存成功后才清空输入。"""
+    what_happened = st.session_state[observation_key].strip()
+    impact = st.session_state[impact_key].strip()
     errors = {}
-    st.session_state["submission_status"] = ""
+    state.pop("saved_id", None)
+    state.pop("save_failed", None)
 
     if not what_happened:
         errors["what_happened"] = (
@@ -97,44 +111,49 @@ def submit_feedback():
     if not impact:
         errors["impact"] = "**Please describe the impact.**  \n请填写有什么影响。"
 
-    st.session_state["field_errors"] = errors
+    state["field_errors"] = errors
     if errors:
         return
 
+    payload = (what_happened, impact)
+    pending = state.get("pending_submission")
+    if pending is None or pending["payload"] != payload:
+        pending = {"payload": payload, "request_id": uuid4().hex}
+        state["pending_submission"] = pending
+
     try:
-        save_demo_feedback(what_happened, impact)
-    except Exception:
-        # 暂存失败时保留两个输入框的原文，供用户重试。
-        st.session_state["submission_status"] = "failed"
+        saved = repository.save_feedback(
+            retro_id, observation=what_happened, impact=impact,
+            request_id=pending["request_id"],
+        )
+    except (sqlite3.Error, ValueError):
+        state["save_failed"] = True
         return
 
-    st.session_state["submission_status"] = "success"
+    state["saved_id"] = saved["id"]
+    state.pop("pending_submission", None)
     # 在按钮回调里清空，避免在输入框绘制后修改它的值。
-    st.session_state["what_happened"] = ""
-    st.session_state["impact"] = ""
+    st.session_state[observation_key] = ""
+    st.session_state[impact_key] = ""
 
 
-def main():
-    st.set_page_config(
-        page_title="Submit Feedback | Retro Without Blame",
-        page_icon="💬",
-        layout="wide",
-    )
-    initialize_state()
+def render_feedback_page(repository, retro_id):
+    """使用统一入口传入的存储和轮次渲染提交页。"""
+    retro_id = WorkflowRepository.required(retro_id, "retro_id")
+    state = st.session_state.setdefault("m3_feedback", {}).setdefault(retro_id, {})
+    observation_key = f"m3_what_happened_{retro_id}"
+    impact_key = f"m3_impact_{retro_id}"
 
     render_page_header()
     with st.container(key="m3_demo_notice"):
         st.info(
-            "**Demo mode. Nothing has been written to a database.**  \n"
-            "演示模式，尚未写入数据库"
-        )
-        st.caption(
-            "**Feedback is temporary and may be lost when you refresh or stop the app.**  \n"
-            "反馈仅暂存在当前会话中，刷新页面或停止程序后可能丢失。"
+            f"**Retrospective round `{retro_id}`**  \n"
+            f"当前回顾轮次 `{retro_id}`"
         )
 
-    # 不自动清空表单；只有暂存成功后才在回调中清空。
-    with st.form("m3_feedback_form", clear_on_submit=False, enter_to_submit=False):
+    with st.form(
+        f"m3_feedback_form_{retro_id}", clear_on_submit=False, enter_to_submit=False
+    ):
         st.html(
             '<div class="m3-form-welcome"><p lang="en">Start with one specific moment.<br>'
             '<span lang="zh-CN">从一件具体的小事开始。</span></p>'
@@ -146,7 +165,7 @@ def main():
                 render_field_heading("01", "What happened?", "发生了什么？")
                 st.text_area(
                     "What happened? (Required) / 发生了什么？（必填）",
-                    key="what_happened",
+                    key=observation_key,
                     height=160,
                     label_visibility="collapsed",
                     placeholder=(
@@ -155,14 +174,14 @@ def main():
                         "例如，开发开始后，验收条件增加了两项。"
                     ),
                 )
-                if "what_happened" in st.session_state["field_errors"]:
-                    st.error(st.session_state["field_errors"]["what_happened"])
+                if "what_happened" in state.get("field_errors", {}):
+                    st.error(state["field_errors"]["what_happened"])
 
             with impact_column:
                 render_field_heading("02", "What was the impact?", "有什么影响？")
                 st.text_area(
                     "What was the impact? (Required) / 有什么影响？（必填）",
-                    key="impact",
+                    key=impact_key,
                     height=160,
                     label_visibility="collapsed",
                     placeholder=(
@@ -170,32 +189,55 @@ def main():
                         "例如，需要补充测试，验收推迟一天。"
                     ),
                 )
-                if "impact" in st.session_state["field_errors"]:
-                    st.error(st.session_state["field_errors"]["impact"])
+                if "impact" in state.get("field_errors", {}):
+                    st.error(state["field_errors"]["impact"])
 
         st.form_submit_button(
             "**Submit Feedback**  \n提交反馈",
             type="primary",
             width="stretch",
             on_click=submit_feedback,
+            args=(repository, retro_id, observation_key, impact_key, state),
         )
 
-        if st.session_state["submission_status"] == "success":
+        if feedback_id := state.get("saved_id"):
             st.success(
-                "**Demo feedback has been temporarily stored.**  \n"
-                "已暂存演示反馈"
+                f"**Feedback saved. Your reference is `{feedback_id}`.**  \n"
+                f"反馈已保存，编号 `{feedback_id}`。"
             )
-        elif st.session_state["submission_status"] == "failed":
+        elif state.get("save_failed"):
             st.error(
-                "**We couldn't temporarily store your feedback. "
-                "Please try again. Your text is still here.**  \n"
-                "暂存失败，请稍后再试。你填写的内容已保留。"
+                "**We couldn't confirm that your feedback was saved. "
+                "Your text is still here. Please submit again to retry.**  \n"
+                "暂时无法确认反馈已保存。你填写的内容已保留，可以再次提交重试。"
             )
 
         st.caption(
             "**Please do not include names or information that could identify your colleagues.**  \n"
             "请勿填入姓名或能识别同事的信息"
         )
+
+
+def main():
+    st.set_page_config(
+        page_title="Submit Feedback | Retro Without Blame",
+        page_icon="💬",
+        layout="wide",
+    )
+    path = Path(os.environ.get("RETRO_DB_PATH", str(DEFAULT_DB_PATH))).expanduser().resolve()
+    retro_id = os.environ.get("RETRO_ID", DEFAULT_RETRO_ID).strip()
+    if not retro_id:
+        st.error("Set the retrospective round before starting. / 请先设置回顾轮次。")
+        return
+    try:
+        repository = open_repository(path)
+    except (OSError, sqlite3.Error):
+        st.error(
+            "**Could not open or back up the feedback database.**  \n"
+            "暂时无法打开或备份反馈数据库，请检查数据库文件和目录权限。"
+        )
+        return
+    render_feedback_page(repository, retro_id)
 
 
 if __name__ == "__main__":
