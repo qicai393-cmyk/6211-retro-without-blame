@@ -183,17 +183,38 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
     point_zh = extra.get("verification_zh") or t.get("verification_zh")
     requires = bool(point or point_zh or question) or (not demo and "question" not in extra)
     saved = review.get("summary", t["summary_en"])
+    persistent = requires and hasattr(repo, "review_notes")
+    if persistent:
+        try:
+            text, checked, ver = repo.review_notes(rid, revision, tid)
+        except (RuntimeError, sqlite3.Error):
+            st.error("Reload the discussion to read current notes.")
+            return
+        if S.setdefault(key("nv"), ver) != ver:
+            st.warning("Notes updated elsewhere. Copy your draft before reloading.")
+            st.text(S.get(key("details"), ""))
+            if st.button("Reload saved notes"):
+                for field in ("notes", "details", "enough", "nv", "team"):
+                    S.pop(key(field), None)
+                st.rerun()
+            return
+        if ver:
+            S[key("notes")] = (text, checked)
     if key("notes") in S and key("details") not in S:
         S[key("details")], S[key("enough")] = S[key("notes")]
     with st.container(key="m4follow" if requires else "m4clear"):
-        heading("AI Follow-up", "中立追问")
+        heading("AI Follow-up" if demo else "Suggested question · Offline rules", "中立追问")
         if requires:
-            html(
-                escape(
-                    question
-                    or "Please verify the source reports. 请核对原文，尚未接入追问。"
-                )
-            )
+            if not demo and question:
+                choice = st.radio("Follow-up", ["Use suggestion", "Edit", "Reject"], horizontal=True, key=key("follow"))
+                if choice == "Edit":
+                    st.text_area("Edit question",question,key=key("edited_question"))
+                elif choice == "Use suggestion":
+                    st.write(question)
+                else:
+                    st.caption("Suggestion rejected. Verify the evidence independently.")
+            else:
+                html(escape(question or "Verify the original reports."))
             if extra.get("question_zh"):
                 st.caption(extra["question_zh"])
             if demo:
@@ -207,16 +228,23 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                 on_change=uncheck,
             )
             if st.button(
-                "Save details locally · 暂存补充", disabled=not details.strip()
+                "Save supporting notes" if persistent else "Save details locally · 暂存补充", disabled=not details.strip()
             ):
+                if persistent:
+                    try:
+                        details, enough, S[key("nv")] = repo.review_notes(
+                            rid, revision, tid, notes=details, verified=enough, version=ver)
+                    except (ValueError, RuntimeError, sqlite3.Error):
+                        st.error("Save failed. Copy your draft and reload.")
+                        return
                 S[key("notes")] = (details, enough)
                 uncheck()
-                st.success("Saved for this session · 已暂存于本次会话")
+                st.success("Saved to shared database" if persistent else "Saved for this session · 已暂存于本次会话")
             st.caption(
-                "Session only · 补充信息仅在本次会话保留，请把核实后的结论写入下方摘要。"
+                "Shared notes excluded from export" if persistent else "Session only · 补充信息仅在本次会话保留，请把核实后的结论写入下方摘要。"
             )
             ready = bool(
-                enough and details.strip() and S.get(key("notes")) == (details, True)
+                enough and details.strip() and S.get(key("notes")) == (details.strip() if persistent else details, True)
             )
             if ready:
                 st.success("Verified · 已核实")
@@ -263,6 +291,7 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                     dict(
                         grouping_revision=revision,
                         review_status=action,
+                        **({"notes_version": S[key("nv")]} if persistent else {}),
                         summary=summary,
                     ),
                     expected_version=version,
@@ -297,10 +326,12 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                     + d["decision_text"]
                 )
         ids = [""] + [d["decision_id"] for d in decisions]
+        if S.get(key("select")) not in ids:
+            S[key("select")] = ids[-1]
         selected = st.selectbox(
             "Decision record · 决定记录",
             ids,
-            index=len(ids) - 1,
+            index=None,
             format_func=lambda x: x or "New decision · 新建",
             key=key("select"),
             on_change=lambda: reset_fields(),
@@ -361,6 +392,7 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                 decision_status=outcome,
                 decision_text=text,
                 team_confirmed=team,
+                **({"notes_version": S[key("nv")]} if persistent else {}),
             )
             try:
                 repo.save_decision(rid, payload, expected_version=old.get("version", 0))
