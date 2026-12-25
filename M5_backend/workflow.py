@@ -82,6 +82,34 @@ class WorkflowRepository(Repository):
         super().__init__(path)
         with self.connection() as conn:
             conn.executescript(WORKFLOW_SCHEMA)
+            conn.execute("""CREATE TABLE IF NOT EXISTS review_notes(
+                retro TEXT, revision TEXT, theme TEXT, notes TEXT NOT NULL,
+                verified INTEGER NOT NULL, version INTEGER NOT NULL,
+                PRIMARY KEY(retro,revision,theme))""")
+
+    def review_notes(self, retro, revision, theme, *, notes=None, verified=False, version=0):
+        key = (retro, revision, theme)
+        with self.connection() as conn:
+            conn.execute("BEGIN IMMEDIATE" if notes is not None else "BEGIN")
+            row = conn.execute("SELECT payload FROM grouping_drafts WHERE retro_id=?", (retro,)).fetchone()
+            draft = json.loads(row[0]) if row else None
+            if not draft or grouping_revision(draft) != revision or not any(
+                    t["theme_id"] == theme for t in draft["themes"]):
+                raise ConflictError("Reload the current topic")
+            old = conn.execute("SELECT notes,verified,version FROM review_notes WHERE retro=? AND revision=? AND theme=?",key).fetchone()
+            current = (old[0],bool(old[1]),old[2]) if old else ("",False,0)
+            if notes is None:
+                return current
+            notes = self.required(notes,"notes")
+            if type(verified) is not bool or type(version) is not int:
+                raise ValueError("Invalid verification or version")
+            if current[:2] == (notes,verified):
+                return current
+            if current[2] != version:
+                raise ConflictError("Notes changed in another session")
+            new = (notes,verified,version+1)
+            conn.execute("INSERT OR REPLACE INTO review_notes VALUES (?,?,?,?,?,?)",key+new)
+            return new
 
     def get_review_context(self, retro_id):
         """Return an immutable fingerprint and source-linked current draft."""
@@ -105,6 +133,12 @@ class WorkflowRepository(Repository):
             raise ValueError("Invalid review status")
         with self.connection() as conn:
             conn.execute("BEGIN IMMEDIATE")
+            if "notes_version" in review:
+                current_notes = conn.execute(
+                    "SELECT version FROM review_notes WHERE retro=? AND revision=? AND theme=?",
+                    (retro_id, review["grouping_revision"], theme_id)).fetchone()
+                if (current_notes[0] if current_notes else 0) != review["notes_version"]:
+                    raise ConflictError("Evidence changed. Reload before saving.")
             row = conn.execute("SELECT payload FROM grouping_drafts WHERE retro_id=?", (retro_id,)).fetchone()
             draft = json.loads(row["payload"]) if row else None
             if not draft or grouping_revision(draft) != rev:
@@ -145,6 +179,12 @@ class WorkflowRepository(Repository):
             raise ValueError("A final team decision requires explicit team confirmation")
         with self.connection() as conn:
             conn.execute("BEGIN IMMEDIATE")
+            if "notes_version" in decision:
+                current_notes = conn.execute(
+                    "SELECT version FROM review_notes WHERE retro=? AND revision=? AND theme=?",
+                    (retro_id, decision["grouping_revision"], decision['theme_id'])).fetchone()
+                if (current_notes[0] if current_notes else 0) != decision["notes_version"]:
+                    raise ConflictError("Evidence changed. Reload before saving.")
             old = decoded(conn.execute("SELECT version,payload FROM team_decisions WHERE retro_id=? AND decision_id=?",
                                         (retro_id,did)).fetchone())
             if old is None:

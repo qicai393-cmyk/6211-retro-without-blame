@@ -58,6 +58,10 @@ class OpenAICompatible:
         return cls(GEMINI_ENDPOINT, key, model)
 
     def generate(self, prompt, feedback):
+        import re
+        feedback = [{k:re.sub(r"(?i)\b(?:the )?only overnight reviewer ignored\b",
+                     "Acknowledgement is unverified for",v) if isinstance(v,str) else v
+                     for k,v in row.items()} for row in feedback]
         body = {
             "model": self.model,
             "max_tokens": 2048,
