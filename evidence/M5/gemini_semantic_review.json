@@ -1,0 +1,47 @@
+{
+  "provider": "Google Gemini",
+  "model": "gemini-3.1-flash-lite",
+  "test_type": "single_synthetic_smoke",
+  "review_status": "pending",
+  "feedback_items": [
+    {
+      "id": "FB01",
+      "observation": "The fictional checklist changed mid-sprint.",
+      "impact": "Two fictional tasks needed rework."
+    }
+  ],
+  "validated_grouping": {
+    "warnings": [],
+    "themes": [
+      {
+        "theme_id": "T01",
+        "theme_title_en": "Checklist process changes",
+        "theme_title_zh": "检查清单流程变更",
+        "summary_en": "The fictional checklist was changed during the sprint, resulting in rework for two tasks.",
+        "feedback_ids": [
+          "FB01"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The fictional checklist changed mid-sprint, requiring rework on two tasks.",
+            "feedback_ids": [
+              "FB01"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      }
+    ],
+    "m1_dropdown_preview": [
+      {
+        "id": "T01",
+        "title": "Checklist process changes",
+        "feedbackIds": [
+          "FB01"
+        ],
+        "confirmation_status": "pending"
+      }
+    ]
+  }
+}
