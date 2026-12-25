@@ -1,7 +1,3 @@
-Combine main 7cbd38b, #1 c5dea9a and #2 a766fe1 in a clean LF checkout with this branch.
-Run git apply --check M5_integration.patch then git apply M5_integration.patch once.
-Do not layer this over an older patch. Standalone ZIP already includes all changes.
-
 # Retro Without Blame | Local demonstration
 
 Use fictional data only. No credentials are required. Windows with Python 3.13 on PATH:
@@ -33,3 +29,7 @@ are session-only. This is an M5 proposal for M2 and M7 review. The privacy rule 
 example only and is not general anonymisation. Do not send real reports. No live Gemini results
 are claimed. The live option is off in Start.cmd. No automatic retry or paid fallback.
 For regression setup see m5_regression.py. Review actual model outputs before claiming quality.
+## Integration status
+The changes from the earlier M5_integration.patch are in the source files.
+Do not apply the historical patch. M2 and M7 features are M5 proposals.
+See evidence/M5/Verification.md for the test scope.
