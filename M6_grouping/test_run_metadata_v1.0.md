@@ -28,14 +28,14 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `validate_grouping_v1.0.py` | `dfb02f40f9ca0c1f9150ca4c5b955152515f49650f52fb02bb8e4db8796a0504` | same (LF only) |
 | `run_validation.py` | `3dd97f28c81db5a54f436684d909eb6b43dbd92c8af4953ed9eae95fe69c18cd` | same (LF only) |
 | `prompt_grouping_v1.1.txt` | `cb1bd912c2cc2b36e676e73c55d8c452fb3f7ee5344e55819733609e372c84b3` | same (LF only) |
-| `M6_M5_interface_v1.0.md` | `bd9b89262464774bb8ba957c0d2660c7f53563c80dc76b946033c76ce4e55c9b` | same (LF only) |
-| `M6_test_summary_v1.0.md` | `31b56ff2c69215144b5b2c45a7f983327c20e76d09a630f5d95a8c4929ee1b9b` | same (LF only) |
+| `M6_M5_interface_v1.0.md` | `922a3a34119fef87da1d337f8a34a720978ba6759707c0c024d8b75c503fd57e` | same (LF only) |
+| `M6_test_summary_v1.0.md` | `45af9b5760920465e32b52b08ac805e4d5d88c96d8fcfaf11411fb1f3cb64abe` | same (LF only) |
 | `README_v1.0.md` | `59408fc21408e21c210315832ffa06c8aee471f303c4111ab6fdfd7381ca2ea9` | same (LF only) |
-| `file_review_notes_v1.0.md` | `d4919b4a35b2edaa17e842315254204792474cf44cdd4a7b5bd199242fef1572` | same (LF only) |
+| `file_review_notes_v1.0.md` | `251e8824f4b17ead50cc6a49b94b21f7bcd8bab8946d0c55bc542bed1a5eb95d` | same (LF only) |
 | `grouping_client.py` | `afbfebc74eba7b794dbead016befd95fb4ae590d08b99e6c9f9198d69ada7959` | same (LF only) |
 | `validation_report_all_runs.txt` | `80cf767c051a90b0ac2e47ec984666c75fb763b93f5fe7f1ceab3229d4a333ed` | `b8a23da23b898364787fcda9c71dcd28232106f77601c60a3bf0004871ca5573` |
-| `human_confirmation_basis_v1.0.md` | `dad56818975e1dbc73ea6c059304d702e273dd3adf112dc2d2894a0b70b5dd77` | same (LF only) |
-| `M6_team_update_v1.0.md` | `55651bba3e236a83ba82e783f3d633f4ce4dd9dd9865c83a90759dee2e81d77f` | same (LF only) |
+| `human_confirmation_basis_v1.0.md` | `6ee13f4595ed8e3b2f02c9a66362adf109e781795402df03126b305da55c54c6` | same (LF only) |
+| `M6_team_update_v1.0.md` | `792d12dc7140d86fe3398b34546a8109e355f3da50a848f0e2a47f7fa61d4c93` | same (LF only) |
 | `M6_gemini_live_review_v1.0.md` | `75e46ed5c1ff3df0b1d49a463b2cbab8e7b644d57377ca529e70f2ba900b6dd9` | same (LF only) |
 | `.gitignore` | `501d8a81af367ee9276ab765a08e3b3564be73377c83f7838cb7d0313f3dd54b` | same (LF only) |
 | `blind_output_v1.1_control.json` | `7aa996b9196e014b53abe5add625d937601ab7cae3ec370737bc5fe673fc50b0` | same (LF only) |

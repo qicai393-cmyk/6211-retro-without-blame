@@ -17,7 +17,7 @@ Quick offline verification (no key or network):
 
 ## 2. What M6 observed in the repository on 2026-12-22
 
-Checked against `main` `6e8c8b3` and branch `origin/m5/shared-backend` (not yet merged into `main`):
+Snapshot of the 2026-12-22 cross-branch check against `main` `6e8c8b3` and branch `origin/m5/shared-backend`; that branch has since been merged into `main` (`e18bf77`), as recorded in the first bullet below and in `M6_M5_interface_v1.0.md` section 8:
 
 - **M5 grouping path is now merged into `main`** (`4d2f890`, `0f68500`, `e18bf77`; the earlier `m5/shared-backend` branch work it came from: `M5_backend/ai.py:group_feedback()` sends the prompt + current-round feedback to an OpenAI-compatible endpoint, parses the reply, calls M6's `validate_and_repair_grouping`, requires `confirmation_status == pending`, and saves via `storage.py:save_grouping_draft()` (which rejects stale feedback). `workflow.py:WorkflowRepository` consumes `theme_id`, `theme_title_en`, `summary_en`, `feedback_ids` and `confirmation_status`, and fingerprints the draft with `grouping_revision`.
 - **M5 bundled M6's prompt and validator** in `M5_backend/vendor_m6/`, synced on 2026-12-22 to M6 `main` `4bce3aa`; as of `main` `e18bf77` both files remain byte-identical to M6's prompt and validator. M5's `Interface_Contract.md` cites M6's contract and its tests use M6's `blind_output_v1.1_FB22_FB29_tester.json` as a fixture.

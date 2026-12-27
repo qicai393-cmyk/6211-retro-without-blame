@@ -1,6 +1,6 @@
 # M6 → M5 Interface Contract (v1.0)
 
-Purpose: define the input/output contract between M6 (AI grouping) and M5 (save/read, connect web page and AI), so grouping can be wired into the facilitator confirmation page (page two). The prompt is now VALIDATED (2026-12-19, error-log C22) and M6 ships a runnable call prototype (`grouping_client.py`), but the contract itself is still a PROPOSAL and must be confirmed with M5 before it is finalised. M6 owns the grouping capability, the call prototype and the structural contract; it is not responsible for web integration, deployment or API keys.
+Purpose: define the input/output contract between M6 (AI grouping) and M5 (save/read, connect web page and AI), so grouping can be wired into the facilitator confirmation page (page two). The prompt is now VALIDATED (2026-12-19, error-log C22), M6 ships a runnable call prototype (`grouping_client.py`), and the contract is implemented in M5's integrated flow (`group_feedback` / `save_grouping_draft`; see section 8). Formal whole-team approval of this contract document is still pending. M6 owns the grouping capability, the call prototype and the structural contract; it is not responsible for web integration, deployment or API keys.
 
 ## 1. Responsibility boundary
 

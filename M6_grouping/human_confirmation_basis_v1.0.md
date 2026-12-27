@@ -35,4 +35,4 @@ Supporting verdict documents: `v1.1_tuning_verdicts_v1.0.md`, `v1.1_control_revi
 - The blind set FB22–FB29 has 8 synthetic items in a single run; stability across repeated runs and models is not tested.
 - All runs used ChatGPT default model (free version) per tester statement; no model-selector frame and no absolute-date frame exist.
 - `latency_ms` is empty.
-- The M6→M5 contract is still a proposal; M5 must confirm it before integration.
+- The M6→M5 contract is implemented in M5's integrated flow (`e18bf77`; section 8 of `M6_M5_interface_v1.0.md`); formal whole-team approval of the contract document is still pending.
