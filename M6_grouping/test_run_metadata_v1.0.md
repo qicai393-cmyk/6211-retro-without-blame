@@ -28,7 +28,7 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `validate_grouping_v1.0.py` | `dfb02f40f9ca0c1f9150ca4c5b955152515f49650f52fb02bb8e4db8796a0504` | same (LF only) |
 | `run_validation.py` | `3dd97f28c81db5a54f436684d909eb6b43dbd92c8af4953ed9eae95fe69c18cd` | same (LF only) |
 | `prompt_grouping_v1.1.txt` | `cb1bd912c2cc2b36e676e73c55d8c452fb3f7ee5344e55819733609e372c84b3` | same (LF only) |
-| `M6_M5_interface_v1.0.md` | `241266d1498ea8720049f11dd609813067f795640f3c909f15a0205844e327cd` | same (LF only) |
+| `M6_M5_interface_v1.0.md` | `bd9b89262464774bb8ba957c0d2660c7f53563c80dc76b946033c76ce4e55c9b` | same (LF only) |
 | `M6_test_summary_v1.0.md` | `31b56ff2c69215144b5b2c45a7f983327c20e76d09a630f5d95a8c4929ee1b9b` | same (LF only) |
 | `README_v1.0.md` | `59408fc21408e21c210315832ffa06c8aee471f303c4111ab6fdfd7381ca2ea9` | same (LF only) |
 | `file_review_notes_v1.0.md` | `d4919b4a35b2edaa17e842315254204792474cf44cdd4a7b5bd199242fef1572` | same (LF only) |

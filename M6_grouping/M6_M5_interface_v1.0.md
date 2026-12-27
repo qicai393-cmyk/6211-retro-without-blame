@@ -44,7 +44,7 @@ Purpose: define the input/output contract between M6 (AI grouping) and M5 (save/
 ```
 
 Field constraints:
-- `theme_title_en`: 2–5 words; `theme_title_zh`: retained for schema compatibility, currently holds English text after the 2026-12-18 anglicization.
+- `theme_title_en`: 2–5 words; `theme_title_zh`: retained for schema compatibility; value language varies by run (English in anglicized runs, Chinese in verbatim tester/model outputs — see section 8 and `README_v1.0.md` "Known field naming note").
 - `feedback_ids`: each input ID appears exactly once at theme level.
 - `confirmation_status`: fixed to `pending`, changed to a final state by the facilitator confirmation page (M4).
 - `status_tag` is one of: `factual_observation`, `coexisting_view_not_adjudicated`, `opinion_or_incomplete_info`.
@@ -64,37 +64,39 @@ Before passing results to the confirmation page, M5 runs structural repair with 
 - AI output status is always `pending`; after the facilitator (M4) confirms/edits/rejects, M5 saves the final result.
 - Do not write AI suggestions directly as confirmed conclusions.
 
-## 6. Call prototype and questions to confirm with M5
+## 6. Call prototype and M5 decisions (status as of 2026-12-27)
 
-M6 now ships `grouping_client.py` (Python 3 standard library only), the reusable call function this section previously listed as missing. It reads the feedback JSON + prompt, calls an OpenAI-compatible chat-completions endpoint, unwraps fenced/prose-wrapped JSON, retries malformed replies, runs `validate_and_repair_grouping`, and writes validated JSON plus a `.warnings.txt` sidecar (warnings are never swallowed). A `--mode mock` path replays a saved reply through the identical parse/validate pipeline with no API key. See `README_v1.0.md` "How to run" for commands.
+M6 ships `grouping_client.py` (Python 3 standard library only), a provider-agnostic reference implementation of the call pipeline. It reads the feedback JSON + prompt, calls an OpenAI-compatible chat-completions endpoint, unwraps fenced/prose-wrapped JSON, retries malformed replies, runs `validate_and_repair_grouping`, and writes validated JSON plus a `.warnings.txt` sidecar (warnings are never swallowed). A `--mode mock` path replays a saved reply through the identical parse/validate pipeline with no API key. See `README_v1.0.md` "How to run" for commands.
 
-Open items that still need an M5 decision:
+Status of the five items previously listed as open for M5:
 
-1. **Call owner (resolved on the M6 side, pending M5 acknowledgement):** M6 provides the reusable function; M5 decides whether to wrap it centrally or call it inline. The prototype is provider-agnostic and does not select a model for the team.
-2. **Failure handling (default implemented, confirm ownership):** the prototype handles timeouts (`--timeout`), HTTP errors and non-JSON returns with linear-backoff retries (`--max-retries`), and saves the raw reply to `<out>.raw.txt` before failing. M5 decides whether to surface that as a user-visible error or retry at the page layer.
-3. **v1.1 status (resolved):** v1.1 passed validation on 2026-12-19 (error-log C22, `v1.1_blind_run_verdicts_v1.0.md`) and may replace v1.0 for new runs. This is a proposal to M5; M5 owns the actual switch in the integrated flow.
-4. **latency_ms:** still empty in the error log. The prototype does not measure latency; if M5 needs it, time the call in the caller and write the value there.
-5. **theme_title_zh value language:** see `README_v1.0.md` "Known field naming note" — the field name is retained for schema compatibility; value language differs by run because the tester's verbatim output is preserved untouched. Downstream consumers should read `theme_title_en` for English display.
+1. **Call owner — Resolved by M5:** M5 owns the integrated call in `M5_backend/ai.py:group_feedback`; M6's `grouping_client.py` remains an optional reference implementation and does not select a model for the team.
+2. **Failure handling — Resolved by M5 (accepted boundary):** `group_feedback` keeps a single `json.loads` with no automatic retry or paid fallback ("recoverable error + manual fallback"). M6's retry and raw-reply dump remain available as a reference, not a requirement on M5.
+3. **v1.1 status — Resolved:** v1.1 is VALIDATED (2026-12-19, error-log C22, `v1.1_blind_run_verdicts_v1.0.md`); `M5_backend/vendor_m6/` is synced and byte-identical to M6 `main`, and M5 owns the switch in the integrated flow.
+4. **latency_ms — Populated for the integrated flow:** M5's live regression evidence records 9684 ms (tuning) and 2284 ms (blind). M6's own archived error log intentionally keeps blanks for its historical runs, where latency was not measured.
+5. **theme_title_zh value language — Documented rule (no action):** see `README_v1.0.md` "Known field naming note" — the field name is retained for schema compatibility; value language differs by run because verbatim tester/model outputs are preserved untouched. Downstream consumers should read `theme_title_en` for English display.
 
-## 7. Observed integration status (2026-12-22, cross-branch check)
+No M5 decision remains blocking on the M6 side; see section 8 for the one semantic blocking item M5 owns on FB15.
 
-This section records what actually exists in the GitHub repository as of `main` `6e8c8b3`; it is factual observation, not a claim that cross-module integration has been approved or tested end to end.
+## 7. Historical cross-branch observation (2026-12-22) — superseded by section 8
 
-**M5 implementation found on branch `origin/m5/shared-backend` (not yet merged into `main`):**
+**Historical note:** this section is the factual snapshot of `main` `6e8c8b3` and `origin/m5/shared-backend` as of 2026-12-22, kept for the record. M5 has since merged into `main` (`e18bf77`); **section 8 is the current status** and takes precedence wherever this section describes an earlier state.
+
+**M5 implementation observed at that time on branch `origin/m5/shared-backend` (since merged into `main`):**
 - `M5_backend/ai.py` — `group_feedback(repository, retro_id, client, synthetic_data_confirmed=False)` sends `grouping_prompt()` + `{"feedback_items": items}` to an OpenAI-compatible endpoint, parses the reply with `json.loads`, calls `load_validator()` (`validate_and_repair_grouping`), enforces `confirmation_status == pending`, and stores the result via `repository.save_grouping_draft(...)`.
 - `M5_backend/storage.py` — `save_grouping_draft(retro_id, expected_feedback, result)` requires all themes to be `pending` and rejects the save if the current-round feedback changed since it was read.
 - `M5_backend/workflow.py` — `WorkflowRepository` consumes `theme_id`, `theme_title_en`, `summary_en`, `feedback_ids` and `confirmation_status` from the saved draft; `grouping_revision(draft)` fingerprints the draft so reviews cannot go stale.
-- `M5_backend/vendor_m6/` — copies of `prompt_grouping_v1.1.txt` and `validate_grouping_v1.0.py` pinned to upstream M6 `main` commit `c84eeac`. `M5_backend/Interface_Contract.md` explicitly cites M6's contract and includes `blind_output_v1.1_FB22_FB29_tester.json` as a test fixture.
+- `M5_backend/vendor_m6/` — copies of `prompt_grouping_v1.1.txt` and `validate_grouping_v1.0.py`, initially pinned to upstream M6 `main` commit `c84eeac`. `M5_backend/Interface_Contract.md` explicitly cites M6's contract and includes `blind_output_v1.1_FB22_FB29_tester.json` as a test fixture.
 
-**Compatibility verdict from M6's side:** the M6 output contract in section 3 is a superset of what M5 stores and what M1's `test_m5_integration.py` passes to `save_grouping_draft`. The extra fields (`theme_title_zh`, `sub_points`, and the validator's `m1_dropdown_preview`) do not conflict. Line-by-line comparison shows the M5 vendor copy of the prompt **body** (after `--- PROMPT TEXT ---`) and the entire validator are byte-identical to M6's current files; the only differences are M6's later header update (DRAFT → VALIDATED) and trailing blank lines. No schema change is needed on either side.
+**Compatibility verdict from M6's side (unchanged):** the M6 output contract in section 3 is a superset of what M5 stores and what M1's `test_m5_integration.py` passes to `save_grouping_draft`. The extra fields (`theme_title_zh`, `sub_points`, and the validator's `m1_dropdown_preview`) do not conflict. Line-by-line comparison showed the M5 vendor copy of the prompt **body** (after `--- PROMPT TEXT ---`) and the entire validator are byte-identical to M6's current files; the only differences were M6's later header update (DRAFT → VALIDATED) and trailing blank lines. No schema change is needed on either side.
 
-**M2 dependency found on `main`:** `M2_questions/README.md` states "M6 · Grouping supplies the theme and associated feedback IDs and text." M2's 15 synthetic items use IDs `F01–F15` versus M6's `FB01–FB29`, but both share the `id / observation / impact` record shape used by M6's input contract. No joint M2–M6 run has been performed.
+**M2 dependency observed on `main` (unchanged):** `M2_questions/README.md` states "M6 · Grouping supplies the theme and associated feedback IDs and text." M2's 15 synthetic items use IDs `F01–F15` versus M6's `FB01–FB29`, but both share the `id / observation / impact` record shape used by M6's input contract. No joint M2–M6 run has been performed.
 
-**Concrete follow-ups for M5 (no M6 code change required):**
+**Follow-ups from that snapshot (all resolved or superseded; no M6 code change required):**
 1. ~~Re-sync `M5_backend/vendor_m6/`~~ **Done 2026-12-22** on `m5/shared-backend` commit `c5dea9a`: both files synced to M6 `main` `4bce3aa` (header now VALIDATED; prompt body and validator logic unchanged; M5 offline suite 57 tests OK).
-2. `group_feedback` currently parses the reply with a single `json.loads`. M6's `grouping_client.py` additionally unwraps fenced/prose-wrapped JSON and retries malformed replies; M5 should decide whether to adopt that logic or keep its "recoverable error, manual fallback" behaviour.
-3. M5's live client is pinned to `gemini-3.1-flash-lite`, whereas M6's validation evidence was produced with the ChatGPT default model (free version). Switching models requires a regression run on the M6 tuning and blind sets before claiming equivalent grouping quality.
-4. `latency_ms` remains empty; if needed, time the call in M5 and pass the value to the error log.
+2. ~~Decide JSON parsing / retry behaviour~~ **Resolved by M5** (section 6, item 2): single `json.loads`, recoverable error + manual fallback.
+3. ~~Run a Gemini model regression before claiming parity~~ **Executed by M5 on 2026-12-27**; see section 8 — structural parity PASS, semantic parity NOT established (FB15 blocking).
+4. ~~`latency_ms` empty~~ **Resolved** for the integrated flow: 9684 ms / 2284 ms recorded in M5 live evidence (section 6, item 4).
 
 ## 8. Update 2026-12-27 — M5 merged to main, live Gemini regression reviewed by M6
 
