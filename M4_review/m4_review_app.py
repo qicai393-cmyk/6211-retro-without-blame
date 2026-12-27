@@ -17,11 +17,11 @@ else:
     from demo_store import Demo
 
 STATUS = {
-    "pending": "Pending review · 待审核",
-    "confirmed": "Confirmed · 已确认",
-    "rejected": "Rejected · 已拒绝",
+    "pending": "Pending review",
+    "confirmed": "Confirmed",
+    "rejected": "Rejected",
 }
-OUT = {"deferred": "Defer · 暂缓", "trial": "Trial · 先试行", "adopted": "Adopt · 采纳"}
+OUT = {"deferred": "Defer", "trial": "Trial", "adopted": "Adopt"}
 S = st.session_state
 
 
@@ -29,8 +29,8 @@ def html(content, cls=""):
     st.html(f'<div class="m4 {cls}">{content}</div>')
 
 
-def heading(en, cn):
-    html(f"{en}<small>{cn}</small>", "m4head")
+def heading(en):
+    html(f"{en}", "m4head")
 
 
 def header(rid, demo):
@@ -52,13 +52,13 @@ def header(rid, demo):
     mode = "Local demo" if demo else "M5 shared"
     html(
         f"""<div class="m4brand">{logo}Retro Without Blame</div>
-    <div class="m4steps">1　Submit feedback　　 <b>2　Team discussion</b>　　 3　Action board</div>
-    <small>{mode}　/　{escape(rid)}</small>""",
+    <div class="m4steps">1  Submit feedback     <b>2  Team discussion</b>     3  Action board</div>
+    <small>{mode}  /  {escape(rid)}</small>""",
         "m4bar",
     )
     html(
-        f"""<div><div class="m4tag">02　/　FACILITATOR WORKSPACE</div>
-    <div class="m4title" role="heading" aria-level="1">Team Discussion</div>团队讨论</div>{team}""",
+        f"""<div><div class="m4tag">02  /  FACILITATOR WORKSPACE</div>
+    <div class="m4title" role="heading" aria-level="1">Team Discussion</div></div>{team}""",
         "m4hero",
     )
 
@@ -75,22 +75,22 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
     context = repo.get_review_context(rid)
     rows = {x["id"]: x for x in repo.list_feedback(rid)}
     if demo:
-        with st.expander("Round analysis · 本轮分析　/　4 reports → 2 themes"):
+        with st.expander("Round analysis  /  4 reports → 2 themes"):
             st.write("FB01 + FB02 → Changes to acceptance criteria")
             st.write("FB03 + FB04 → A shared handover checklist")
-            st.caption("Precomputed examples · 预设分析，不调用线上 AI。")
-    elif analyze and st.button("Analyze feedback · 分析本轮反馈"):
+            st.caption("Precomputed examples; no live AI calls.")
+    elif analyze and st.button("Analyze feedback"):
         analyze(rid)
         st.rerun()
     if not context or not context["draft"].get("themes"):
-        st.info("No analysis yet. 请先生成本轮主题。")
+        st.info("No analysis yet. Generate this round's themes first.")
         return
     revision = context["grouping_revision"]
     themes = {x["theme_id"]: x for x in context["draft"]["themes"]}
     tid = st.selectbox(
-        "Discussion topic · 讨论主题",
+        "Discussion topic",
         list(themes),
-        format_func=lambda i: i + "　" + themes[i]["theme_title_en"],
+        format_func=lambda i: i + "  " + themes[i]["theme_title_en"],
         key=f"m4_topic_{rid}_{revision}",
         label_visibility="collapsed",
     )
@@ -123,8 +123,8 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
         st.rerun()
 
     if S.setdefault(key("snapshot"), snapshot) != snapshot:
-        st.warning("Updated elsewhere · 其他人已保存新版本。请重新加载后再编辑。")
-        if st.button("Reload latest · 加载最新版本"):
+        st.warning("Updated elsewhere. Reload before editing.")
+        if st.button("Reload latest"):
             refresh()
         return
     if key("after_save") in S:
@@ -135,12 +135,12 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
     missing = not refs or any(i not in rows for i in refs)
     with st.container(key="m4card"):
         html(
-            f'<div><strong>{escape(t["theme_title_en"])}</strong><small>{escape(t.get("theme_title_zh") or "")}</small></div><span class="m4pill">{STATUS[status]}</span>',
+            f'<div><strong>{escape(t["theme_title_en"])}</strong></div><span class="m4pill">{STATUS[status]}</span>',
             "m4row m4topic",
         )
-        heading("Theme Analysis", "主题分析")
+        heading("Theme Analysis")
         if missing:
-            st.error("Source missing · 原文不完整，请重新分析。")
+            st.error("Source missing. Re-run the analysis.")
             return
         cols = st.columns(2)
         for j, i in enumerate(refs):
@@ -153,14 +153,12 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                     "m4row",
                 )
                 html(escape(r["observation"]))
-                if r.get("zh"):
-                    html(f'<small>{escape(r["zh"])}</small>')
-        with st.expander("Compare originals · 对照原文及影响"):
+        with st.expander("Compare originals"):
             for i in refs:
                 st.text(
                     f'{i}  ·  {rows[i]["observation"]}\nImpact  ·  {rows[i]["impact"]}'
                 )
-        st.caption("AI draft · 原始建议")
+        st.caption("AI draft")
         html(escape(t["summary_en"]))
         verification = st.empty()
 
@@ -180,8 +178,7 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
     question = extra.get("question", "")
     # M2/M6 can provide a short, neutral verification point per theme.
     point = extra.get("verification_en") or t.get("verification_en")
-    point_zh = extra.get("verification_zh") or t.get("verification_zh")
-    requires = bool(point or point_zh or question) or (not demo and "question" not in extra)
+    requires = bool(point or question) or (not demo and "question" not in extra)
     saved = review.get("summary", t["summary_en"])
     persistent = requires and hasattr(repo, "review_notes")
     if persistent:
@@ -203,7 +200,7 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
     if key("notes") in S and key("details") not in S:
         S[key("details")], S[key("enough")] = S[key("notes")]
     with st.container(key="m4follow" if requires else "m4clear"):
-        heading("AI Follow-up" if demo else "Suggested question · Offline rules", "中立追问")
+        heading("AI Follow-up" if demo else "Suggested question · Offline rules")
         if requires:
             if not demo and question:
                 choice = st.radio("Follow-up", ["Use suggestion", "Edit", "Reject"], horizontal=True, key=key("follow"))
@@ -215,20 +212,18 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                     st.caption("Suggestion rejected. Verify the evidence independently.")
             else:
                 html(escape(question or "Verify the original reports."))
-            if extra.get("question_zh"):
-                st.caption(extra["question_zh"])
             if demo:
-                st.button("Use sample details · 填入示例", on_click=sample)
+                st.button("Use sample details", on_click=sample)
             details = st.text_area(
-                "Supporting notes · 补充信息", key=key("details"), on_change=uncheck
+                "Supporting notes", key=key("details"), on_change=uncheck
             )
             enough = st.checkbox(
-                "Information verified · 小组确认信息充分",
+                "Information verified",
                 key=key("enough"),
                 on_change=uncheck,
             )
             if st.button(
-                "Save supporting notes" if persistent else "Save details locally · 暂存补充", disabled=not details.strip()
+                "Save supporting notes" if persistent else "Save details locally", disabled=not details.strip()
             ):
                 if persistent:
                     try:
@@ -239,35 +234,34 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                         return
                 S[key("notes")] = (details, enough)
                 uncheck()
-                st.success("Saved to shared database" if persistent else "Saved for this session · 已暂存于本次会话")
+                st.success("Saved to shared database" if persistent else "Saved for this session")
             st.caption(
-                "Shared notes excluded from export" if persistent else "Session only · 补充信息仅在本次会话保留，请把核实后的结论写入下方摘要。"
+                "Shared notes excluded from export" if persistent else "Session only · Write the verified conclusion into the summary below."
             )
             ready = bool(
                 enough and details.strip() and S.get(key("notes")) == (details.strip() if persistent else details, True)
             )
             if ready:
-                st.success("Verified · 已核实")
+                st.success("Verified")
             else:
-                st.caption("Needs clarification · 可先暂存审核，补齐信息后再确认。")
+                st.caption("Needs clarification · You may save a pending review and complete verification later.")
         else:
             ready = True
-            st.success("No follow-up needed · 信息充分，无需追问")
+            st.success("No follow-up needed · Information is sufficient")
     if not ready:
         line = point or ("Check the details raised in the follow-up below." if question else "Check the available evidence with the team.")
-        zh = point_zh or ("" if point else "请与小组核对下方追问涉及的信息。")
         with verification.container():
             html(
                 '<div style="border-left:4px solid #d4a44b;border-radius:10px;background:#fcf7eb;padding:12px 18px">'
-                '<b style="color:#76500e">Needs Verification · 待核实</b><br>'
-                + escape(str(line)) + '<small>' + escape(str(zh)) + '</small></div>'
+                '<b style="color:#76500e">Needs Verification</b><br>'
+                + escape(str(line)) + '</div>'
             )
     else:
         verification.empty()
     with st.container(key="m4review"):
-        heading("Facilitator Review", "主持人审核")
+        heading("Facilitator Review")
         summary = st.text_area(
-            "Review summary · 编辑摘要",
+            "Review summary",
             saved,
             key=key("summary"),
             on_change=uncheck,
@@ -275,9 +269,9 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
         ).strip()
         a, b, c = st.columns([1.3, 1.3, 1])
         for col, label, action in [
-            (a, "Confirm · 确认", "confirmed"),
-            (b, "Save pending · 暂存", "pending"),
-            (c, "Reject · 拒绝", "rejected"),
+            (a, "Confirm", "confirmed"),
+            (b, "Save pending", "pending"),
+            (c, "Reject", "rejected"),
         ]:
             if col.button(
                 label,
@@ -301,22 +295,22 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
     with st.container(key="m4decision"):
         options = extra.get("options", [])
         if options:
-            heading("Suggested Options", "备选方案")
+            heading("Suggested Options")
 
             def choose():
                 S[key("text")] = S[key("plan")]
                 uncheck()
 
             st.radio(
-                "Starting point · 选择后会替换下方决定草稿",
+                "Starting point · Selecting an option replaces the decision draft below",
                 options,
                 index=None,
                 key=key("plan"),
                 on_change=choose,
             )
-        heading("Team Decision", "小组决定")
+        heading("Team Decision")
         if decisions:
-            st.caption("Saved decisions · 已记录的决定")
+            st.caption("Saved decisions")
             for d in decisions:
                 st.text(
                     d["decision_id"]
@@ -329,10 +323,10 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
         if S.get(key("select")) not in ids:
             S[key("select")] = ids[-1]
         selected = st.selectbox(
-            "Decision record · 决定记录",
+            "Decision record",
             ids,
             index=None,
-            format_func=lambda x: x or "New decision · 新建",
+            format_func=lambda x: x or "New decision",
             key=key("select"),
             on_change=lambda: reset_fields(),
         )
@@ -343,14 +337,14 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
                 S.pop(key(k), None)
 
         text = st.text_area(
-            "Decision or reason to defer · 决定或暂缓原因",
+            "Decision or reason to defer",
             old.get("decision_text", ""),
             key=key("text"),
             on_change=uncheck,
         ).strip()
         status_options = list(OUT)
         outcome = st.selectbox(
-            "Outcome · 决定状态",
+            "Outcome",
             status_options,
             format_func=OUT.get,
             index=(
@@ -362,15 +356,15 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
             on_change=uncheck,
         )
         team = st.checkbox(
-            "The team confirmed this decision · 小组已核对并确认", key=key("team")
+            "The team confirmed this decision", key=key("team")
         )
         reason = ""
         if not version or summary != saved:
-            reason = "Save your review first · 请先保存审核结果"
+            reason = "Save your review first"
         elif outcome != "deferred" and (status != "confirmed" or not ready):
-            reason = "Verify details and confirm the review first · 采纳或试行前需核实信息、确认审核"
+            reason = "Verify details and confirm the review before adopting or trialling"
         elif not text or not team:
-            reason = "Enter a decision and confirm with the team · 填写决定后由小组确认"
+            reason = "Enter a decision and confirm it with the team"
         if reason:
             st.caption(reason)
 
@@ -404,7 +398,7 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
             S[key("after_save")] = payload["decision_id"]
 
         st.button(
-            "Record decision · 记录小组决定",
+            "Record decision",
             type="primary",
             disabled=bool(reason),
             on_click=record,
@@ -415,12 +409,12 @@ def render_page(repo, retro_id, *, analyze=None, extras=None):
             if d["theme_id"] == tid and d["grouping_revision"] == revision
         ]
         st.caption(
-            f"Action board eligible · 可进入看板 {len(eligible)}　/　Deferred items stay here · 暂缓项留在讨论页"
+            f"Action board eligible: {len(eligible)}  /  Deferred items stay in discussion"
         )
     st.caption(
-        "Local demo · 本地演示，使用模拟数据，请勿填写个人信息。"
+        "Local demo · Synthetic data only; do not enter personal information."
         if demo
-        else "Shared M5 repository · 已连接共享存储"
+        else "Shared M5 repository"
     )
 
 
@@ -456,7 +450,7 @@ def main():
         OSError,
     ) as err:
         st.error(
-            f"{type(err).__name__} · Could not complete this operation. 请核对数据库、轮次和版本，刷新后重试。"
+            f"{type(err).__name__} · Could not complete this operation. Check the database, round and version, then refresh and retry."
         )
         st.text(str(err))
 

@@ -10,7 +10,6 @@
 <text x="80" y="140" fill="#61765D" font-family="Inter" font-size="10" font-weight="600" text-anchor="start">TOGETHER, WE GROW</text>
 <text x="64" y="196" fill="#183B33" font-family="Inter" font-size="40" font-weight="700" text-anchor="start">Submit Retrospective</text>
 <text x="64" y="244" fill="#183B33" font-family="Inter" font-size="40" font-weight="700" text-anchor="start">Feedback</text>
-<text x="64" y="280" fill="#5C755F" font-family="PingFang SC" font-size="16" font-weight="400" text-anchor="start">提交回顾反馈</text>
 <g transform="translate(590 125) scale(.88)">
   
   
@@ -59,17 +58,13 @@
 </g>
 <text x="64" y="331" fill="#466451" font-family="Inter" font-size="16" font-weight="400" text-anchor="start">Describe a specific event and its impact to help</text>
 <text x="64" y="356" fill="#466451" font-family="Inter" font-size="16" font-weight="400" text-anchor="start">the team improve together.</text>
-<text x="64" y="385" fill="#6B7D73" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">描述具体事件及其影响，方便团队一起改进。</text>
 <rect x="64" y="415" width="832" height="94" rx="15" fill="#EEF4E9" stroke="#E1E9DC" stroke-width="1"/>
 <circle cx="87" cy="449" r="8" fill="none" stroke="#6B856E" stroke-width="1.3"/>
 <text x="87" y="453" fill="#426345" font-family="Inter" font-size="12" font-weight="600" text-anchor="middle">i</text>
 <text x="107" y="450" fill="#426345" font-family="Inter" font-size="15" font-weight="600" text-anchor="start">Demo mode. Nothing has been written to a database.</text>
-<text x="107" y="480" fill="#426345" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">演示模式，尚未写入数据库</text>
 <text x="68" y="540" fill="#6B7D73" font-family="Inter" font-size="13" font-weight="400" text-anchor="start">Feedback is temporary and may be lost when you refresh or stop the app.</text>
-<text x="68" y="565" fill="#6B7D73" font-family="PingFang SC" font-size="12" font-weight="400" text-anchor="start">反馈仅暂存在当前会话中，刷新页面或停止程序后可能丢失。</text>
 <rect x="64" y="602" width="832" height="889" rx="26" fill="#FFFEFA" stroke="#DCE6DC" stroke-width="1"/>
 <text x="96" y="644" fill="#60775F" font-family="Inter" font-size="16" font-weight="400" text-anchor="start">Start with one specific moment.</text>
-<text x="96" y="670" fill="#6B7965" font-family="PingFang SC" font-size="12" font-weight="400" text-anchor="start">从一件具体的小事开始。</text>
 <g transform="translate(817 629)">
   <path d="M16 27V14m0 7C7 21 6 14 7 11c7 0 10 4 9 10Zm0-6C16 7 21 4 26 5c0 7-4 10-10 10Z" fill="#E4EDDB" stroke="#8AA27B" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M5 26h21" stroke="#C9D5BB" stroke-width="1.2" stroke-linecap="round"/>
@@ -78,27 +73,19 @@
 <rect x="96" y="720" width="30" height="30" rx="11" fill="#F0F5EC" stroke="#DCE7D7" stroke-width="1"/>
 <text x="111" y="740" fill="#6C8868" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle">01</text>
 <text x="138" y="738" fill="#254B3C" font-family="Inter" font-size="18" font-weight="600" text-anchor="start">What happened?</text>
-<text x="138" y="763" fill="#64745F" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">发生了什么？</text>
 <text x="864" y="733" fill="#65765B" font-family="Inter" font-size="12" font-weight="400" text-anchor="end">Required</text>
-<text x="864" y="753" fill="#65765B" font-family="PingFang SC" font-size="10" font-weight="400" text-anchor="end">必填</text>
 <rect x="96" y="785" width="768" height="180" rx="16" fill="#FCFDF9" stroke="#DCE5D7" stroke-width="1"/>
 <text x="116" y="818" fill="#68775F" font-family="Inter" font-size="16" font-weight="400" text-anchor="start">For example, two acceptance criteria were added</text>
 <text x="116" y="845" fill="#68775F" font-family="Inter" font-size="16" font-weight="400" text-anchor="start">after development began.</text>
-<text x="116" y="881" fill="#68775F" font-family="PingFang SC" font-size="16" font-weight="400" text-anchor="start">例如，开发开始后，验收条件增加了两项。</text>
 <rect x="96" y="1002" width="30" height="30" rx="11" fill="#F0F5EC" stroke="#DCE7D7" stroke-width="1"/>
 <text x="111" y="1022" fill="#6C8868" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle">02</text>
 <text x="138" y="1020" fill="#254B3C" font-family="Inter" font-size="18" font-weight="600" text-anchor="start">What was the impact?</text>
-<text x="138" y="1045" fill="#64745F" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="start">有什么影响？</text>
 <text x="864" y="1015" fill="#65765B" font-family="Inter" font-size="12" font-weight="400" text-anchor="end">Required</text>
-<text x="864" y="1035" fill="#65765B" font-family="PingFang SC" font-size="10" font-weight="400" text-anchor="end">必填</text>
 <rect x="96" y="1067" width="768" height="180" rx="16" fill="#FCFDF9" stroke="#DCE5D7" stroke-width="1"/>
 <text x="116" y="1100" fill="#68775F" font-family="Inter" font-size="16" font-weight="400" text-anchor="start">For example, more testing was needed,</text>
 <text x="116" y="1127" fill="#68775F" font-family="Inter" font-size="16" font-weight="400" text-anchor="start">delaying the review by one day.</text>
-<text x="116" y="1163" fill="#68775F" font-family="PingFang SC" font-size="16" font-weight="400" text-anchor="start">例如，需要补充测试，验收推迟一天。</text>
 <rect x="96" y="1276" width="768" height="64" rx="15" fill="#166552"/>
 <text x="480" y="1302" fill="#FFFFFF" font-family="Inter" font-size="17" font-weight="600" text-anchor="middle">Submit Feedback</text>
-<text x="480" y="1324" fill="#FFFFFF" font-family="PingFang SC" font-size="13" font-weight="400" text-anchor="middle">提交反馈</text>
 <path d="M96 1371H864" stroke="#DFE6D8" stroke-dasharray="4 5"/>
 <text x="116" y="1406" fill="#63725F" font-family="Inter" font-size="14" font-weight="400" text-anchor="start">Please do not include names or information that could identify your colleagues.</text>
-<text x="116" y="1434" fill="#63725F" font-family="PingFang SC" font-size="12" font-weight="400" text-anchor="start">请勿填入姓名或能识别同事的信息</text>
 </svg>

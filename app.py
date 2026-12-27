@@ -21,7 +21,7 @@ elif page == "Discussion":
     for row in rows if not repo.get_review_context(rid) else []:
         st.text(row["id"] + " · " + row["observation"] + " / " + row["impact"])
     if rows and not repo.get_review_context(rid):
-        st.title("Group feedback · 整理反馈")
+        st.title("Group feedback")
         if os.getenv("M5_GOOGLE_FREE_TIER_CONFIRMED") == "YES":
             confirmed = st.checkbox("I verified this round is synthetic and the key has free quota with billing disabled.")
             if st.button("Group once with Gemini", disabled=not confirmed) and confirmed:
@@ -49,7 +49,7 @@ elif page == "Actions":
 
 
 else:
-    st.title("Reviewed results · 已确认结果")
+    st.title("Reviewed results")
     data = public_export(repo, rid)
     if not data["decisions"]:
         st.info("No adopted or trial decisions in this round.")

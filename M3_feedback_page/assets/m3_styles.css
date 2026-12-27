@@ -1,4 +1,4 @@
-/* 只调整外观；输入框和提交按钮仍是 Streamlit 自带组件。 */
+/* Visual styling only; inputs and submit button remain native Streamlit widgets. */
 :root {
   --m3-forest: #166552;
   --m3-ink: #183b33;
@@ -247,7 +247,7 @@
 
 [data-testid="stForm"] [data-testid="stCaptionContainer"] strong { font-size: 14px; font-weight: 400; }
 
-/* 浏览器窗口变窄时换行，桌面网页仍是主要设计基准。 */
+/* Wrap when the browser window narrows; the desktop web layout remains the primary baseline. */
 @media (max-width: 900px) {
   [data-testid="stMainBlockContainer"] { padding: 4.5rem 1.5rem 2rem; }
   .m3-hero { grid-template-columns: minmax(0, 1fr) 200px; gap: 24px; }

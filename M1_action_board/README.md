@@ -1,75 +1,75 @@
-# M1 行动看板
+# M1 Action Board
 
-2026-12-24：已在 M5 整合预览与 M4 分支的独立组合中完成跨页验证，6 项已有测试及 1 项新增交接测试通过。M1 页面代码无需修改。具体版本、结果和仍待全组验证的范围见 [联调记录](INTEGRATION_STATUS.md)。
+2026-12-24: cross-page verification completed in the M5 integration preview combined with the M4 branch; 6 existing tests plus 1 new handoff test passed. No M1 page code changes were needed. Exact versions, results and the scope still awaiting whole-team verification are in [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md).
 
-按《第二页的想法》衔接第三页。第二页保存小组决定，M5 按轮次读回，用户选择已采纳或先试行的决定创建行动，手填任务、负责人组内代号、期限和完成标准，并更新进度。
+This third page follows the design of page two. Page two saves team decisions, M5 reads them back by round, and users pick an adopted or trial decision to create an action, entering the task, owner team alias, due date and success criterion, then updating progress.
 
-## 独立运行
+## Standalone run
 
-在本文件夹安装依赖并运行。
+Install dependencies and run from this folder.
 
     python -m pip install -r requirements.txt
     python -m streamlit run m1_action_board.py
 
-在陈秋阳当前电脑的 PowerShell 中可直接使用已有项目独立环境。
+On the author's Windows machine, the existing project virtual environment can be used directly.
 
     Set-Location 'C:\Users\lenovo\Documents\Codex\2026-11-10\ntulearn-pe6211-agile-ai-product-development'
     .\.venv_m3\Scripts\python.exe -m streamlit run .\M1_action_board\m1_action_board.py --server.address 127.0.0.1 --server.port 8502 --server.headless true --browser.gatherUsageStats false
 
-运行后在本机打开 http://127.0.0.1:8502 。Ctrl+C 停止。
+Then open http://127.0.0.1:8502 locally. Press Ctrl+C to stop.
 
-演示使用模拟决定，数据仅在当前会话中临时保留，页面会明确提示演示模式。数据库持久化和统一部署由 M5 接入。
+The demo uses synthetic decisions and keeps data only for the current session, with an explicit demo-mode notice in the UI. Database persistence and unified deployment are handled by M5.
 
-## M4、M5 的接入约定
+## Integration contract for M4 and M5
 
-在第三页调用以下函数。新增的 retro_id 参数指定本轮，demo_mode 在真实存储接入后设为 False。
+Call the following function from the third page. The `retro_id` argument selects the current round; set `demo_mode=False` once real storage is connected.
 
     from M1_action_board.m1_action_board import render_action_board
     render_action_board(decisions, load_actions, upsert_action, retro_id=current_retro_id)
 
-- decisions 由 M5 读取本轮第二页已保存的小组决定，字段为 decision_id、theme_id、theme_title、decision_status、decision_text。可附 retro_id，若附上必须匹配当前轮次。
-- decision_status 仅 adopted、trial 可创建行动。pending、deferred、rejected 不显示在创建入口。AI 主题和备选方案需要先由团队形成决定。
-- load_actions() 返回已授权用户在当前轮次可见的行动。若旧数据没有 retro_id，M5 必须先确认其所属轮次再返回。页面会排除明确属于其他轮次的记录。
-- upsert_action(action) 按 action_id 新增或更新，失败必须抛异常，按同一 ID 重试须幂等。M5 应使用事务或版本校验处理并发编辑，不能只按 ID 覆盖他人同时修改的数据。
-- 保存字段为 retro_id、action_id、decision_id、task、owner、due_date、status、success_criteria、evidence、created_at、updated_at。日期为 YYYY-MM-DD，状态为 todo、in_progress、done。
-- 旧版 id、due、criteria 和中文状态可以读取。缺少 decision_id 的旧行动需要用户手动选定小组决定，保存时保留其 ID 和原有来源信息。
-- 现有行动可继续跟进，即使原决定已暂缓或不再出现在本轮创建列表。新的行动只能从本轮有效决定创建。
-- 表单保留保存失败时的输入，并复用 action_id，避免重试生成重复行动。成功后可继续创建下一张空白行动卡。
+- `decisions` is read by M5 from the saved team decisions of page two for this round: `decision_id`, `theme_id`, `theme_title`, `decision_status`, `decision_text`. `retro_id` may be included; if present it must match the current round.
+- Only `adopted` and `trial` decisions can create actions. `pending`, `deferred` and `rejected` are not shown in the creation entry. AI themes and options must first become a team decision.
+- `load_actions()` returns the actions visible to the authorised user in the current round. If legacy records lack `retro_id`, M5 must determine their round before returning them. The page excludes records explicitly belonging to another round.
+- `upsert_action(action)` inserts or updates by `action_id`, raises on failure, and must be idempotent when retried with the same ID. M5 should use transactions or version checks for concurrent editing rather than overwriting another editor's simultaneous changes by ID alone.
+- Saved fields: `retro_id`, `action_id`, `decision_id`, `task`, `owner`, `due_date`, `status`, `success_criteria`, `evidence`, `created_at`, `updated_at`. Dates use `YYYY-MM-DD`; statuses are `todo`, `in_progress`, `done`.
+- Legacy `id`, `due`, `criteria` and legacy Chinese status labels can still be read (see `LEGACY_STATUSES` in `m1_action_board.py`). Older actions without `decision_id` require the user to select a team decision manually; their IDs and original provenance are kept on save.
+- Existing actions remain followable even if their decision is deferred or absent from this round's creation list. New actions can only be created from valid decisions of the current round.
+- The form retains input on save failure and reuses `action_id` so retries do not create duplicates. After success, the user can create the next blank action card.
 
-## M7 导出对齐
+## Alignment with M7 export
 
-本模块提供行动数据，M7 负责导出。每个文件一轮，顶层字段为 retro_id、decisions、actions。decisions 仅包含 adopted 或 trial 决定，actions 按 decision_id 关联这些决定。没有行动时使用空列表。负责人填写组内代号。
+This module provides action data; M7 performs the export. One file per round, top-level fields `retro_id`, `decisions`, `actions`. `decisions` contains only `adopted` or `trial` decisions; `actions` links to them by `decision_id`. Use an empty list when there are no actions. Owners enter their team alias.
 
-导出的每条行动只取 action_id、decision_id、task、owner、due_date、status、success_criteria。原始反馈、原文编号、未选方案、追问、完成证据和内部时间戳留在网页及存储中。
+Each exported action includes only `action_id`, `decision_id`, `task`, `owner`, `due_date`, `status`, `success_criteria`. Raw feedback, original report IDs, unselected options, follow-up questions, completion evidence and internal timestamps stay in the web app and storage.
 
-## M5 数据库接入与多人编辑
+## M5 database connection and multi-user editing
 
-M5 的实现位于小组仓库 `m5/shared-backend` 分支，接口为 WorkflowRepository.action_board_inputs(retro_id)。在同一个本地检出中具备 M1_action_board 和 M5_backend 时，可以直接运行本目录的 m1_connected_app.py。
+M5's implementation is on the team repository branch `m5/shared-backend`, exposing `WorkflowRepository.action_board_inputs(retro_id)`. When `M1_action_board` and `M5_backend` are present in the same local checkout, `m1_connected_app.py` in this folder can be run directly.
 
-首次打开既有数据库可能执行 M5 的表结构迁移，请先备份数据库，并与 M5 确认路径和轮次。PowerShell 示例中的路径应替换为真实共用数据库位置。
+Opening an existing database for the first time may run M5 schema migrations; back up the database first and confirm the path and round with M5. Replace the PowerShell path below with the real shared database location.
 
     $env:PE6211_DB_PATH = 'C:\path\to\shared-retro.db'
     $env:PE6211_RETRO_ID = 'R01'
     .\.venv_m3\Scripts\python.exe -m streamlit run .\M1_action_board\m1_connected_app.py --server.address 127.0.0.1 --server.port 8502 --server.headless true --browser.gatherUsageStats false
 
-该入口只读取已有数据库，通过 M5 保存与读取已确认决定及行动。创建反馈、生成 AI 主题、主持人确认和团队决定仍由前两页提供。未配置数据库、后端缺失或没有决定时会提示当前状态。
+This entry point only reads an existing database and uses M5 to save and read confirmed decisions and actions. Feedback creation, AI theme generation, facilitator confirmation and team decisions still come from the first two pages. It reports the current state when the database is unconfigured, the backend is missing, or no decisions exist.
 
-编辑时保存打开表单时的完整记录和 version。其他成员修改后，保留本人的草稿并阻止直接覆盖，点击“放弃草稿并读取最新记录”后再重新填写。即使其他修改发生在点击保存的瞬间，M5 仍使用原 version 拒绝冲突，页面保留输入。
+When editing, the form stores the full record and `version` as opened. If another member changes the record, the user's draft is kept and direct overwrite is blocked; click "Discard draft and reload saved action" to re-enter changes. Even if another edit lands at the moment of save, M5 rejects the conflict using the original `version` and the page retains the input.
 
-本机入口用于可信任成员联调。公开部署、用户认证和服务端访问控制由整合层继续完成。
+This local entry point is for trusted team members' integration testing. Public deployment, user authentication and server-side access control remain the responsibility of the integration layer.
 
-## 已执行的离线联调
+## Offline integration tests performed
 
-使用 M5 分支提交 7414ca9b73ea0c4548669d154fe706b6d88427de 的实际 SQLite 实现，在独立临时数据库上验证，未使用 AI API 或真实团队记录。
+Verified on an isolated temporary SQLite database using M5 branch commit `7414ca9b73ea0c4548669d154fe706b6d88427de`, with no AI API calls and no real team records.
 
     python -m unittest M1_action_board.test_m5_integration -v
 
-3 项 Streamlit 联调测试覆盖数据库重新打开后读取、行动进度更新、决定关联与导出字段、其他轮次隔离，以及多人编辑时保留草稿和显式读取最新版本。另运行 M5 的 test_sprint2_workflow.py，24 项测试通过。
+Three Streamlit integration tests cover reads after reopening the database, action progress updates, decision linkage and export fields, other-round isolation, and draft retention plus explicit reload on concurrent edits. M5's `test_sprint2_workflow.py` was also run: 24 tests passed.
 
-这些测试使用合成反馈和人工构造的已确认决定。实际 M4 页面操作、用户权限与整合部署仍需全组验证。
+These tests use synthetic feedback and manually constructed confirmed decisions. The actual M4 page flow, user permissions and integrated deployment still require whole-team verification.
 
-## 当前交付范围
+## Current delivery scope
 
-已提供独立演示、第三页回调入口和 M5 本机接入入口。M5 的分支尚需整合到小组统一入口。实际 M4 页面流、最终用户权限和部署仍待全组联调。
+The standalone demo, third-page callback entry point and M5 local connection entry point are provided. M5's branch still needs to be merged into the team's unified entry point. The real M4 page flow, final user permissions and deployment still await whole-team integration testing.
 
-产品价值在于将小组讨论落到具体负责人、期限和可检查的完成标准，方便下一轮按行动和证据跟进。
+The product value is turning team discussions into concrete owners, due dates and checkable success criteria so the next round can follow up by action and evidence.

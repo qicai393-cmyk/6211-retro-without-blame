@@ -1,47 +1,51 @@
 # 6211-retro-without-blame
 
-帮助团队把零散的回顾反馈整理成主题，保留不同说法，通过中立追问澄清问题，再由主持人确认并形成具体改进行动。
+Help the team turn scattered retrospective feedback into themes, preserve differing accounts, clarify unclear points through neutral follow-up questions, and let the facilitator confirm themes before turning them into concrete improvement actions.
 
-## 产品设计
+## Product design
 
-完成五项核心功能：提交反馈、AI 主题归类、保留不同观点、中立追问与人工确认、行动看板。
+Five core capabilities: feedback submission, AI theme grouping, preservation of differing viewpoints, neutral follow-up with human confirmation, and an action board.
 
-| 页面 | 做什么 |
+| Page | What it does |
 | --- | --- |
-| 反馈提交页 | 成员填写“发生了什么”和“有什么影响”，提交并保存反馈。 |
-| 主持人确认页 | 读取本轮反馈，查看 AI 主题、原文和追问，修改、确认或拒绝建议。 |
-| 行动看板 | 记录任务、负责人、期限、完成标准和进度，跟进并导出已确认结果。 |
+| Feedback submission | Members enter "what happened" and "what the impact was", then submit and save their feedback. |
+| Facilitator review | Reads the current round's feedback, shows AI-proposed themes, original reports and follow-up questions, and lets the facilitator edit, confirm or reject suggestions. |
+| Action board | Records tasks, owners, due dates, success criteria and progress, then tracks and exports confirmed results. |
 
-以上是开发目标。各模块完成或接入后，请负责人更新说明。
+These are the development goals. Each owner should update their module's description once it is implemented or integrated.
 
-## 七人负责什么
+## Responsibilities of the seven members
 
-| 成员 | 主要成果 | 建议代码目录 |
+| Member | Main deliverables | Suggested code directory |
 | --- | --- | --- |
-| M1 | 功能清单、行动看板、产品价值说明 | `M1_action_board/` |
-| M2 | 模拟反馈、不同观点处理、中立追问 | `M2_questions/` |
-| M3 | 反馈提交页、页面样式 | `M3_feedback_page/` |
-| M4 | 主持人查看、编辑和确认页面 | `M4_review/` |
-| M5 | 工具说明、数据保存和读取、共用调用方法、整合与部署 | `M5_backend/` |
-| M6 | AI 归类、摘要、原文编号关联 | `M6_grouping/` |
-| M7 | 两周计划、结果导出、展示材料汇总 | `M7_export/` |
+| M1 | Feature list, action board, product value statement | `M1_action_board/` |
+| M2 | Synthetic feedback, differing-viewpoint handling, neutral follow-up questions | `M2_questions/` |
+| M3 | Feedback submission page, page styling | `M3_feedback_page/` |
+| M4 | Facilitator view, editing and confirmation page | `M4_review/` |
+| M5 | Tooling notes, data persistence and reads, shared call helper, integration and deployment | `M5_backend/` |
+| M6 | AI grouping, summaries, original-report ID linkage | `M6_grouping/` |
+| M7 | Two-week plan, result export, presentation materials | `M7_export/` |
 
-每个人先试好自己的功能，再一起把页面、保存和 AI 接通。M5 协调统一运行入口，各成员配合接入自己的部分。
+Each member first tests their own feature, then connects pages, storage and AI together. M5 coordinates the unified launch entry point; all members plug in their own parts.
 
-## 文件放哪里
+## Where files go
 
 ```text
-README.md                  全组说明，放在仓库首页
-.gitignore                 Git 上传时的忽略规则
-M1_action_board/           行动看板代码
-M2_questions/              追问代码和模拟案例
-M3_feedback_page/          反馈提交页、页面样式
-M4_review/                 主持人确认页面
-M5_backend/                保存、读取和共用调用代码
-M6_grouping/               AI 归类代码和指令
-M7_export/                 结果导出代码
-docs/                      Backlog、Sprint Plan、Tech Stack 等资料
-evidence/                  按 M1 至 M7 分目录保存个人 AI 证据
+README.md                  Team-wide overview, at the repository root
+.gitignore                 Git ignore rules
+M1_action_board/           Action board code
+M2_questions/              Follow-up code and synthetic cases
+M3_feedback_page/          Feedback submission page and styling
+M4_review/                 Facilitator review page
+M5_backend/                Storage, reads and shared call code
+M6_grouping/               AI grouping code and prompts
+M7_export/                 Result export code
+docs/                      Backlog, Sprint Plan, Tech Stack and related material
+evidence/                  Per-member AI-use evidence under M1–M7 directories
 ```
 
-各模块带上一份简短说明：实现了什么、怎么运行或调用、依赖什么、哪些还没接好。
+Each module ships a short note: what is implemented, how to run or call it, its dependencies, and what is not yet connected.
+
+## Language note
+
+All documentation, UI text and code in this repository are in English. A small set of archived evidence files intentionally retains Chinese text: verbatim tester/model JSON outputs (`theme_title_zh`), the validation reports derived from those outputs, and quoted Chinese messages in `evidence/M1/EVIDENCE_INDEX.md`. These are preserved unedited to keep the archived SHA-256 hashes and verbatim evidence chain intact; downstream English display should use `theme_title_en`.

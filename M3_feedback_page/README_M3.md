@@ -1,27 +1,27 @@
-# M3 反馈提交页
+# M3 Feedback Submission Page
 
-M3 检查「发生了什么」和「有什么影响」，再通过 M5 的共享 SQLite 数据库保存。保存成功后页面显示反馈编号并清空表单。原型请使用模拟反馈。
+M3 validates "What happened?" and "What was the impact?", then saves the feedback through M5's shared SQLite database. After a successful save the page shows the feedback reference ID and clears the form. Use synthetic feedback for prototypes.
 
-## 本地启动
+## Local start
 
-在共享项目根目录（同时有 `M3_feedback_page` 和 `M5_backend` 的目录）运行：
+From the shared project root (the directory containing both `M3_feedback_page` and `M5_backend`):
 
 ```bash
 python -m pip install -r M3_feedback_page/requirements.txt
 python -m streamlit run M3_feedback_page/m3_feedback_app.py
 ```
 
-安装一次依赖后，日常只运行第二行。在本机已有 M3 虚拟环境时，可以直接运行：
+After installing dependencies once, only run the second line day to day. If a local M3 virtual environment already exists, you can run:
 
 ```bash
 ../M3_feedback_page/.venv/bin/python -m streamlit run M3_feedback_page/m3_feedback_app.py
 ```
 
-独立开发默认使用项目内的 `data/retro.db` 和 `R01`。联调时把 `RETRO_DB_PATH` 和 `RETRO_ID` 设成组内约定的数据库路径和轮次编号。把终端显示的网址复制到浏览器即可打开。
+Standalone development defaults to `data/retro.db` in the project and round `R01`. For integration, set `RETRO_DB_PATH` and `RETRO_ID` to the team-agreed database path and round ID. Copy the URL printed in the terminal into your browser.
 
-## 和其他页面接起来
+## Connecting to other pages
 
-统一入口可以把已经打开的 M5 存储和当前轮次传给 M3：
+The unified launcher can pass an already-open M5 repository and the current round to M3:
 
 ```python
 from M3_feedback_page.m3_feedback_app import render_feedback_page
@@ -29,44 +29,41 @@ from M3_feedback_page.m3_feedback_app import render_feedback_page
 render_feedback_page(repository, current_retro_id)
 ```
 
-M3 把「发生了什么」传入 M5 的 `observation`，使用返回的 `id` 显示反馈编号。主持人页用同一个数据库和轮次，通过 `repository.list_submission_records(current_retro_id)` 核对原文和编号。
+M3 passes "What happened?" as M5's `observation` and displays the returned `id` as the feedback reference. The facilitator page uses the same database and round, checking original text and IDs via `repository.list_submission_records(current_retro_id)`.
 
-同一个页面会话里，失败后保持原文再次提交时会沿用原 `request_id`。一条反馈保存成功后，下一次提交会产生新的请求编号。修改正文后重新提交也按新反馈处理。
+Within one page session, resubmitting the same text after a failure reuses the original `request_id`. After one item is saved, the next submission gets a new request ID; editing the text and resubmitting is also treated as new feedback.
 
-独立入口打开待升级的旧库时，会先在同一目录生成 `*.pre-upgrade-*.db` 备份。团队统一入口也应先备份旧库再打开。旧记录的 `submitted_time` 保留为 `NULL`，新记录由 M5 写入 UTC 时间。数据库和备份留在本地。
+When the standalone entry opens a legacy database that needs upgrading, it first creates a `*.pre-upgrade-*.db` backup in the same directory. The unified team launcher should likewise back up a legacy database before opening it. Legacy records keep `submitted_time = NULL`; new records get a UTC timestamp written by M5. Databases and backups stay local.
 
-## 这几个文件分别做什么
+## What each file does
 
-| 文件 | 通俗解释 |
+| File | Purpose |
 | --- | --- |
-| `m3_feedback_app.py` | 页面的主体：显示文字和输入框，检查必填内容，调用 M5 保存并显示结果。 |
-| `requirements.txt` | 依赖清单：告诉 Python 需要安装哪个版本的 Streamlit。 |
-| `README_M3.md` | 使用说明：记录如何安装、启动、打开页面和停止程序。 |
-| `M3页面说明.md` | 已确认的中英文页面设计说明，供对照参考。 |
-| `M3_UI样式规范.md` | 可直接发给组员的颜色、字体、字号和圆角规范，末尾附可复制的简短说明。 |
-| `assets/m3_styles.css` | 桌面网页的外观：双栏表单、圆角、细边框、间距和浏览器窗口适配。 |
-| `assets/team_discussion.svg` | 三位团队成员围桌讨论的细线插图，放大后仍然清楚。 |
-| `assets/conversation_mark.svg`、`assets/growth_sprout.svg` | 顶部的对话标记和表单里的小叶子装饰。 |
-| `assets/M3_Desktop_Web.svg` | 当前桌面网页的矢量源文件，画板尺寸为 1440 × 1100px。 |
-| `assets/M3_English_Primary.svg` | 上一版英文优先的纵向排版矢量源文件，保留作对照。 |
-| `assets/fonts/InterVariable.woff2` | 随项目保存的 Inter 英文字体，运行页无需联网下载字体。 |
+| `m3_feedback_app.py` | Main page: renders text and inputs, checks required fields, calls M5 to save and displays the result. |
+| `requirements.txt` | Dependency list: the Streamlit version Python needs to install. |
+| `README_M3.md` | Usage notes: how to install, start, open and stop the page. |
+| `M3_Page_Guide.md` | Confirmed English page design guide for reference. |
+| `assets/m3_styles.css` | Desktop web appearance: two-column form, rounded corners, fine borders, spacing and browser-window adaptation. |
+| `assets/team_discussion.svg` | Fine-line illustration of three teammates around a table, sharp at any scale. |
+| `assets/conversation_mark.svg`, `assets/growth_sprout.svg` | Conversation mark in the header and small leaf decoration in the form. |
+| `assets/M3_Desktop_Web.svg` | Vector source of the current desktop web board, 1440 × 1100px. |
+| `assets/M3_English_Primary.svg` | Vector source of the earlier English-primary vertical layout, kept for comparison. |
+| `assets/fonts/InterVariable.woff2` | Bundled Inter font so the running page needs no network download. |
 
-`.venv` 是 Python 的项目独立环境文件夹。
+`.venv` is the project's isolated Python environment folder.
 
-## 本次视觉优化与 Pixso 设计稿
+## Visual design and Pixso board
 
-当前以桌面网页画板 **M3 Feedback - Desktop Web** 为准，尺寸为 **1440 × 1100px**，位于同一个 Pixso 文件中较早版本的右侧。网页高度随内容自然延伸：
+The reference is the desktop board **M3 Feedback - Desktop Web**, **1440 × 1100px**, positioned to the right of the earlier version in the same Pixso file. Page height grows naturally with content:
 
-[打开桌面网页版 Pixso 设计稿](https://pixso.net/app/design/csUCaLj10wp761vg55CIrA?showQuickFrame=true&new=1&icon_type=1&page-id=0%3A1&item-id=2%3A321)
+[Open the desktop web Pixso board](https://pixso.net/app/design/csUCaLj10wp761vg55CIrA?showQuickFrame=true&new=1&icon_type=1&page-id=0%3A1&item-id=2%3A321)
 
-运行页使用同一视觉方向：保留深绿色 `#166552`，搭配奶白背景、浅鼠尾草绿和少量暖黄色；加入围桌讨论线稿、对话标记和叶子装饰。表单卡片为 26px 圆角，输入框为 16px 圆角，按钮为 15px 圆角。
+The running page follows the same visual direction: deep green `#166552` with a cream background, light sage green and small warm yellow accents; round-table line illustration, conversation mark and leaf decoration. Form card 26px radius, inputs 16px, button 15px.
 
-已在 1440px 和 1280px 宽的桌面浏览器视口中检查实际页面：两个输入框左右并排，无横向溢出。内容区最大 1120px，提交按钮为 240px 宽并靠右。
+Checked in 1440px and 1280px desktop browser viewports: the two inputs sit side by side with no horizontal overflow. Content area max width 1120px; submit button 240px wide, right-aligned.
 
-英文主标题为 40px，中文副标题为 16px；英文标签为 18px，中文标签为 13px。按钮、示例、必填提醒、保存结果和底部注释均为英文在前、中文在后。英文字体为 Inter，中文在 Mac 上回退为苹方，在 Windows 上回退为微软雅黑。
+The initial Pixso proposal was generated by the signed-in Pixso web AI. The current desktop board was produced by vector import and standard font replacement without using AI generation quota. `pixso_mcp` is configured and enabled on the machine, but its tools were not loaded in the session and a direct connection returned HTTP 401 unauthorized, so the board was not edited through MCP in this pass.
 
-初版 Pixso 方案由已登录的 Pixso 网页 AI 生成。本次桌面网页画板通过矢量导入和普通字体替换完成，无需使用 AI 生成额度。电脑里已配置并启用了 `pixso_mcp`，但当前会话没有加载其工具，直接连接返回未授权（HTTP 401），因此本次没有通过 MCP 操作设计稿。
+To use MCP later: in Codex settings open "Plugins / MCP", find the existing Pixso service, click "Connect / Authenticate" to complete Pixso authorization, then refresh the connection. You can then keep editing with the board link above. No password or access token needs to be pasted into chat. See the [Pixso official guide](https://pixso.net/help/en/guide/104/1760931769946614/) for setup steps.
 
-如果后续要使用 MCP：在 Codex 的设置中打开“插件 / MCP”，找到已有的 Pixso 服务，点击“连接 / 认证”，完成 Pixso 授权，再刷新连接。之后可用上面的画板链接继续编辑。无需在聊天中提供密码或访问令牌。接入步骤参考 [Pixso 官方说明](https://pixso.net/help/en/guide/104/1760931769946614/)。
-
-表单与状态处理参考：[Streamlit 表单文档](https://docs.streamlit.io/develop/api-reference/execution-flow/st.form)、[会话状态文档](https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state)。
+Form and session-state handling reference: [Streamlit form docs](https://docs.streamlit.io/develop/api-reference/execution-flow/st.form), [session state docs](https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state).
