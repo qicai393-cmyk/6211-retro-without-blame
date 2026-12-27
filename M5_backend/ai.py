@@ -7,6 +7,7 @@ import urllib.request
 import urllib.error
 from .credentials import CredentialStoreError, read_key
 from .diagnostics import safe_http_details
+from .privacy import prepare_request, check_response
 
 VENDOR = Path(__file__).parent / "vendor_m6"
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
@@ -84,6 +85,13 @@ class OpenAICompatible:
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
             raise AIError("AI request failed or response was malformed; retry or use manual fallback") from None
 
+def request_grouping(client, items):
+    prompt, safe_items, protected = prepare_request(grouping_prompt(), items)
+    output = json.loads(client.generate(prompt, safe_items))
+    check_response(output, protected)
+    return output
+
+
 def group_feedback(repository, retro_id, client, *, synthetic_data_confirmed=False):
     if not synthetic_data_confirmed:
         raise AIError("Only explicitly confirmed synthetic data may be sent in this prototype")
@@ -91,7 +99,7 @@ def group_feedback(repository, retro_id, client, *, synthetic_data_confirmed=Fal
     if not items:
         raise AIError("No feedback to group")
     try:
-        output = json.loads(client.generate(grouping_prompt(), items))
+        output = request_grouping(client, items)
         if not isinstance(output, dict) or not isinstance(output.get("themes"), list):
             raise ValueError("themes list required")
         if any(not isinstance(theme, dict) for theme in output["themes"]):

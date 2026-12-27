@@ -1,27 +1,30 @@
 """Replay archived synthetic examples by default. Explicit live mode runs one set."""
 import argparse, json, time
 from pathlib import Path
-from M5_backend.ai import OpenAICompatible, grouping_prompt, load_validator, AIError
+from M5_backend.ai import OpenAICompatible, request_grouping, load_validator, AIError
 
 SETS = {"tuning": ("feedback_tuning_FB01_FB15.json","tuning_output_v1.1.json",1,15),
         "blind": ("feedback_blind_test_FB22_FB29.json","blind_output_v1.1_FB22_FB29_tester.json",22,29)}
 
 def run(name, client=None):
     folder = Path(__file__).parent / "M6_grouping"
-    source, archived, start, end = SETS[name]
+    source, archived, start, end = SETS["tuning" if name == "target" else name]
     items = json.loads((folder/source).read_text(encoding="utf-8-sig"))
     expected = {f"FB{i:02}" for i in range(start,end+1)}
     if len(items)!=len(expected) or {x["id"] for x in items} != expected:
         raise ValueError("Unexpected dataset")
+    if name == "target":
+        if client is None:
+            raise ValueError("Target requires a client")
+        expected = {"FB15"}
+        items = [item for item in items if item["id"] in expected]
     latency = None
     if client is None:
-        raw = (folder/archived).read_text(encoding="utf-8-sig")
+        response = json.loads((folder/archived).read_text(encoding="utf-8-sig"))
     else:
-        prompt = grouping_prompt()
         before = time.perf_counter()
-        raw = client.generate(prompt, items)
+        response = request_grouping(client, items)
         latency = round(1000*(time.perf_counter()-before))
-    response = json.loads(raw)
     if not isinstance(response.get("themes"),list) or not response["themes"]:
         raise ValueError("Missing themes")
     result = load_validator()(items,response)
@@ -29,11 +32,11 @@ def run(name, client=None):
             t["confirmation_status"]!="pending" for t in result["themes"]):
         raise ValueError("Coverage or review status failed")
     return dict(dataset=name,mode="replay" if client is None else "live",latency_ms=latency,
-                validated=result,raw=json.loads(raw))
+                validated=result,raw=response)
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--live",choices=SETS)
+    parser.add_argument("--live",choices=[*SETS, "target"])
     args=parser.parse_args()
     try:
         for name in ([args.live] if args.live else SETS):
