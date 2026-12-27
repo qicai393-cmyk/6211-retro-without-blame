@@ -19,8 +19,8 @@ Quick offline verification (no key or network):
 
 Checked against `main` `6e8c8b3` and branch `origin/m5/shared-backend` (not yet merged into `main`):
 
-- **M5 already has a working grouping path on `m5/shared-backend`:** `M5_backend/ai.py:group_feedback()` sends the prompt + current-round feedback to an OpenAI-compatible endpoint, parses the reply, calls M6's `validate_and_repair_grouping`, requires `confirmation_status == pending`, and saves via `storage.py:save_grouping_draft()` (which rejects stale feedback). `workflow.py:WorkflowRepository` consumes `theme_id`, `theme_title_en`, `summary_en`, `feedback_ids` and `confirmation_status`, and fingerprints the draft with `grouping_revision`.
-- **M5 bundled M6's prompt and validator** in `M5_backend/vendor_m6/` pinned to upstream commit `c84eeac`. Line-by-line check: the prompt **body** (after `--- PROMPT TEXT ---`) and the validator are identical to M6's current files; only the header (DRAFT → VALIDATED, fixed on M6 `74bc176`) and trailing blank lines differ. M5's `Interface_Contract.md` already cites M6's contract and uses M6's `blind_output_v1.1_FB22_FB29_tester.json` as a test fixture.
+- **M5 grouping path is now merged into `main`** (`4d2f890`, `0f68500`, `e18bf77`; the earlier `m5/shared-backend` branch work it came from: `M5_backend/ai.py:group_feedback()` sends the prompt + current-round feedback to an OpenAI-compatible endpoint, parses the reply, calls M6's `validate_and_repair_grouping`, requires `confirmation_status == pending`, and saves via `storage.py:save_grouping_draft()` (which rejects stale feedback). `workflow.py:WorkflowRepository` consumes `theme_id`, `theme_title_en`, `summary_en`, `feedback_ids` and `confirmation_status`, and fingerprints the draft with `grouping_revision`.
+- **M5 bundled M6's prompt and validator** in `M5_backend/vendor_m6/`, synced on 2026-12-22 to M6 `main` `4bce3aa`; as of `main` `e18bf77` both files remain byte-identical to M6's prompt and validator. M5's `Interface_Contract.md` cites M6's contract and its tests use M6's `blind_output_v1.1_FB22_FB29_tester.json` as a fixture.
 - **M1's integration test** (`M1_action_board/test_m5_integration.py`) calls `save_grouping_draft("R01", feedback, {"themes": [...]})` with the same core fields.
 - **M2 explicitly depends on M6:** `M2_questions/README.md` "Planned integration" says "M6 · Grouping supplies the theme and associated feedback IDs and text." M2's `F01–F15` IDs differ from M6's `FB01–FB29`, but both use the same `id / observation / impact` record shape.
 
@@ -30,20 +30,20 @@ Checked against `main` `6e8c8b3` and branch `origin/m5/shared-backend` (not yet 
 
 **M5 (4 concrete items):**
 1. ~~Re-sync `M5_backend/vendor_m6/`~~ **Done 2026-12-22** on `m5/shared-backend` commit `c5dea9a`: both files synced to M6 `main` `4bce3aa` (header now VALIDATED; prompt body and validator logic unchanged; M5 offline suite 57 tests OK).
-2. Decide on reply parsing: `group_feedback` currently uses a single `json.loads`. M6's `grouping_client.py` also unwraps fenced/prose JSON and retries malformed replies. Adopt that logic in M5 or keep the current "recoverable error + manual fallback" behaviour.
-3. Model regression: M5 live calls are pinned to `gemini-3.1-flash-lite`, while M6's validation evidence used ChatGPT default model (free version). A regression run on the M6 tuning set (FB01–FB15) and blind set (FB22–FB29) is needed before claiming equivalent grouping quality on Gemini.
-4. Confirm call ownership and failure surfacing (section 6 of `M6_M5_interface_v1.0.md`), and whether M5 will time calls and fill `latency_ms`.
+2. ~~Decide on reply parsing~~ **Resolved by M5 (accepted boundary):** `group_feedback` keeps a single `json.loads` with no automatic retry or paid fallback ("recoverable error + manual fallback"). M6's `grouping_client.py` remains available as an optional reference implementation.
+3. ~~Model regression~~ **Executed by M5 on 2026-12-27** on `gemini-3.1-flash-lite` (evidence/M5/gemini_live_tuning.json and gemini_live_blind.json). M6 review (`M6_gemini_live_review_v1.0.md`): structural parity PASS (15/15 and 8/8 IDs, warnings NONE), **semantic parity NOT established** — 1 blocking privacy/faithfulness regression on FB15 (date retained, rollout delay lost). M5 must fix/re-run T05 before endorsing the live tuning output.
+4. ~~Confirm call ownership and `latency_ms`~~ **Done by M5:** M5 owns the integrated call and failure surfacing; live regression evidence now records `latency_ms` = 9684 (tuning) and 2284 (blind). M6's own archived error log keeps blank `latency_ms` values.
 
 **M2:** confirm whether M2 expects the theme summary/source text from M6's `sub_points[].point_en` or from `summary_en`, so the field mapping is explicit before integration.
 
 **M1 / M4:** confirm that `m1_dropdown_preview` and `confirmation_status = pending` flow into the action board and facilitator confirmation page unchanged; M4 owns changing `pending` to a final review state.
 
-**Whole team:** approve the M6→M5 contract in `M6_M5_interface_v1.0.md` (currently a proposal), and note that the root repository still lacks a root `.gitignore` (M6 already has its own).
+**Whole team:** approve the M6→M5 contract in `M6_M5_interface_v1.0.md` (currently a proposal), and note that the root repository still lacks a root `.gitignore` (M6 already has its own). M6's formal review of M5 live Gemini outputs is in `M6_gemini_live_review_v1.0.md`.
 
 ## 4. Known limits to state honestly in the report
 
-- Blind validation used 8 synthetic items in a single fresh conversation; no multi-run stability or cross-model evidence yet.
+- M6's blind validation used 8 synthetic items in a single fresh conversation on ChatGPT default model (free version). M5's live Gemini regression adds cross-model evidence: structural parity passes, but semantic parity fails on FB15, so cross-model equivalence is not claimed.
 - Model identity and absolute run date are tester post-hoc statements: the archived screenshots do not show a legible model selector or an absolute date (error-log C16/C17/C20).
-- `latency_ms` is empty in the error log.
+- `latency_ms` is empty in M6's archived error log; M5's live regression evidence records 9684 ms / 2284 ms.
 - `theme_title_zh` is retained for schema compatibility but its value language differs by run (English in the anglicized runs, Chinese in the verbatim tester blind run). Downstream English display should use `theme_title_en`.
 - Structural validation cannot judge semantics; confirmed semantic verdicts are documented per case in `human_confirmation_basis_v1.0.md`.

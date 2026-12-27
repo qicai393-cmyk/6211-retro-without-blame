@@ -1,6 +1,6 @@
 # M6 Grouping Test Summary (prompt v1.0, first round)
 
-Status: **v1.0 first-round conclusion usable as a grouping for human review; v1.1 VALIDATED (2026-12-19) after a tester-run fresh blind test on FB22–FB29**. The v1.0 semantic review was AI-drafted; the v1.1 blind verdicts are recorded in `v1.1_blind_run_verdicts_v1.0.md` (error-log C22). See section 12.
+Status: **v1.0 first-round conclusion usable as a grouping for human review; v1.1 VALIDATED (2026-12-19) after a tester-run fresh blind test on FB22–FB29**. The v1.0 semantic review was AI-drafted; the v1.1 blind verdicts are recorded in `v1.1_blind_run_verdicts_v1.0.md` (error-log C22). See section 12. **2026-12-27 update:** M5 merged its integrated backend to `main` and ran live Gemini regressions on FB01–FB15 / FB22–FB29; M6's review (`M6_gemini_live_review_v1.0.md`) confirms interface/structural parity but flags one blocking FB15 privacy/faithfulness regression, so cross-model semantic equivalence is not claimed.
 
 ## 1. Test record
 

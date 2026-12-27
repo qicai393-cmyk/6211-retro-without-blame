@@ -14,7 +14,7 @@ All feedback records in this package are synthetic. The tuning set is FB01–FB1
 
 **Dependencies.** Python 3 standard library only (`json`, `urllib`, `argparse`, `importlib`) — no pip install. A live call needs network access and an OpenAI-compatible chat-completions endpoint plus an API key supplied by the caller. Mock mode and the validator need neither.
 
-**Not connected / open.** M5 owns the API key, the single run entry point, feedback storage and the web integration. A working M5 grouping path already exists on branch `origin/m5/shared-backend` (`group_feedback` + `save_grouping_draft` + vendored M6 prompt/validator) but is not yet merged into `main`; the M6→M5 contract in `M6_M5_interface_v1.0.md` is still a proposal awaiting M5 confirmation. See `M6_team_update_v1.0.md` for the cross-module status and concrete follow-ups for M5/M2/M1/M4. M6 does not own a database, web page, deployment or a hosted model. `latency_ms` is empty. Model identity and run date are tester post-hoc statements (no model-selector or absolute-date screenshot). The blind set has 8 synthetic items in a single run, so stability across runs/models is not tested.
+**Not connected / open.** M5 owns the API key, the single run entry point, feedback storage and the web integration. M5's grouping path and cross-page integration are now merged into `main` (`group_feedback` + `save_grouping_draft` + vendored M6 prompt/validator, byte-identical to M6's); the M6→M5 contract in `M6_M5_interface_v1.0.md` is still awaiting formal team sign-off. M5's live Gemini regression and M6's semantic review are recorded in `M6_gemini_live_review_v1.0.md` (contract PASS; FB15 blocking semantic/privacy regression). See `M6_team_update_v1.0.md` for cross-module status. M6 does not own a database, web page, deployment or a hosted model. `latency_ms` is empty. Model identity and run date are tester post-hoc statements (no model-selector or absolute-date screenshot). The blind set has 8 synthetic items in a single run, so stability across runs/models is not tested.
 
 ## First run
 1. Upload `prompt_grouping_v1.0.txt` and `feedback_tuning_FB01_FB15.json` to the AI you intend to evaluate.
@@ -85,7 +85,8 @@ Unchanged in content except the anglicization above: `prompt_grouping_v1.0.txt`,
 - `file_review_notes_v1.0.md`: per-file review notes (formerly the Chinese-named file).
 - `human_confirmation_basis_v1.0.md`: per-case evidence trail for every `confirmed_by_human` entry (C03–C10, C21, C22) and for the cases deliberately left pending.
 - `validation_report_all_runs.txt`: consolidated structural + v1.1-rule check over all six saved outputs (regenerable with `python run_validation.py`).
-- `M6_team_update_v1.0.md` (2026-12-22): coordination note for M1–M5 — what M6 delivers, observed M5/M2/M1 integration status, and concrete follow-up decisions requested from teammates.
+- `M6_team_update_v1.0.md` (2026-12-22, updated 2026-12-27): coordination note for M1–M5 — what M6 delivers, observed M5/M2/M1 integration status, and follow-up decisions.
+- `M6_gemini_live_review_v1.0.md` (2026-12-27): M6 acceptance review of M5's live Gemini regression — contract PASS, FB15 blocking privacy/faithfulness regression, non-blocking observations, and coordination outcome for M2/M5/M7.
 
 ## Known field naming note (`theme_title_zh`)
 
