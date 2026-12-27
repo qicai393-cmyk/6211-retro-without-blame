@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import Mock
 
 from M5_backend.ai import AIError, group_feedback, grouping_prompt
-from M5_backend.privacy import discussion_text, prepare_request
+from M5_backend.privacy import DiscussionView, discussion_text, prepare_request
 from m5_regression import run
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,6 +35,15 @@ class PrivateImpact(unittest.TestCase):
         with self.assertRaises(AIError):
             self.group(themes)
         self.repo.save_grouping_draft.assert_not_called()
+
+    def test_discussion_masks_source_copy_and_preserves_repository(self):
+        view = DiscussionView(self.repo)
+        row, = view.list_feedback("R")
+        self.assertEqual(row["id"], SOURCE["id"])
+        self.assertEqual(row["impact"], sample()["summary_en"])
+        self.assertEqual(row["observation"], "Identifying context withheld.")
+        self.assertIn("@", self.repo.list_feedback("R")[0]["observation"])
+        self.assertIs(view.save_review, self.repo.save_review)
 
     def test_transport_and_storage(self):
         result = self.group([sample()])

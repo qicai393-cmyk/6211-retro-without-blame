@@ -2,7 +2,7 @@ from integration_helpers import extras, public_export, safe_text
 import json
 import os
 from pathlib import Path
-from M5_backend.privacy import discussion_text
+from M5_backend.privacy import DiscussionView, discussion_text
 from M5_backend.ai import AIError, OpenAICompatible, group_feedback
 from M3_feedback_page.m3_feedback_app import render_feedback_page
 import streamlit as st
@@ -42,7 +42,7 @@ elif page == "Discussion":
     elif rows:
         for warning in repo.get_review_context(rid)["draft"].get("warnings", []):
             st.warning(str(warning))
-        render_page(repo, rid, extras=extras(repo.get_review_context(rid)["draft"],rows))
+        render_page(DiscussionView(repo), rid, extras=extras(repo.get_review_context(rid)["draft"],rows))
     else:
         st.info("Submit feedback first.")
 elif page == "Actions":

@@ -25,10 +25,14 @@ Set PE6211_DB_PATH and PE6211_RETRO_ID before manual launch to isolate a run.
 ## Boundaries
 Trusted local prototype only, no login or public hosting. New feedback invalidates the current draft.
 The six M2 examples guide rule-based suggestions, not trained predictions. Edits to the question
-are session-only. This is an M5 proposal for M2 and M7 review. The privacy rule handles the F10
-example only and is not general anonymisation. Do not send real reports. No live Gemini results
-are claimed. The live option is off in Start.cmd. No automatic retry or paid fallback.
-For regression setup see m5_regression.py. Review actual model outputs before claiming quality.
+are session-only. This is an M5 proposal for M2 and M7 review. M5 withholds matching synthetic identity and shift reports from the
+discussion view and sends only allowlisted event clauses with an unspecified cause
+to the grouping model. Unsupported cases require private facilitator review.
+The raw source remains in local storage. These English heuristics cannot guarantee
+anonymity. Never use real data. The M6 prompt and validator are unchanged.
+Start.cmd disables live calls. There is no automatic retry or paid fallback.
+See m5_regression.py for archived replay and the optional live target, tuning and
+blind runs. Check the dedicated project's free quota and disabled billing first.
 ## Integration status
 The changes from the earlier M5_integration.patch are in the source files.
 Do not apply the historical patch. M2 and M7 features are M5 proposals.

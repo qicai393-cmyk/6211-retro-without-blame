@@ -49,6 +49,20 @@ def discussion_text(row):
     return event + ". The cause was not specified."
 
 
+class DiscussionView:
+    """M4 reads safe copies while review writes and draft fingerprints stay unchanged."""
+    def __init__(self, repo):
+        self.repo = repo
+
+    def __getattr__(self, name):
+        return getattr(self.repo, name)
+
+    def list_feedback(self, retro_id):
+        return [row if private_event(row) is None else
+                dict(row, observation="Identifying context withheld.", impact=discussion_text(row))
+                for row in self.repo.list_feedback(retro_id)]
+
+
 def prepare_request(prompt, rows):
     safe, protected = [], {}
     for row in rows:
