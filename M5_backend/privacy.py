@@ -30,6 +30,9 @@ def private_event(row):
     text = row.get("observation", "") + " " + impact
     if not (_PRIVATE.search(text) or _NAME.search(text)):
         return None
+    if re.search(r"\b(?:because|caused|due to|led to|resulted in|reason for)\b",
+                 row.get("observation", ""), re.I):
+        return ""
     clause, *rest = re.split(r"[.;]", impact.strip(), maxsplit=1)
     if rest and rest[0].strip() and not re.match(
             r"\s*(?:these identifying details|identifying details|do not repeat)\b", rest[0], re.I):
@@ -63,6 +66,26 @@ def prepare_request(prompt, rows):
     return prompt, safe, protected
 
 
+# M6 allows either language in its compatibility title field. Limit accepted
+# translations to the same subject and event, with no extra identifying text.
+_ZH_SUBJECT = {
+    "rollout": ("\u53d1\u5e03", "\u767c\u5e03", "\u63a8\u51fa", "\u4e0a\u7ebf", "\u4e0a\u7dda"),
+    "release": ("\u53d1\u5e03", "\u767c\u5e03"),
+    "deployment": ("\u90e8\u7f72",),
+    "handoff": ("\u4ea4\u63a5",),
+    "launch": ("\u4e0a\u7ebf", "\u4e0a\u7dda", "\u63a8\u51fa"),
+    "migration": ("\u8fc1\u79fb", "\u9077\u79fb"),
+    "build": ("\u6784\u5efa", "\u69cb\u5efa"),
+    "test run": ("\u6d4b\u8bd5", "\u6e2c\u8a66"),
+}
+_ZH_STATE = {
+    "delay": ("\u5ef6\u8fdf", "\u5ef6\u9072", "\u5ef6\u8bef", "\u5ef6\u8aa4", "\u5ef6\u671f"),
+    "postponement": ("\u63a8\u8fdf", "\u63a8\u9072", "\u5ef6\u671f"),
+    "blockage": ("\u53d7\u963b",),
+    "cancellation": ("\u53d6\u6d88",),
+}
+
+
 def check_response(output, protected):
     """Fail closed before structural repairs, persistence or evidence export."""
     if not protected:
@@ -79,10 +102,12 @@ def check_response(output, protected):
                 "cancelled": "cancellation", "canceled": "cancellation"}[state.lower()]
         titles = (theme["theme_title_en"], theme["theme_title_zh"])
         allowed = {f"{subject} {noun}", f"{state} {subject}", f"{subject} {state}"}
+        translated = {a + b for a in _ZH_SUBJECT[subject] for b in _ZH_STATE[noun]}
         if (theme["feedback_ids"] != [fid] or theme["confirmation_status"] != "pending"
                 or not re.fullmatch(r"T\d+", theme["theme_id"])
                 or len(theme["sub_points"]) != 1
-                or any(title.lower() not in allowed for title in titles)):
+                or titles[0].lower() not in allowed
+                or titles[1].lower() not in allowed | translated):
             raise ValueError("Protected theme needs review")
         point = theme["sub_points"][0]
         if (point["feedback_ids"] != [fid] or point["status_tag"] != "factual_observation"

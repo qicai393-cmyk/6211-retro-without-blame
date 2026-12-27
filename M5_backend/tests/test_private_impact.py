@@ -48,6 +48,19 @@ class PrivateImpact(unittest.TestCase):
         self.assertEqual(result["themes"], [sample()])
         self.repo.save_grouping_draft.assert_called_once_with("R", [SOURCE], result)
 
+    def test_compatibility_title_may_be_a_safe_translation(self):
+        t = dict(sample(), theme_title_zh="\u53d1\u5e03\u5ef6\u8fdf")
+        self.assertEqual(self.group([t])["themes"], [t])
+        for suffix in ("\u0035\u6708\u0031\u0032\u65e5", " Alex", " (night shift)"):
+            with self.assertRaises(AIError):
+                self.group([dict(t, theme_title_zh=t["theme_title_zh"] + suffix)])
+
+    def test_explicit_cause_requires_review_instead_of_claiming_unknown(self):
+        self.repo.list_feedback.return_value = [dict(SOURCE, observation="Night shift. A fault caused the delay.")]
+        with self.assertRaises(AIError):
+            self.group([sample()])
+        self.client.generate.assert_not_called()
+
     def test_target_and_application_use_same_filter(self):
         self.group([sample()])
         args = self.client.generate.call_args
