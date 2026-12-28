@@ -31,7 +31,7 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `M6_M5_interface_v1.0.md` | `cd4e3170779a8bf22c98a2ed37ff66d633adf005f089b13bc91a5b181ee352c7` | same (LF only) |
 | `M6_test_summary_v1.0.md` | `45af9b5760920465e32b52b08ac805e4d5d88c96d8fcfaf11411fb1f3cb64abe` | same (LF only) |
 | `README_v1.0.md` | `59408fc21408e21c210315832ffa06c8aee471f303c4111ab6fdfd7381ca2ea9` | same (LF only) |
-| `file_review_notes_v1.0.md` | `d6b964b6fbd21981e42baf84a0e5306898f743ee3e86a399fc6e187769c0bd8f` | same (LF only) |
+| `file_review_notes_v1.0.md` | `5cacade2f9278b04b3ada381c1c301790e544ee7b9eab254c783df881e885419` | same (LF only) |
 | `grouping_client.py` | `afbfebc74eba7b794dbead016befd95fb4ae590d08b99e6c9f9198d69ada7959` | same (LF only) |
 | `validation_report_all_runs.txt` | `80cf767c051a90b0ac2e47ec984666c75fb763b93f5fe7f1ceab3229d4a333ed` | `b8a23da23b898364787fcda9c71dcd28232106f77601c60a3bf0004871ca5573` |
 | `human_confirmation_basis_v1.0.md` | `6ee13f4595ed8e3b2f02c9a66362adf109e781795402df03126b305da55c54c6` | same (LF only) |
@@ -46,6 +46,7 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `blind_output_v1.1_FB22_FB29_tester.json` | `ca7cc27c4bb34435aab333a96a3dd46910bf49332baa195b08e06caf9a1fc790` | same (LF only) |
 | `validation_report_v1.1_FB22_FB29_tester.txt` | `03e70a9eecbd21164c6e969ffc1297b5c37ec460dca45eda865c4e21d4c6ff44` | `dfae9c61e0af2776b2b83fe0b115797896963bf2238f2e85e98c55d1679bf282` |
 | `v1.1_blind_run_verdicts_v1.0.md` | `54e8a15daccdb59c550b713adc3bdcc10bda3e2a67e195e44ecb839956620764` | same (LF only) |
+| `M6_PR5_suggested_wording_v1.0.md` | `473125c852f0d3df09508a6061057c0dae5161967f0ef317414b4239d21e89b4` | same (LF only) |
 | `error_log_v1.0.csv` | `e4bb573dd81d074bafe13b10bd1fb3917b7350b3f548a14fc24c4c08e57933d3` | `e8ad80bbafb572140f8c3812af3e4c738a388fb545ad241416aa0345355bdbee` |
 
 Checksums were first computed on 2026-12-17 and recomputed on 2026-12-18 after the anglicization pass; recompute is expected because the Chinese title values and validator strings changed. The pre-anglicization version remains in GitHub commit history. Checksums detect later unauthorised changes.
