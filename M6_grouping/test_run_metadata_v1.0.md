@@ -31,12 +31,12 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `M6_M5_interface_v1.0.md` | `cd4e3170779a8bf22c98a2ed37ff66d633adf005f089b13bc91a5b181ee352c7` | same (LF only) |
 | `M6_test_summary_v1.0.md` | `45af9b5760920465e32b52b08ac805e4d5d88c96d8fcfaf11411fb1f3cb64abe` | same (LF only) |
 | `README_v1.0.md` | `59408fc21408e21c210315832ffa06c8aee471f303c4111ab6fdfd7381ca2ea9` | same (LF only) |
-| `file_review_notes_v1.0.md` | `ee76f96a15f19548ad57ca478cf18cd7809543de82e5ee92fc6992a7c831f46e` | same (LF only) |
+| `file_review_notes_v1.0.md` | `d6b964b6fbd21981e42baf84a0e5306898f743ee3e86a399fc6e187769c0bd8f` | same (LF only) |
 | `grouping_client.py` | `afbfebc74eba7b794dbead016befd95fb4ae590d08b99e6c9f9198d69ada7959` | same (LF only) |
 | `validation_report_all_runs.txt` | `80cf767c051a90b0ac2e47ec984666c75fb763b93f5fe7f1ceab3229d4a333ed` | `b8a23da23b898364787fcda9c71dcd28232106f77601c60a3bf0004871ca5573` |
 | `human_confirmation_basis_v1.0.md` | `6ee13f4595ed8e3b2f02c9a66362adf109e781795402df03126b305da55c54c6` | same (LF only) |
 | `M6_team_update_v1.0.md` | `035fe85d8fc27b0c800744801dd8cf75ea932c82843945e1310c6c43991c3408` | same (LF only) |
-| `M6_gemini_live_review_v1.0.md` | `e94415f07b524a460ad365abe2c08e5802b093b9b70599415eab0187cde267e6` | same (LF only) |
+| `M6_gemini_live_review_v1.0.md` | `05be3af537d39cecbbe0caa4b75c2881324f3b21f9fde3c3d867e29c1157e5a4` | same (LF only) |
 | `.gitignore` | `501d8a81af367ee9276ab765a08e3b3564be73377c83f7838cb7d0313f3dd54b` | same (LF only) |
 | `blind_output_v1.1_control.json` | `7aa996b9196e014b53abe5add625d937601ab7cae3ec370737bc5fe673fc50b0` | same (LF only) |
 | `validation_report_v1.1_control.txt` | `df5784c1c1466d7b76ed13fcedc9c68a2d79cb284592d160b165f54215b7dbd2` | `f232c2e09b25fe01c584da580c6f04a419ecef85518d1ed3c808938bbff5085c` |

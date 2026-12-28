@@ -1,6 +1,6 @@
-# M6 Review of M5 Live Gemini Regression (2026-12-27, v1.1 — PR #5 follow-up)
+# M6 Review of M5 Live Gemini Regression (2026-12-27, v1.2 — PR #5 + P5 summary audit)
 
-Revision history: v1.0 reviewed the first M5 live Gemini regression on `main` `e18bf77` (FB15 blocking). v1.1 adds the independent review of PR #5 (`fix/m5-private-impact`, 4 commits ending `6f6b760`, evidence package `evidence/M5/FB15_2026-12-27_40f45d6/`), which resolves the FB15 blocking item and surfaces remaining semantic follow-ups.
+Revision history: v1.0 reviewed the first M5 live Gemini regression on `main` `e18bf77` (FB15 blocking). v1.1 adds the independent review of PR #5 (`fix/m5-private-impact`, 4 commits ending `6f6b760`, evidence package `evidence/M5/FB15_2026-12-27_40f45d6/`), which resolves the FB15 blocking item and surfaces remaining semantic follow-ups. v1.2 adds section 6: the item-by-item P5 summary audit of all 23 PR #5 items against the source text for missing impacts, unsupported causes and personal details.
 
 Sources: `evidence/M5/gemini_live_tuning.json`, `evidence/M5/gemini_live_blind.json`, `evidence/M5/M5_Live_Acceptance.md` (`main` `e18bf77`); PR #5 `M5_backend/privacy.py`, `M5_backend/ai.py`, `app.py`, `m5_regression.py`, `M5_INTEGRATION.md`, `M5_backend/tests/test_private_impact.py`, and `evidence/M5/FB15_2026-12-27_40f45d6/*`. Checked against M6 `prompt_grouping_v1.1.txt` (VALIDATED), `error_log_v1.0.csv`, `validate_grouping_v1.0.py` and the original synthetic datasets FB01–FB15 / FB22–FB29. M6 baseline during review: `6135d45`.
 
@@ -62,3 +62,27 @@ M6's validated ChatGPT v1.1 handling of the same item (C04, `tuning_output_v1.1.
 - **M6 accepts the PR #5 FB15 fix:** the blocking privacy/faithfulness item from v1.0 is resolved, subject to PR merge and the documented guard scope.
 - **Model-regression status:** cross-model structural parity PASS; cross-model semantic parity **NOT** established while FB25 (and FB08/FB26) retain causal/tone deviations from the source. M6's v1.1 VALIDATED status remains scoped to the ChatGPT default model (free version) used in C22. **Do not claim cross-model semantic equivalence in the final report.**
 - **Remaining M5 decisions:** `group_feedback` still uses a single `json.loads` with no retry/fenced-JSON unwrapping; M5 has chosen no automatic retry or paid fallback, which M6 accepts as a documented boundary. FB25 / FB08 / FB26 semantic fixes can follow in a subsequent PR.
+
+## 6. P5 summary audit against source text (2026-12-28, all 23 PR #5 items)
+
+Scope: `plan.docx` P5 (M1/M5/M6) requires checking summaries against the original reports for (a) missing impacts, (b) unsupported causes, and (c) personal details. Audited every `sub_points[].point_en` and `summary_en` in PR #5 `tuning.json` (FB01–FB15) and `blind.json` (FB22–FB29) against the source `observation` / `impact` fields, with M6's validated ChatGPT v1.1 outputs (`tuning_output_v1.1.json`, `blind_output_v1.1_FB22_FB29_tester.json`) as the semantic reference.
+
+**Result: 0 personal-detail leaks; 3 cause/tone deviations; 9 items with missing or truncated impacts (12 items flagged, 11 acceptable with minor notes).**
+
+| Item | Category | Source vs PR #5 output | M6 reference |
+|---|---|---|---|
+| **FB25** (blind T02) | **Unsupported cause (R4/R1, hard)** | Source juxtaposes two facts with no causal connector; output adds `resulting in`, drops `Two steps`, changes `old order` → `incorrect order` and `listed the previous sequence` → `inaccuracies in release notes` | Reproduces both source sentences verbatim |
+| **FB26** (blind T03) | **Unsupported cause** | `causing frontend development against an earlier version` adds a causal connector to a plain statement; `coexisting_view_not_adjudicated` tag is correct | Plain conjunction, no `causing` |
+| **FB08** (tuning T03) | **Tone strengthened (R1) + wrong tag** | `seemed late` → `were late`; `a few`, `occasionally`, `Looking up setup steps` lost; tag `opinion_or_incomplete_info` → `factual_observation` (impact itself was restored — an improvement) | Source wording retained, `opinion_or_incomplete_info` |
+| **FB05 / FB09** (tuning T02) | **Impact dropped (whole sentence)** | `"Integration and bug re-verification slipped to the next day, squeezing regression time"` absent from shared sub-point | Impact retained in shared sub-point |
+| **FB06 / FB10** (tuning T02) | **Impact dropped (whole sentence)** | `"Debugging took extra time just to separate environment issues from code bugs"` absent from shared sub-point | Impact retained in shared sub-point |
+| **FB11** (tuning T02) | **Impact dropped (whole sentence)** | `"Integration testing moved to the next day and left less time for regression"` absent | Impact retained |
+| **FB28 / FB29** (blind T04) | **Impact dropped (whole sentence)** | `"Debugging took extra time to separate environment issues from code bugs"` absent from shared sub-point | Impact retained |
+| **FB02** (tuning T01) | **Impact truncated** | `risking rework if missed` dropped; `Scope had to be reconfirmed before sign-off` retained | Also omits the impact sentence |
+| **FB22** (blind T01) | **Impact truncated** | `Several testers ... verify their cases` and `testing for that area paused until the next morning` dropped; `preventing testers from logging in` retained | Retains `several testers ... verify their cases` |
+
+**Acceptable (11 items):** FB01, FB03, FB04, FB12, FB13, FB14, FB15, FB23, FB24, FB27 and FB07 (with note). Impacts are preserved or only non-material detail is condensed; `coexisting_view_not_adjudicated` and `opinion_or_incomplete_info` tags are correct; FB07 is firmer than `felt a bit slow` but the source impact itself says `caused` and its opinion tag is retained.
+
+**Privacy check (0 leaks):** FB15 is the only item with identifying details. PR #5 T06 `"The rollout was delayed. The cause was not specified."` omits the name, email, `only person`, late-night shift and `12 May` (PASS under M5's `privacy.py` guard boundary). No other item repeats personal details; FB24's "a teammate" is non-identifying.
+
+**P5 closure condition:** the three document blocks (backlog, technical notes, test records) already exist in `docs/` and `evidence/`, so P5's remaining gap is this audit's closure on the M5 side — merge PR #5 and fix at minimum FB25 (unsupported cause), then the listed impact omissions if the team wants full source fidelity. Until FB25 is corrected, cross-model semantic equivalence cannot be claimed.
