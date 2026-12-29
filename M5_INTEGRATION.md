@@ -1,39 +1,22 @@
-# Retro Without Blame | Local demonstration
+# Run the local demo
 
-Use fictional data only. No credentials are required. Windows with Python 3.13 on PATH:
-extract all files and run Start.cmd. First launch installs Streamlit in a local virtual environment
-and requires internet. Open http://127.0.0.1:8621 if needed. Stop with Ctrl+C.
-Windows data persists in %LOCALAPPDATA%\PE6211\retro.db. Use a new round for a new exercise.
-Other platforms: install requirements.txt in a virtual environment, then run
-python -m streamlit run app.py --server.address=127.0.0.1 --server.port=8621
-The default database without Start.cmd is ~/.pe6211-integration.db.
-Set PE6211_DB_PATH and PE6211_RETRO_ID before manual launch to isolate a run.
+On Windows, install Python 3.13 and run `Start.cmd` from the extracted project. The first launch downloads Streamlit. Open http://127.0.0.1:8621 if the browser does not open automatically. Press Ctrl+C to stop.
 
-## Demonstration
-1. Feedback: enter "Release checklist changed" and "Tests had to be repeated". Submit once.
-2. Discussion: select Prepare topics. Offline mode gives each report its own topic.
-   Review the source and rule-based question. Edit or reject the suggestion if needed.
-   Enter "Checked the change record", tick Information verified, then save notes.
-   Confirm the summary, enter "Use a shared checklist", choose Trial, confirm with the team
-   and record the decision. The checkboxes simulate human actions in this example.
-3. Actions: create a task for the trial. Assign M1, a due date and a measurable criterion.
-   Save. Mark Done only after entering completion evidence.
-4. Export: inspect the approved decisions and actions, then download JSON.
-   Check typed fields for names before sharing. The export excludes source IDs,
-   raw report fields, topic titles and supporting/completion evidence.
+Use fictional feedback only. The demo runs locally without sign-in or Gemini calls. It reuses round `DEMO` in `%LOCALAPPDATA%\PE6211\retro.db`. The old integration patch is already applied.
 
-## Boundaries
-Trusted local prototype only, no login or public hosting. New feedback invalidates the current draft.
-The six M2 examples guide rule-based suggestions, not trained predictions. Edits to the question
-are session-only. This is an M5 proposal for M2 and M7 review. M5 withholds matching synthetic identity and shift reports from the
-discussion view and sends only allowlisted event clauses with an unspecified cause
-to the grouping model. Unsupported cases require private facilitator review.
-The raw source remains in local storage. These English heuristics cannot guarantee
-anonymity. Never use real data. The M6 prompt and validator are unchanged.
-Start.cmd disables live calls. There is no automatic retry or paid fallback.
-See m5_regression.py for archived replay and the optional live target, tuning and
-blind runs. Check the dedicated project's free quota and disabled billing first.
-## Integration status
-The changes from the earlier M5_integration.patch are in the source files.
-Do not apply the historical patch. M2 and M7 features are M5 proposals.
-See evidence/M5/Verification.md for the test scope.
+## Try the checklist example
+
+1. **Feedback** — Submit “The release checklist changed during the sprint.” and “Two tasks needed rework.”
+2. **Discussion** — Select **Prepare topics**. Check that the question asks when the checklist changed and which two tasks needed rework. It should not assume a handoff. Review the source, save a supporting note and confirm the summary. Record “Use a shared checklist” as a trial after confirming the decision.
+3. **Actions** — Assign the trial, add a due date and define success. Enter completion evidence before marking it done.
+4. **Export** — Check the decisions and actions before downloading JSON. Source fields and evidence are excluded, but names can still appear in typed text.
+
+The offline rules use M2’s six scenarios. Matching Monday access reports can share a topic. Question edits last for the session. New feedback invalidates the draft. The M2 and M7 integrations are proposals for team review.
+
+## Start a separate round
+
+In a virtual environment, install `requirements.txt`. Set `PE6211_RETRO_ID` and optionally `PE6211_DB_PATH` (default `~/.pe6211-integration.db`), then run
+
+    python -m streamlit run app.py --server.address=127.0.0.1 --server.port=8621
+
+See [backend setup](M5_backend/README.md) and [test results](evidence/M5/Verification.md).

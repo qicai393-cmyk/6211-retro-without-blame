@@ -1,48 +1,37 @@
-# M5 semantic follow-up for PR 5
+# Gemini review for PR #5
 
-Status: **Hold merge.** The live rerun passed structural validation and the three focal cases. Other semantic issues remain. M6 review pending.
-The previous raw files remain unchanged. No cross-model equivalence claim.
+**Please keep the PR open for M6 review.** FB26 still changes the meaning of the report. The model wrote “causing”, although the source gives two separate statements.
 
-## What changed
+## Live run on `ea2885f`
 
-- Discussion: the release checklist change with two tasks needing rework asks "When did the release checklist change, and which two tasks needed rework?" Completion disputes retain a separate handoff question. Neither depends on a feedback ID.
-- R1/R4: for selected checklist changes and qualified reports, the M5 adapter asks for a separate verbatim point and rejects wording changes before storage. Impressions marked "seemed" cannot be tagged as facts. Mixed summaries receive a limited causal phrase check. This can reject valid paraphrases and cannot establish semantic equivalence. Review titles, summaries, grouping and tags manually. The M6 prompt file and schema are unchanged.
-- FB25: the archived "resulting in" point fails. The positive test uses the original two sentences, preserving two steps, old order and previous sequence.
-- FB08: the archived point fails. The positive test preserves "seemed", "a few" and "occasionally" and uses opinion_or_incomplete_info.
-- FB15: existing protected-impact tests retained. No new live result claimed.
+| Synthetic set | Records | Themes | Structural warnings |
+| --- | ---: | ---: | ---: |
+| [Tuning](evidence/M5/live_ea2885f_tuning.json) | 15 | 7 | 0 |
+| [Blind](evidence/M5/live_ea2885f_blind.json) | 8 | 5 | 0 |
 
-## Offline verification
+The launcher used `gemini-3.1-flash-lite`. Both files contain the parsed response and the validated draft. Repeating validation reproduced both drafts. Each ID appeared in one theme and all themes remained pending.
 
-92 tests passed (68 backend, 18 integration and app, 6 M4). The new regression tests read archived model output, then modify copies in memory as positive controls. Streamlit AppTest verified the rendered FB01 question. No new browser screenshot is claimed.
+### What improved
 
-M2 manual mode, 15 reports across six scenarios: preserved IDs and impacts, kept timing questions, grouped the Monday access reports without a redundant question, kept checklist accounts separate and unverified, left review identity open, anonymized the supplied handoff allegation, and retained the differing board view. These are offline checks, not live model scores.
+- **FB08** kept “seemed”, “a few” and “occasionally”. The model tagged the point as an impression.
+- **FB15** retained the rollout delay, withheld identifying details and left the cause open.
+- **FB25** kept both original sentences in the summary and point. The earlier “resulting in” was gone.
 
-From the project root with dependencies installed:
+### Questions for M6
 
-    python -m unittest discover -s M5_backend/tests
-    python -m unittest test_m5_semantics test_acceptance test_flow M1_action_board.test_m4_handoff M1_action_board.test_m5_integration
-    cd M4_review
-    python -m unittest test_m4
+| Reports | What to check |
+| --- | --- |
+| FB26–27 | Keep both accounts separate. FB26 adds causality. FB27 drops the explicit exclusion of sign-off order. |
+| Tuning T01 and T03 | T01 introduces “estimation accuracy”. Does the source support “caused” in T03? |
+| Blind T01 and T05 | Check “preventing” and “complicating” against the original observations and impacts. |
+| FB05/09 and FB06/10 | Both pairs mention multiple accounts. R2 also asks for an explicit note that the wording was identical. |
+| FB23–24 | Should API latency and an undocumented hotfix share a theme? |
 
-Archived M6 replay: tuning 7 themes, blind 5 themes, zero structural warnings. This replay uses the structural validator only.
+## After the run
 
-## Live rerun of ea2885f
+The updated adapter checks English summaries and points against their linked reports before saving a draft. On replay it flagged tuning T01/T03 and blind T01/T04/T05. The check can reject valid paraphrases or miss an inference. Cross-model equivalence remains unverified.
 
-The local launcher saved both synthetic runs in live mode. These are parsed responses, not HTTP transcripts. The configured model is gemini-3.1-flash-lite. No independent provider attestation is included.
+The M6 prompt file and schema are unchanged. The updated check still needs a live run. Save the next results separately so the team can compare them with this run.
 
-| Run | IDs | Themes | Warnings | Evidence |
-| --- | --- | --- | --- | --- |
-| Tuning | FB01-FB15 | 7 | 0 | [Result](evidence/M5/live_ea2885f_tuning.json) |
-| Blind | FB22-FB29 | 5 | 0 | [Result](evidence/M5/live_ea2885f_blind.json) |
-
-The validator reproduced both saved drafts. Each ID occurs once at theme level. All themes are pending. M5 source comparison, subject to M6 review:
-
-- FB08 preserves "seemed", "a few" and "occasionally" with the opinion tag. FB15 preserves the rollout delay and unspecified cause without the identifying context. FB25 repeats both original sentences in the summary and point without adding causality.
-- Blind T04, FB26 fails R4. "causing" links two separate statements. Keep the account attribution and the two original sentences. FB27 retains "appeared" but drops the explicit exclusion of sign-off order.
-- Tuning T01 introduces "estimation accuracy", which the reports do not establish. Tuning T03 states a causal explanation using "caused". Blind T01 and T05 use "preventing" and "complicating". Refer these summaries to M6 under R1/R4.
-- Review R2 for FB05/09 and FB06/10. Multiple accounts are mentioned but identical wording is not explicit. Check whether FB23 and FB24 belong in one theme. No assertion of cross-model equivalence.
-
-## After the live run
-
-The adapter now screens English summaries and points across all themes for selected causal and evaluative phrases outside verbatim linked source sentences. It rejects the five flagged themes on replay before saving a draft. This conservative wording check can reject valid paraphrases and miss other inferences. It does not silently edit evidence or prove semantic fidelity. The new guard has not been run live. Retain these files and use a separate output location for future runs.
+[Offline tests and earlier evidence](evidence/M5/Verification.md)
 
