@@ -1,4 +1,4 @@
-from integration_helpers import extras, public_export, safe_text
+from integration_helpers import extras, public_export, manual_topics
 import json
 import os
 from pathlib import Path
@@ -32,11 +32,9 @@ elif page == "Discussion":
                     st.error("Grouping failed. Feedback retained. Check quota or use manual grouping.")
                 else:
                     st.rerun()
-        st.caption("Manual fallback · Each report starts as a separate topic.")
+        st.caption("Manual fallback · Review source reports and any shared access issue.")
         if st.button("Prepare topics"):
-            themes = [dict(theme_id="T"+x["id"], theme_title_en="Report "+x["id"],
-                summary_en=safe_text(discussion_text(x)), feedback_ids=[x["id"]],
-                confirmation_status="pending", sub_points=[]) for x in rows]
+            themes = manual_topics(rows)
             repo.save_grouping_draft(rid, rows, dict(themes=themes,warnings=[]))
             st.rerun()
     elif rows:
