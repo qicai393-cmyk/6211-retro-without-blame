@@ -1,10 +1,14 @@
 # M5 test results
 
-The [Gemini review](../../M5_SEMANTIC_REVIEW.md) covers the 15 tuning and 8 blind records from `ea2885f`. Both runs finished. M6 still needs to review the wording, especially FB26.
+The [Gemini review](../../M5_SEMANTIC_REVIEW.md) compares the new live run on `619253d` with the earlier run on `ea2885f`. Both new replies and both M5 drafts passed structural validation. The tuning reply still needs a wording review.
+
+## Live evidence
+
+[Blind](live_619253d_blind.json) and [tuning](live_619253d_tuning.json) are the original launcher files with a version prefix. [SHA256SUMS](SHA256SUMS) covers those two files. The hashes match the local originals. The raw sections match the saved replies, and rebuilding the drafts reproduced the validated results. Both runs retained every impact sentence after privacy filtering.
 
 ## Offline tests
 
-All 92 tests passed on Windows with Python 3.13 and Streamlit 1.63.0. Run these commands from the repository root.
+All 100 tests passed on Windows with Python 3.13 and Streamlit 1.63.0. Run these commands from the repository root.
 
     python -B -m unittest discover -s M5_backend/tests
     python -B -m unittest test_m5_semantics test_acceptance test_flow M1_action_board.test_m5_integration M1_action_board.test_m4_handoff
@@ -13,10 +17,19 @@ All 92 tests passed on Windows with Python 3.13 and Streamlit 1.63.0. Run these 
 | Suite | Passed | Coverage |
 | --- | ---: | --- |
 | Backend | 68 | SQLite storage, review workflow, privacy and validation |
-| App and integration | 18 | Six M2 scenarios, Discussion, actions, export and saved Gemini responses |
+| App and integration | 26 | Six M2 scenarios, Discussion, actions, export and saved Gemini responses |
 | M4 | 6 | Review page |
 
 Streamlit AppTest checked the revised checklist question without assuming a handoff. The semantic tests use saved responses and edit copies in memory for comparison. Running `python -B m5_regression.py` separately replays the archived M6 fixtures without calling Gemini.
+
+## Reproduce the M5 replay
+
+Run `python -B m5_regression.py --saved --out replay-check` from the root. Both original replies still trigger a wording review. The source-based drafts pass the structural checks. Compare the generated SHA256SUMS with these values.
+
+    2d232daa5aa667534bc06de45d078419877dcfee496e4ace0f0a2c3ff91431d5  blind.json
+    9b2c7820407e7544127c8d08949d5c0765b29970379540d3402345deee86d9e9  tuning.json
+
+An earlier attempt stopped with ValueError before saving a result. The subsequent run completed both sets. Only the completed run is counted above.
 
 ## Earlier evidence
 
