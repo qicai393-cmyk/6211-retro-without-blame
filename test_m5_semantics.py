@@ -65,6 +65,9 @@ class SemanticReview(unittest.TestCase):
         raw = ROOT/"evidence/M5/FB15_2026-12-27_40f45d6"/(dataset+".raw.txt")
         old = json.loads(raw.read_text(encoding="utf-8-sig"))
         point = next(p for t in old["themes"] for p in t["sub_points"] if fid in p["feedback_ids"])
+        # Isolate the archived point. Other themes may independently fail R1/R4.
+        old = {"themes":[dict(feedback_ids=[fid], sub_points=[point],
+                              summary_en=row["observation"] + " " + row["impact"])]}
         client = Mock()
         def send():
             client.generate.return_value = json.dumps(old)
@@ -88,3 +91,40 @@ class SemanticReview(unittest.TestCase):
 
     def test_qualifiers(self):
         self.check_source("tuning", "FB08")
+
+
+class LiveRegression(unittest.TestCase):
+    def test_preserved_live_records(self):
+        from m5_regression import SETS, load_validator
+        from M5_backend.privacy import check_response
+        from M5_backend.faithfulness import constrain, verify, review_claims
+        for name, (file, _, start, end) in SETS.items():
+            rows = json.loads((ROOT/"M6_grouping"/file).read_text(encoding="utf-8-sig"))
+            d = json.loads((ROOT/"evidence"/"M5"/f"live_ea2885f_{name}.json").read_bytes())
+            self.assertEqual((d["mode"], d["dataset"]), ("live", name))
+            _, safe, protected = prepare_request("", rows)
+            check_response(d["raw"], protected)
+            verify(d["raw"], constrain("", safe)[1])
+            self.assertEqual(load_validator()(rows, d["raw"]), d["validated"])
+            self.assertEqual(d["validated"]["warnings"], [])
+            self.assertEqual(sorted(fid for t in d["raw"]["themes"] for fid in t["feedback_ids"]),
+                             [f"FB{i:02}" for i in range(start, end+1)])
+            rejected = []
+            for t in d["raw"]["themes"]:
+                with self.subTest(dataset=name, theme=t["theme_id"]):
+                    try:
+                        review_claims({"themes":[t]}, safe)
+                    except ValueError:
+                        rejected.append(t["theme_id"])
+            self.assertEqual(rejected, ["T01","T03"] if name=="tuning" else ["T01","T04","T05"])
+
+    def test_causal_statement_must_belong_to_linked_source(self):
+        from M5_backend.faithfulness import review_claims
+        rows = [dict(id="A", observation="The team waited.", impact="It caused a delay."),
+                dict(id="B", observation="The team waited.", impact="Testing paused.")]
+        t = dict(summary_en="Review timing", feedback_ids=["A","B"],
+                 sub_points=[dict(point_en="It caused a delay.", feedback_ids=["A"])])
+        review_claims({"themes":[t]}, rows)
+        t["sub_points"][0]["feedback_ids"] = ["B"]
+        with self.assertRaises(ValueError):
+            review_claims({"themes":[t]}, rows)
