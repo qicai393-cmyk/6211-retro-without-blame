@@ -71,7 +71,10 @@ class SemanticReview(unittest.TestCase):
         client = Mock()
         def send():
             client.generate.return_value = json.dumps(old)
-            return request_grouping(client, [row])
+            from M5_backend.ai import check_model_wording
+            response = request_grouping(client, [row])
+            check_model_wording(response, [row])
+            return response
         with self.assertRaisesRegex(ValueError, "R1/R4"):
             send()
         point["point_en"] = row["observation"] + " " + row["impact"]
@@ -116,7 +119,7 @@ class LiveRegression(unittest.TestCase):
                         review_claims({"themes":[t]}, safe)
                     except ValueError:
                         rejected.append(t["theme_id"])
-            self.assertEqual(rejected, ["T01","T03"] if name=="tuning" else ["T01","T04","T05"])
+            self.assertEqual(rejected, ["T01","T03"] if name=="tuning" else ["T04","T05"])
 
     def test_causal_statement_must_belong_to_linked_source(self):
         from M5_backend.faithfulness import review_claims
@@ -128,3 +131,109 @@ class LiveRegression(unittest.TestCase):
         t["sub_points"][0]["feedback_ids"] = ["B"]
         with self.assertRaises(ValueError):
             review_claims({"themes":[t]}, rows)
+
+
+class SourceDraftTests(unittest.TestCase):
+    def setUp(self):
+        from m5_regression import SETS
+        self.rows, self.raw = {}, {}
+        for name, (file, *_) in SETS.items():
+            self.rows[name] = json.loads((ROOT/"M6_grouping"/file).read_bytes())
+            self.raw[name] = json.loads(
+                (ROOT/"evidence"/"M5"/f"live_ea2885f_{name}.json").read_bytes())["raw"]
+
+    def draft(self, name):
+        from M5_backend.ai import build_draft
+        return build_draft(self.raw[name], self.rows[name])
+
+    def points(self, name):
+        return {fid: p for t in self.draft(name)["themes"] for p in t["sub_points"]
+                for fid in p["feedback_ids"]}
+
+    def test_accounts(self):
+        points = self.points("blind")
+        self.assertIsNot(points["FB26"], points["FB27"])
+        for fid in ("FB26", "FB27"):
+            self.assertEqual(points[fid]["status_tag"], "coexisting_view_not_adjudicated")
+        self.assertNotIn("causing", points["FB26"]["point_en"])
+        self.assertIn("not the sign-off order", points["FB27"]["point_en"])
+
+    def test_all_impacts_and_duplicates(self):
+        for name, rows in self.rows.items():
+            points = self.points(name)
+            for row in rows:
+                if row["id"] != "FB15":
+                    self.assertIn(row["impact"], points[row["id"]]["point_en"])
+            for a, b in ([("FB05", "FB09"), ("FB06", "FB10")] if name=="tuning"
+                         else [("FB28", "FB29")]):
+                self.assertIs(points[a], points[b])
+                self.assertCountEqual(points[a]["feedback_ids"], [a,b])
+                self.assertIn("same wording was reported by multiple accounts", points[a]["point_en"])
+                self.assertEqual(points[a]["status_tag"], "factual_observation")
+        self.assertEqual(self.points("tuning")["FB11"]["feedback_ids"], ["FB11"])
+        self.assertEqual(self.points("tuning")["FB07"]["status_tag"], "opinion_or_incomplete_info")
+
+    def test_summaries_and_preview(self):
+        from M5_backend.ai import load_validator
+        for name in self.rows:
+            draft = self.draft(name)
+            summaries = " ".join(t["summary_en"] for t in draft["themes"])
+            self.assertNotRegex(summaries, "estimation accuracy|caused debugging|complicating debugging")
+            result = load_validator()(self.rows[name], draft)
+            self.assertEqual(result["warnings"], [])
+            self.assertEqual(result["m1_dropdown_preview"], [
+                dict(id=t["theme_id"], title=t["theme_title_en"], feedbackIds=t["feedback_ids"],
+                     confirmation_status="pending") for t in draft["themes"]])
+
+    def test_unknown_or_missing_links_stop(self):
+        theme = self.raw["blind"]["themes"][0]
+        theme["sub_points"][0]["feedback_ids"] = ["unknown"]
+        with self.assertRaises(ValueError):
+            self.draft("blind")
+
+    def test_model_response_is_unchanged(self):
+        from m5_regression import run
+        for name in self.rows:
+            client = Mock()
+            original = json.dumps(self.raw[name])
+            client.generate.return_value = original
+            record = run(name, client)
+            client.generate.assert_called_once()
+            self.assertEqual(record["raw"], json.loads(original))
+            self.assertNotEqual(record["raw"], record["draft"])
+
+    def test_alternate_ids_and_separate_impacts(self):
+        from M5_backend.faithfulness import source_draft
+        rows = [dict(id=i, observation="The job stopped.", impact=impact)
+                for i, impact in [("A","Tests paused."),("B","Work continued.")]]
+        t = dict(summary_en="Job interruption", feedback_ids=["A","B"],
+                 confirmation_status="pending", sub_points=[dict(point_en="Job stopped",
+                 feedback_ids=["A","B"],status_tag="factual_observation")])
+        points = source_draft({"themes":[t]}, rows, {})["themes"][0]["sub_points"]
+        self.assertEqual([p["feedback_ids"] for p in points], [["A"],["B"]])
+
+    def test_replay_manifest_and_separation(self):
+        import hashlib
+        from m5_regression import save_record, run
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("tuning", "blind"):
+                result = run(name, saved=True)
+                self.assertEqual(result["mode"], "replay_ea2885f")
+                self.assertEqual(result["raw"], self.raw[name])
+                path = save_record(tmp, result)
+                with self.assertRaises(FileExistsError):
+                    save_record(tmp, result)
+            hashes = (Path(tmp)/"SHA256SUMS").read_text().splitlines()
+            self.assertEqual(len(hashes), 2)
+            for line in hashes:
+                digest, filename = line.split()
+                self.assertEqual(digest, hashlib.sha256((Path(tmp)/filename).read_bytes()).hexdigest())
+            with self.assertRaises(ValueError):
+                save_record(tmp, {"mode":"live", "dataset":"target"})
+
+    def test_saved_replay_never_calls_provider(self):
+        from m5_regression import run
+        client = Mock()
+        with self.assertRaises(ValueError):
+            run("blind", client, saved=True)
+        client.generate.assert_not_called()

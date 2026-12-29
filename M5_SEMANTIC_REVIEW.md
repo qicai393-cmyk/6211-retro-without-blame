@@ -1,37 +1,31 @@
-# Gemini review for PR #5
+# PR 5 | Notes for M6
 
-**Please keep the PR open for M6 review.** FB26 still changes the meaning of the report. The model wrote “causing”, although the source gives two separate statements.
+The [review](M6_grouping/M6_PR5_questions_reply_v1.0.md) caught a change in meaning in FB26. Gemini connected the sign-off and the earlier contract with "causing". The source reports both events but gives no cause.
 
-## Live run on `ea2885f`
+## What changed
 
-| Synthetic set | Records | Themes | Structural warnings |
+Gemini still picks the themes and titles. M5 now builds the discussion points from the privacy-filtered observations and impacts. This keeps the source wording even when Gemini drops a qualification. For a single point, the summary repeats that point. For a mixed theme, a flagged summary falls back to the observations.
+
+The evidence files keep three separate fields. `raw` is the parsed model reply, `draft` is the M5 version and `validated` is the M6 validator result for that draft. Review both versions before drawing conclusions about the model.
+
+## Replay of the earlier run
+
+| Saved reply | Reports | Themes | Draft warnings |
 | --- | ---: | ---: | ---: |
 | [Tuning](evidence/M5/live_ea2885f_tuning.json) | 15 | 7 | 0 |
 | [Blind](evidence/M5/live_ea2885f_blind.json) | 8 | 5 | 0 |
 
-The launcher used `gemini-3.1-flash-lite`. Both files contain the parsed response and the validated draft. Repeating validation reproduced both drafts. Each ID appeared in one theme and all themes remained pending.
+- FB26 and FB27 remain separate accounts. FB27 keeps "not the sign-off order".
+- FB05/09, FB06/10 and FB28/29 each share a point with both IDs and an explicit same-wording note. FB11 stays separate.
+- FB02 keeps the rework risk. FB07 retains the reported delay and its opinion tag. The FB08, FB15 and FB25 checks still pass.
+- The tuning summaries drop "estimation accuracy" and the inferred cause of debugging delays. Blind T05 gives the full impact. The login paraphrase in FB22 no longer triggers the earlier false alarm. FB23 and FB24 can share a theme.
 
-### What improved
+To reproduce the comparison from the project root, choose a new output folder and run
 
-- **FB08** kept “seemed”, “a few” and “occasionally”. The model tagged the point as an impression.
-- **FB15** retained the rollout delay, withheld identifying details and left the cause open.
-- **FB25** kept both original sentences in the summary and point. The earlier “resulting in” was gone.
+    python -B m5_regression.py --saved --out replay-check
 
-### Questions for M6
+This writes tuning.json, blind.json and SHA256SUMS. All 23 IDs survived validation, and the M1 preview matches the pending themes. See [test results](evidence/M5/Verification.md).
 
-| Reports | What to check |
-| --- | --- |
-| FB26–27 | Keep both accounts separate. FB26 adds causality. FB27 drops the explicit exclusion of sign-off order. |
-| Tuning T01 and T03 | T01 introduces “estimation accuracy”. Does the source support “caused” in T03? |
-| Blind T01 and T05 | Check “preventing” and “complicating” against the original observations and impacts. |
-| FB05/09 and FB06/10 | Both pairs mention multiple accounts. R2 also asks for an explicit note that the wording was identical. |
-| FB23–24 | Should API latency and an undocumented hotfix share a theme? |
+## Next review
 
-## After the run
-
-The updated adapter checks English summaries and points against their linked reports before saving a draft. On replay it flagged tuning T01/T03 and blind T01/T04/T05. The check can reject valid paraphrases or miss an inference. Cross-model equivalence remains unverified.
-
-The M6 prompt file and schema are unchanged. The updated check still needs a live run. Save the next results separately so the team can compare them with this run.
-
-[Offline tests and earlier evidence](evidence/M5/Verification.md)
-
+Run both sets again with Gemini in a separate folder. M6 can then compare the new model replies with the drafts. The replay only tests the integration. Cross-model parity and merge approval are still open.
