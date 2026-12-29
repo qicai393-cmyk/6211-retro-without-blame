@@ -8,24 +8,23 @@ Gemini still picks the themes and titles. M5 now builds the discussion points fr
 
 The evidence files keep three separate fields. `raw` is the parsed model reply, `draft` is the M5 version and `validated` is the M6 validator result for that draft. Review both versions before drawing conclusions about the model.
 
-## Replay of the earlier run
+## Live results on `619253d`
 
-| Saved reply | Reports | Themes | Draft warnings |
+| Gemini 3.1 Flash Lite | Reports | Themes | Structural warnings |
 | --- | ---: | ---: | ---: |
-| [Tuning](evidence/M5/live_ea2885f_tuning.json) | 15 | 7 | 0 |
-| [Blind](evidence/M5/live_ea2885f_blind.json) | 8 | 5 | 0 |
+| [Tuning](evidence/M5/live_619253d_tuning.json) | 15 | 7 | 0 |
+| [Blind](evidence/M5/live_619253d_blind.json) | 8 | 5 | 0 |
 
-- FB26 and FB27 remain separate accounts. FB27 keeps "not the sign-off order".
-- FB05/09, FB06/10 and FB28/29 each share a point with both IDs and an explicit same-wording note. FB11 stays separate.
-- FB02 keeps the rework risk. FB07 retains the reported delay and its opinion tag. The FB08, FB15 and FB25 checks still pass.
-- The tuning summaries drop "estimation accuracy" and the inferred cause of debugging delays. Blind T05 gives the full impact. The login paraphrase in FB22 no longer triggers the earlier false alarm. FB23 and FB24 can share a theme.
+The new blind reply kept FB26 and FB27 separate. FB26 now reports the two events without "causing". FB27 ends with "not the sign-off order". FB28 and FB29 share one point with both IDs. Gemini put the identical-wording note in the summary. M5 also includes it in the point.
 
-To reproduce the comparison from the project root, choose a new output folder and run
+The tuning reply preserved the impact sentences, including the rework risk in FB02 and the reported delay in FB07. FB05/09 and FB06/10 each share a point. FB11 stays separate. The FB08, FB15 and FB25 checks still pass.
+
+**For M6:** Please compare tuning T01, T02 and T03 in `raw` and `draft`. Gemini used "leading to", "causing" and "impacting" in those summaries. The draft uses the observations for T01 and T02 and the full report for T03. FB08 also includes an extra "Impact:" label in the raw point. The wording check flags the tuning reply. We have not established cross-model semantic parity.
+
+All 23 IDs appear once at each level. The M1 preview matches the pending themes. [Test results and checksums](evidence/M5/Verification.md)
+
+## Earlier run
+
+To replay the [tuning](evidence/M5/live_ea2885f_tuning.json) and [blind](evidence/M5/live_ea2885f_blind.json) replies from `ea2885f` without calling Gemini, run this from the repository root with a new output directory.
 
     python -B m5_regression.py --saved --out replay-check
-
-This writes tuning.json, blind.json and SHA256SUMS. All 23 IDs survived validation, and the M1 preview matches the pending themes. See [test results](evidence/M5/Verification.md).
-
-## Next review
-
-Run both sets again with Gemini in a separate folder. M6 can then compare the new model replies with the drafts. The replay only tests the integration. Cross-model parity and merge approval are still open.
