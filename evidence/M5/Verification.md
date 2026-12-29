@@ -1,35 +1,29 @@
-# M5 test evidence and AI use
+# M5 test results
 
-## Live synthetic smoke
-The retained gemini_semantic_review.json is the validated output of the earlier
-single synthetic Gemini 3.1 Flash Lite request. It is not a new request or a raw
-HTTP capture. The current validator was reapplied offline. It preserved FB01,
-one pending theme, one linked sub-point and zero warnings.
+The [Gemini review](../../M5_SEMANTIC_REVIEW.md) covers the 15 tuning and 8 blind records from `ea2885f`. Both runs finished. M6 still needs to review the wording, especially FB26.
 
-AI-assisted semantic inspection: the English summary retains the checklist change
-during the sprint and the rework affecting two tasks. No actor, blame or extra
-cause was introduced. The Chinese title is consistent in meaning. Use theme_title_en
-for English display. A single item cannot test separation, disagreement handling
-or general model quality. Student review and team approval remain separate.
+## Offline tests
 
-## Reproduction from the combined checkout
-Run these commands from the project root with Python 3.13 and Streamlit 1.63.0.
+All 92 tests passed on Windows with Python 3.13 and Streamlit 1.63.0. Run these commands from the repository root.
 
     python -B -m unittest discover -s M5_backend/tests
-    python -B -m unittest test_acceptance test_flow M1_action_board.test_m5_integration M1_action_board.test_m4_handoff
+    python -B -m unittest test_m5_semantics test_acceptance test_flow M1_action_board.test_m5_integration M1_action_board.test_m4_handoff
     python -B -m unittest discover -s M4_review -p test_m4.py
-    python -B m5_regression.py
 
-The 74 local tests use synthetic data, temporary SQLite, Streamlit AppTest and
-mocked provider calls. The M6 tuning and blind fixtures are archived responses.
-The replay produced 7 and 5 themes respectively, with zero structural warnings.
-The live 15-item and 8-item Gemini regressions have not run. Do not interpret
-replay as Gemini accuracy or cross-model equivalence.
+| Suite | Passed | Coverage |
+| --- | ---: | --- |
+| Backend | 68 | SQLite storage, review workflow, privacy and validation |
+| App and integration | 18 | Six M2 scenarios, Discussion, actions, export and saved Gemini responses |
+| M4 | 6 | Review page |
 
-## AI contribution
-ChatGPT/Codex helped implement the shared storage, model adapter, review notes,
-integration, rule-based question suggestions, export and tests. The M2 cases
-informed the offline rules. M3, M4 and M1 supplied the page implementations.
-The export omits evidence and source fields, but human-entered text still needs
-inspection before sharing. No original conversation screenshots are included.
-This is a test record, not a student declaration or manual browser sign-off.
+Streamlit AppTest checked the revised checklist question without assuming a handoff. The semantic tests use saved responses and edit copies in memory for comparison. Running `python -B m5_regression.py` separately replays the archived M6 fixtures without calling Gemini.
+
+## Earlier evidence
+
+- [Backend checks](Offline.md) and [integration checks](Acceptance.md) record earlier runs of 57 and 74 tests. Those counts are historical.
+- The [single-report smoke test](gemini_semantic_review.json) returned one pending theme for FB01. Its summary used “resulting in”, so the structural pass alone did not establish fidelity.
+- The [browser walkthrough](M5_Live_Acceptance.md) and five screenshots show the earlier manual demo. They predate the revised question. The live Gemini tests ran separately.
+
+## AI use
+
+ChatGPT/Codex assisted with storage, the Gemini adapter, review notes, integration, follow-up rules, export, tests and the wording review. M2 supplied the scenarios. M3, M4 and M1 supplied the pages. Original Vibe Coding conversation screenshots are separate from these test records.
