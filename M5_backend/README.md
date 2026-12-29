@@ -14,11 +14,14 @@ Example for M3 using synthetic data and a temporary database
         item = repo.save_feedback("round1", "Scope changed", "Tests delayed", "request1")
         assert repo.list_feedback("round1") == [item]
 
-In the app, use one persistent database outside Git and pass the same retro_id across pages.
-Back up older databases before opening. Old submission times remain unknown.
-See [feedback and AI](Interface_Contract.md), [review, actions and export](Sprint2_Storage_Contract.md)
-and [tech stack](../docs/M5_Tech_Stack.md). M6 prompt and validator are bundled for repeatable tests.
-The offline fixtures use synthetic feedback. UI integration, access control and deployment remain open.
-Live Gemini calls require independent verification of free quota and no paid billing.
-The confirmation flag cannot check billing. Personal launchers and keys are excluded.
-The shared Windows credential target is PE6211/M5/Gemini/team-local.
+Use the same database and `retro_id` across pages. Keep the database outside Git and back it up before upgrading. Older submissions may have no timestamp.
+
+## Integration
+
+The [local demo](../M5_INTEGRATION.md) connects feedback, discussion, actions and export. It has no access controls. Use synthetic data only. The source stays in local storage. The adapter withholds selected identifying details and sends only supported event wording for protected reports. Other sensitive cases need private review.
+
+## Gemini
+
+The shared Windows credential target is `PE6211/M5/Gemini/team-local`. Keep keys and personal launchers out of Git. Before using the live options in `m5_regression.py`, verify free quota and disabled billing for the key’s project. The confirmation flag cannot verify billing. Requests stop on failure without retry or paid fallback.
+
+[Feedback and AI](Interface_Contract.md) · [Review and export](Sprint2_Storage_Contract.md) · [Tech stack](../docs/M5_Tech_Stack.md) · [Test results](../evidence/M5/Verification.md)
