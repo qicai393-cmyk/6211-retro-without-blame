@@ -28,15 +28,15 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `validate_grouping_v1.0.py` | `dfb02f40f9ca0c1f9150ca4c5b955152515f49650f52fb02bb8e4db8796a0504` | same (LF only) |
 | `run_validation.py` | `3dd97f28c81db5a54f436684d909eb6b43dbd92c8af4953ed9eae95fe69c18cd` | same (LF only) |
 | `prompt_grouping_v1.1.txt` | `cb1bd912c2cc2b36e676e73c55d8c452fb3f7ee5344e55819733609e372c84b3` | same (LF only) |
-| `M6_M5_interface_v1.0.md` | `922a3a34119fef87da1d337f8a34a720978ba6759707c0c024d8b75c503fd57e` | same (LF only) |
+| `M6_M5_interface_v1.0.md` | `7f816ff1a8980c590d4038906dbc7b773a79c08766644e7f278e3da37b418664` | same (LF only) |
 | `M6_test_summary_v1.0.md` | `45af9b5760920465e32b52b08ac805e4d5d88c96d8fcfaf11411fb1f3cb64abe` | same (LF only) |
 | `README_v1.0.md` | `59408fc21408e21c210315832ffa06c8aee471f303c4111ab6fdfd7381ca2ea9` | same (LF only) |
-| `file_review_notes_v1.0.md` | `251e8824f4b17ead50cc6a49b94b21f7bcd8bab8946d0c55bc542bed1a5eb95d` | same (LF only) |
+| `file_review_notes_v1.0.md` | `ac02c7cd74aceaeac5d7c81b50e56d807ac193452ec41c682d50c7f0b2b4adbd` | same (LF only) |
 | `grouping_client.py` | `afbfebc74eba7b794dbead016befd95fb4ae590d08b99e6c9f9198d69ada7959` | same (LF only) |
 | `validation_report_all_runs.txt` | `80cf767c051a90b0ac2e47ec984666c75fb763b93f5fe7f1ceab3229d4a333ed` | `b8a23da23b898364787fcda9c71dcd28232106f77601c60a3bf0004871ca5573` |
 | `human_confirmation_basis_v1.0.md` | `6ee13f4595ed8e3b2f02c9a66362adf109e781795402df03126b305da55c54c6` | same (LF only) |
-| `M6_team_update_v1.0.md` | `792d12dc7140d86fe3398b34546a8109e355f3da50a848f0e2a47f7fa61d4c93` | same (LF only) |
-| `M6_gemini_live_review_v1.0.md` | `75e46ed5c1ff3df0b1d49a463b2cbab8e7b644d57377ca529e70f2ba900b6dd9` | same (LF only) |
+| `M6_team_update_v1.0.md` | `255c9a9e9a7c9018a70b398bbf45d29810e64c74fcff1c7bbdec935fa2007ea6` | same (LF only) |
+| `M6_gemini_live_review_v1.0.md` | `43e12f256019ef686c6ae98056f050bfc665e68d55c05093017a47280120cf7b` | same (LF only) |
 | `.gitignore` | `501d8a81af367ee9276ab765a08e3b3564be73377c83f7838cb7d0313f3dd54b` | same (LF only) |
 | `blind_output_v1.1_control.json` | `7aa996b9196e014b53abe5add625d937601ab7cae3ec370737bc5fe673fc50b0` | same (LF only) |
 | `validation_report_v1.1_control.txt` | `df5784c1c1466d7b76ed13fcedc9c68a2d79cb284592d160b165f54215b7dbd2` | `f232c2e09b25fe01c584da580c6f04a419ecef85518d1ed3c808938bbff5085c` |
@@ -46,6 +46,7 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `blind_output_v1.1_FB22_FB29_tester.json` | `ca7cc27c4bb34435aab333a96a3dd46910bf49332baa195b08e06caf9a1fc790` | same (LF only) |
 | `validation_report_v1.1_FB22_FB29_tester.txt` | `03e70a9eecbd21164c6e969ffc1297b5c37ec460dca45eda865c4e21d4c6ff44` | `dfae9c61e0af2776b2b83fe0b115797896963bf2238f2e85e98c55d1679bf282` |
 | `v1.1_blind_run_verdicts_v1.0.md` | `54e8a15daccdb59c550b713adc3bdcc10bda3e2a67e195e44ecb839956620764` | same (LF only) |
+| `M6_PR5_suggested_wording_v1.0.md` | `db8ad2561e14dad36e0fcd49c39ac7b863860a6f1726fbca4ce075aca55b79db` | same (LF only) |
 | `error_log_v1.0.csv` | `e4bb573dd81d074bafe13b10bd1fb3917b7350b3f548a14fc24c4c08e57933d3` | `e8ad80bbafb572140f8c3812af3e4c738a388fb545ad241416aa0345355bdbee` |
 
 Checksums were first computed on 2026-12-17 and recomputed on 2026-12-18 after the anglicization pass; recompute is expected because the Chinese title values and validator strings changed. The pre-anglicization version remains in GitHub commit history. Checksums detect later unauthorised changes.
