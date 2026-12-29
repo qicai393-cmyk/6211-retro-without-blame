@@ -1,62 +1,45 @@
-# M6 Suggested Wording for M5 PR #5 Semantic Follow-ups (2026-12-28, v1.0)
+# M6 Suggested Wording for M5 PR #5 (2026-12-29, v1.1 — aligned with `051db30`)
 
-**Purpose:** give M5 concrete, source-faithful replacement text for the 12 items flagged in M6's P5 source-text audit (`M6_gemini_live_review_v1.0.md` v1.2, section 6) so M5 can apply the fixes in its own pipeline.
+**Purpose:** give M5 concrete, source-faithful replacement text for the semantic items still open after M6 review v1.3 (`M6_gemini_live_review_v1.0.md` §7), so M5 can finish PR #5 without touching M6's prompt, validator or schema.
 
-**Status and boundary:** this is advisory wording composed by M6 directly from the synthetic source reports and M6's validated ChatGPT v1.1 reference outputs. It is **not** model output, **not** an edit to M5's evidence package, and **not** a substitute for M5's live run. M5 must apply any changes through its own guarded pipeline, regenerate `evidence/M5/FB15_2026-12-27_40f45d6/*`, update `SHA256SUMS`, and re-run its test suite; M6 will re-review afterwards. FB15 is **PASS — do not alter** its T06 output.
+**Status and boundary:** advisory wording composed by M6 from the synthetic source reports and M6's validated ChatGPT v1.1 reference outputs. It is **not** model output and **not** an edit to M5's evidence package. M5 must apply changes through its own guarded pipeline, regenerate the affected live evidence and `SHA256SUMS`, and re-run its test suite; M6 will re-review afterwards. **No M6 prompt or schema change is required** — `M5_backend/faithfulness.py` stays in the M5 integration layer.
 
-## 1. Unsupported causes and strengthened tone (3 items)
+## 1. Already resolved in `051db30` — NO ACTION NEEDED
 
-### FB25 — blind T02 (hard violation of v1.1 R4/R1)
-- Current: `"The deployment checklist was updated during the release window, resulting in steps being performed in the incorrect order and inaccuracies in release notes."`
-- **Suggested `point_en` (verbatim source sentences, neutral juxtaposition):**
-  `"The deployment checklist was updated partway through the release window. Two steps were done in the old order, and the release notes listed the previous sequence."`
-- Keep `status_tag: factual_observation`. The T02 `summary_en` (`"Issues related to process adherence, including unreviewed production pushes and mid-release checklist updates."`) contains no causal claim and needs no change.
+- **FB25** (blind T03): verbatim two-sentence source, no `resulting in` ✓
+- **FB08** (tuning T04): `seemed` / `a few` / `occasionally` restored, `opinion_or_incomplete_info` ✓
+- **FB15** (tuning T07): `"The rollout was delayed. The cause was not specified."`, no identifying details ✓
+- **Nine impact omissions** from v1.0 (FB05/FB09, FB06/FB10, FB11, FB28/FB29, FB02, FB22, FB24, FB27): impacts restored ✓
+- **FB07, FB13/14, FB23, FB24, FB27**: acceptable ✓
 
-### FB26 — blind T03 (R4)
-- Current: `"Account states design sign-off occurred before the API contract was published, causing frontend development against an earlier version."`
+## 2. Remaining items to fix
+
+### FB26 — blind T04 (hard v1.1 R4 violation)
+- Current `point_en`: `"The design sign-off happened before the API contract was published, causing the frontend team to start against an earlier version of the contract."`
 - **Suggested `point_en`:**
   `"One account said design sign-off happened before the API contract was published, and the frontend team started against an earlier version of the contract."`
-- Keep `status_tag: coexisting_view_not_adjudicated`.
+- Replace `causing` with a neutral conjunction; keep `status_tag: coexisting_view_not_adjudicated`. Both FB26 and FB27 must stay in separate sub-points.
 
-### FB08 — tuning T03 (R1)
-- Current: `"Documentation updates were late and notes were unclear, slowing down onboarding and handoffs."`, `status_tag: factual_observation`
-- **Suggested `point_en` (verbatim source):**
-  `"Documentation updates seemed late, and a few notes were unclear. Looking up setup steps occasionally slowed down onboarding and handoffs."`
-- **Suggested `status_tag: opinion_or_incomplete_info`**.
+### Tuning T03 `summary_en` — unsupported `caused`
+- Current: `"Differences between test and local environment configurations and the expiration of test accounts caused debugging delays."`
+- **Suggested:** `"Differences between test and local environment configurations, expired test accounts, and time spent separating environment issues from code bugs."`
+- Source impact never asserts that causal link; use a neutral topic description covering both sub-points.
 
-## 2. Missing or truncated impacts (9 items)
+### Tuning T01 `summary_en` — unsupported `estimation accuracy`
+- Current: `"Acceptance criteria were updated after work had commenced, impacting scope alignment, estimation accuracy, and clarity of requirements."`
+- **Suggested:** `"Acceptance criteria were updated after work had commenced, affecting scope alignment, verification effort, and clarity of requirements."`
+- Or a shorter neutral description: `"Reports of acceptance criteria changing after work had commenced."`
 
-### FB05 / FB09 — tuning T02, shared sub-point
-- **Suggested `point_en`:**
-  `"The same wording was reported by multiple accounts: the staging environment went down twice on Wednesday afternoon during API integration testing. Integration and bug re-verification moved to the next day, leaving less time for regression."`
+### v1.1 R2 — three identical-wording pairs should share one sub-point
+FB05/FB09, FB06/FB10 and FB28/FB29 currently have two separate sub-points each with a multiple-accounts note. R2 asks for **one shared sub-point containing both IDs** plus an explicit multiple-accounts note:
+- **FB05/FB09:** `feedback_ids: ["FB05", "FB09"]`, `point_en`: `"The same wording was reported by multiple accounts: the staging environment went down twice on Wednesday afternoon during API integration testing. Integration and bug re-verification moved to the next day, leaving less time for regression."`
+- **FB06/FB10:** `feedback_ids: ["FB06", "FB10"]`, `point_en`: `"The same wording was reported by multiple accounts: test environment config differed from local setups and test accounts frequently expired. Debugging took extra time to distinguish environment issues from code bugs."`
+- **FB28/FB29:** `feedback_ids: ["FB28", "FB29"]`, `point_en`: `"The test environment configuration differed from local setups and test accounts expired frequently. Debugging took extra time to separate environment issues from code bugs. The same wording was reported by multiple accounts."`
+- All keep `status_tag: factual_observation`; each ID still appears once across theme and sub-point lists.
 
-### FB06 / FB10 — tuning T02, shared sub-point
-- **Suggested `point_en`:**
-  `"The same wording was reported by multiple accounts: test environment configuration differed from local setups, and test accounts frequently expired. Debugging took extra time to distinguish environment issues from code bugs."`
+## 3. Verification M6 will perform after M5 applies these
 
-### FB11 — tuning T02
-- **Suggested `point_en`:**
-  `"The staging environment was unavailable for most of Wednesday afternoon during API integration testing. Integration testing moved to the next day, leaving less time for regression."`
-
-### FB28 / FB29 — blind T04, shared sub-point
-- **Suggested `point_en`:**
-  `"The test environment configuration differed from local setups and test accounts expired frequently. Debugging took extra time to separate environment issues from code bugs. The same wording was reported by multiple accounts."`
-
-### FB02 — tuning T01
-- **Suggested `point_en`:**
-  `"Acceptance criteria were updated mid-sprint with edge cases that were not in the initial ticket. Scope had to be reconfirmed before sign-off, risking rework if missed."`
-
-### FB22 — blind T01
-- **Suggested `point_en`:**
-  `"On this fictional project, the login page started showing a spinner that never stopped after the Friday release. Several testers could not log in to verify their cases, and testing for that area paused until the next morning."`
-
-## 3. Items that need no change
-
-FB01, FB03, FB04, FB07, FB12, FB13, FB14, FB15, FB23, FB24 and FB27 are acceptable. In particular **FB15 T06** (`"The rollout was delayed. The cause was not specified."`, `factual_observation`) passes under M5's `privacy.py` guard boundary and must remain unchanged.
-
-## 4. Verification M6 will perform after M5 applies these
-
-1. M6 `validate_and_repair_grouping` on regenerated `tuning.json` / `blind.json`: warnings NONE, 15/15 and 8/8 ID coverage, all `pending`, valid `m1_dropdown_preview`.
-2. `privacy.py:check_response` on the protected FB15 output; `SHA256SUMS` match.
-3. P5 source-text re-audit on the 23 items, with special attention to FB25 (no `resulting in`), FB08 (wording + tag), and the five shared/separate impact sentences.
-4. Only then can the team consider claiming cross-model semantic equivalence.
+1. M6 `validate_and_repair_grouping` on regenerated `tuning.json` / `blind.json`: warnings NONE, 15/15 and 8/8 coverage, all `pending`, valid `m1_dropdown_preview`.
+2. `privacy.py:check_response` on protected FB15 output; `SHA256SUMS` match; 92/92 offline tests pass.
+3. P5 source-text re-audit: FB26 has no `causing`, T01/T03 summaries contain no unsupported claims, R2 pairs are shared sub-points.
+4. Only then can M6 mark cross-model semantic parity PASS.
