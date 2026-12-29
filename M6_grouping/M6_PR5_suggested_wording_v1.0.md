@@ -1,16 +1,19 @@
-# M6 Suggested Wording for M5 PR #5 (2026-12-29, v1.1 — aligned with `051db30`)
+# M6 Suggested Wording for M5 PR #5 (2026-12-29, v1.2 — aligned with `051db30` / `live_ea2885f_*`)
 
-**Purpose:** give M5 concrete, source-faithful replacement text for the semantic items still open after M6 review v1.3 (`M6_gemini_live_review_v1.0.md` §7), so M5 can finish PR #5 without touching M6's prompt, validator or schema.
+**Purpose:** give M5 concrete, source-faithful replacement text for the semantic items still open after M6's line-by-line source audit of `live_ea2885f_tuning.json` / `live_ea2885f_blind.json` (`M6_gemini_live_review_v1.0.md` §7, `M6_PR5_questions_reply_v1.0.md`), so M5 can finish PR #5 without touching M6's prompt, validator or schema.
 
 **Status and boundary:** advisory wording composed by M6 from the synthetic source reports and M6's validated ChatGPT v1.1 reference outputs. It is **not** model output and **not** an edit to M5's evidence package. M5 must apply changes through its own guarded pipeline, regenerate the affected live evidence and `SHA256SUMS`, and re-run its test suite; M6 will re-review afterwards. **No M6 prompt or schema change is required** — `M5_backend/faithfulness.py` stays in the M5 integration layer.
 
-## 1. Already resolved in `051db30` — NO ACTION NEEDED
+## 1. Already resolved in `051db30` / `ea2885f` — NO ACTION NEEDED
 
 - **FB25** (blind T03): verbatim two-sentence source, no `resulting in` ✓
-- **FB08** (tuning T04): `seemed` / `a few` / `occasionally` restored, `opinion_or_incomplete_info` ✓
+- **FB08** (tuning T04): `seemed` / `a few` / `occasionally` / `Looking up setup steps` restored, `opinion_or_incomplete_info` ✓
 - **FB15** (tuning T07): `"The rollout was delayed. The cause was not specified."`, no identifying details ✓
-- **Nine impact omissions** from v1.0 (FB05/FB09, FB06/FB10, FB11, FB28/FB29, FB02, FB22, FB24, FB27): impacts restored ✓
-- **FB07, FB13/14, FB23, FB24, FB27**: acceptable ✓
+- **FB22 and FB24 impacts**: both full impact sentences restored in `point_en` ✓
+- **FB23, FB13/14**: acceptable ✓
+- **FB05/FB09 and FB06/10 R2 ID sharing**: each pair is one shared sub-point with both IDs and `(Reported by multiple accounts)` ✓ (impacts and explicit "identical wording" note still needed — see §2)
+
+**Correction to v1.1 of this advisory:** the earlier statement that all nine section-6 impact omissions were restored was not supported by `live_ea2885f_*`. The impact omissions / truncations listed in §2 remain open.
 
 ## 2. Remaining items to fix
 
@@ -30,10 +33,26 @@
 - **Suggested:** `"Acceptance criteria were updated after work had commenced, affecting scope alignment, verification effort, and clarity of requirements."`
 - Or a shorter neutral description: `"Reports of acceptance criteria changing after work had commenced."`
 
-### v1.1 R2 — three identical-wording pairs should share one sub-point
-FB05/FB09, FB06/FB10 and FB28/FB29 currently have two separate sub-points each with a multiple-accounts note. R2 asks for **one shared sub-point containing both IDs** plus an explicit multiple-accounts note:
-- **FB05/FB09:** `feedback_ids: ["FB05", "FB09"]`, `point_en`: `"The same wording was reported by multiple accounts: the staging environment went down twice on Wednesday afternoon during API integration testing. Integration and bug re-verification moved to the next day, leaving less time for regression."`
-- **FB06/FB10:** `feedback_ids: ["FB06", "FB10"]`, `point_en`: `"The same wording was reported by multiple accounts: test environment config differed from local setups and test accounts frequently expired. Debugging took extra time to distinguish environment issues from code bugs."`
+### FB27 — blind T04 (explicit exclusion dropped)
+- Current `point_en`: `"The API contract was already published before the design sign-off was recorded; the frontend rework appeared to come from a separate mismatch."`
+- **Suggested `point_en`:** `"Another account said the API contract was already published before the design sign-off was recorded. The frontend rework appeared to come from a separate mismatch, not the sign-off order."`
+- Keep `coexisting_view_not_adjudicated`; FB26 and FB27 stay in separate sub-points.
+
+### Remaining impact restorations (v1.1 R1/R4 faithfulness)
+Append the source impact sentence to the corresponding `point_en` (neutral, no added cause):
+- **FB05/FB09** (tuning T02): `"Integration and bug re-verification slipped to the next day, squeezing regression time."`
+- **FB06/FB10** (tuning T03): `"Debugging took extra time just to separate environment issues from code bugs."`
+- **FB11** (tuning T02): `"Integration testing moved to the next day and left less time for regression."`
+- **FB28/FB29** (blind T05): `"Debugging took extra time to separate environment issues from code bugs."` (replaces the truncated `"debugging took extra time"`)
+- **FB07** (tuning T04): `"It caused some delay to downstream testing tasks."` (source wording itself contains `caused`; keep `opinion_or_incomplete_info`)
+- **FB02** (tuning T01): `"risking rework if missed"` — note-level; M6's own reference also omits this clause, so not a blocking item.
+
+### Blind T01 and T05 summary wording (precision, non-blocking)
+- **Blind T01 `summary_en`:** `"The login page displayed a non-stopping spinner following the Friday release, preventing testers from logging in."` → `"After the Friday release, the login page showed a spinner that did not stop. Several testers could not log in to verify their cases, and testing for that area paused until the next morning."` (`point_en` is already complete.)
+- **Blind T05 `summary_en`:** remove `complicating debugging` and use `"Multiple accounts report that the test environment configuration differed from local setups, test accounts expired frequently, and debugging took extra time to separate environment issues from code bugs. The same wording was reported by multiple accounts."`
+
+### v1.1 R2 — one identical-wording pair still needs a shared sub-point
+FB05/FB09 and FB06/FB10 **already** share one sub-point each with both IDs and `(Reported by multiple accounts)`; add the explicit "identical wording" note plus the impact sentences above. Only **FB28/FB29** (blind T05) remain split into two separate sub-points and must be merged:
 - **FB28/FB29:** `feedback_ids: ["FB28", "FB29"]`, `point_en`: `"The test environment configuration differed from local setups and test accounts expired frequently. Debugging took extra time to separate environment issues from code bugs. The same wording was reported by multiple accounts."`
 - All keep `status_tag: factual_observation`; each ID still appears once across theme and sub-point lists.
 
@@ -41,5 +60,5 @@ FB05/FB09, FB06/FB10 and FB28/FB29 currently have two separate sub-points each w
 
 1. M6 `validate_and_repair_grouping` on regenerated `tuning.json` / `blind.json`: warnings NONE, 15/15 and 8/8 coverage, all `pending`, valid `m1_dropdown_preview`.
 2. `privacy.py:check_response` on protected FB15 output; `SHA256SUMS` match; 92/92 offline tests pass.
-3. P5 source-text re-audit: FB26 has no `causing`, T01/T03 summaries contain no unsupported claims, R2 pairs are shared sub-points.
+3. P5 source-text re-audit: FB26 has no `causing`, FB27 restores `not the sign-off order`, T01/T03/T05 summaries contain no unsupported claims, FB28/FB29 share one sub-point, and the remaining impact sentences are restored.
 4. Only then can M6 mark cross-model semantic parity PASS.
