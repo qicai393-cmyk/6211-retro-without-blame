@@ -116,3 +116,35 @@ M5 extended `fix/m5-private-impact` with 8 commits on 2026-12-29 (`c530912..051d
 ## 8. Formal reply to M5 `M5_SEMANTIC_REVIEW.md` (2026-12-29)
 
 M5's "Questions for M6" (FB26–27, tuning T01/T03, blind T01/T05, FB05/09 & FB06/10, FB23–24) and the `faithfulness.py` live-run request are answered item by item, with source-text evidence and exact suggested wording, in `M6_PR5_questions_reply_v1.0.md`. All 5 question groups are covered; no M6 prompt, validator or schema change is required. The remaining edits belong to M5's guarded pipeline, and the merge decision belongs to M5 / the repository owner.
+
+## 9. Update 2026-12-29 (16:xx) — M6 re-review of PR #5 `9439290` (live `619253d`)
+
+M5 added 4 commits after M6's reply (`c2355de..9439290`): `source_draft` extractive rendering of points and summaries from privacy-filtered source text in `M5_backend/faithfulness.py`, the `review_claims` gate, updated `M5_backend/ai.py` / `M5_SEMANTIC_REVIEW.md` / `Verification.md`, new live `gemini-3.1-flash-lite` evidence `evidence/M5/live_619253d_tuning.json` / `live_619253d_blind.json` (latency 3858 / 17394 ms), and extended `SHA256SUMS` / `m5_regression.py` / `test_m5_semantics.py`. Each evidence file now carries `raw` (parsed model reply), `draft` (M5 source-built version) and `validated` (M6 validator result for the draft).
+
+**Independent verification (all re-run by M6 on `9439290`):**
+- M6 `validate_and_repair_grouping` on both `draft` payloads: warnings `[]`; fresh result equals the stored `validated` (themes and `m1_dropdown_preview`) exactly. Tuning 15/15 IDs, 7 themes; blind 8/8 IDs, 5 themes; all `pending`; preview 7 / 5 entries.
+- Offline tests: 68 backend + 26 app/integration + 6 M4 = 100/100 pass. (M5 recorded Python 3.13 + Streamlit 1.63; M6 re-ran on its local Python 3.12 + Streamlit 1.67 because the 3.13 interpreter has no Streamlit installed.)
+- `privacy.py:check_response` on FB15: PASS for both `draft` and `raw`; `evidence/M5/SHA256SUMS` matches both new files (LF-normalised).
+- `m5_regression.py --saved --out replay-check` reproduces `blind.json 2d232daa…` and `tuning.json 9b2c7820…` (7 / 5 themes, 0 warnings), matching `Verification.md`.
+- `M5_backend/vendor_m6/prompt_grouping_v1.1.txt` and `validate_grouping_v1.0.py` remain identical to `M6_grouping/`; PR branch `M6_grouping/` is identical to `main`; prompt, validator and schema unchanged.
+
+**Source-faithfulness of `draft` (all 23 items, line by line): PASS.**
+- Every `point_en` contains the linked source `observation` and `impact` verbatim (FB15 under M5's privacy boundary). All prior open items are cleared: FB26 has no `causing`; FB27 retains `"not the sign-off order"`; FB28/FB29 are one shared sub-point with the identical-wording note; FB05/09 and FB06/10 share a sub-point with impacts and identical-wording note; FB11 stays separate with its impact.
+- No non-source causal/evaluative phrase in any `draft` theme title, `summary_en` or `point_en` (checked against the `_CLAIM` lexicon and source-sentence comparison). FB08 `point_en` no longer carries the raw `Impact:` label. FB15 is `"The rollout was delayed. The cause was not specified."` Tags are as expected (`opinion_or_incomplete_info` for FB07/FB08/FB12/FB23; `coexisting_view_not_adjudicated` for FB13/14 and FB26/27; shared pairs `factual_observation`).
+- FB23/FB24 still share one theme (`API performance and documentation`) — acceptable, non-blocking (reply §1 Q5).
+
+**Where the fix comes from — scope limit (important).** `source_draft` renders `point_en` from the privacy-filtered source text; Gemini supplies only theme membership, titles and initial tags. The draft passes because of M5's extractive integration layer, not because the model's own paraphrase is faithful. `raw` still differs:
+
+| Tuning `raw` (Gemini 3.1 Flash Lite) | Non-source causal wording | Status |
+|---|---|---|
+| T01 `summary_en` | `leading to scope re-alignment and uncertainty` | flagged (`raw_wording: review required`) |
+| T02 `summary_en` | `causing delays in testing schedules` | flagged |
+| T03 `summary_en` | `impacting debugging efficiency` | flagged |
+| 12 `point_en` | extra `Impact:` label | formatting noise; removed in `draft` |
+
+`raw` blind has no flagged wording (`no rule triggered`); `raw` tuning points still contain every source observation/impact verbatim, but the three summaries add causal/evaluative links the source does not assert.
+
+**Verdict for PR #5:**
+- **Draft / integrated output: PASS** for structure, privacy and v1.1 R1–R4 semantics on FB01–FB15 and FB22–FB29. M6 has no remaining semantic objection to M5's saved draft.
+- **Raw model output: tuning T01–T03 still fail v1.1 R4/R1** (`leading to` / `causing` / `impacting`). Cross-model semantic parity is therefore **still NOT established**; M6's v1.1 VALIDATED scope remains C22's ChatGPT default model (free version).
+- **Merge:** PR #5 is `MERGEABLE` / `CLEAN` with no M6-file conflicts. M6 raises no blocker to merging; the merge decision, and the `faithfulness.py` wording-check live comparison (replay already flags the tuning `raw`), remain with M5 and the repository owner.

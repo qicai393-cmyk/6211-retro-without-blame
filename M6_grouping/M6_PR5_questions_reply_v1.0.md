@@ -90,3 +90,7 @@ M5 notes that the adapter's new English summary/point check flagged **five theme
 ## 5. Cross-model status
 
 Structural parity is **PASS**. Cross-model semantic parity is **NOT** established until items 1–5 above are cleared and re-reviewed. M6's v1.1 **VALIDATED** status remains scoped to the ChatGPT default model (free version) used in C22; do not claim cross-model semantic equivalence in the final report.
+
+## Update 2026-12-29 (16:xx)
+
+M5's follow-up `9439290` (live `619253d`) addressed every item in §4: the `draft` output passes M6's re-review for structure, privacy and v1.1 R1–R4 across all 23 items. The `raw` tuning T01–T03 summaries still add causal wording (`leading to` / `causing` / `impacting`), so cross-model semantic parity remains not established. Details: `M6_gemini_live_review_v1.0.md` §9.

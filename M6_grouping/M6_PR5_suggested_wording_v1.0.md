@@ -4,6 +4,8 @@
 
 **Status and boundary:** advisory wording composed by M6 from the synthetic source reports and M6's validated ChatGPT v1.1 reference outputs. It is **not** model output and **not** an edit to M5's evidence package. M5 must apply changes through its own guarded pipeline, regenerate the affected live evidence and `SHA256SUMS`, and re-run its test suite; M6 will re-review afterwards. **No M6 prompt or schema change is required** — `M5_backend/faithfulness.py` stays in the M5 integration layer.
 
+**Status update 2026-12-29 (16:xx):** all items in §2 below were addressed by M5 in `9439290` / live `619253d` — verified PASS for the `draft` output in `M6_gemini_live_review_v1.0.md` §9. Kept for traceability; the only remaining caveat is the `raw` model wording in tuning T01–T03 (see §9).
+
 ## 1. Already resolved in `051db30` / `ea2885f` — NO ACTION NEEDED
 
 - **FB25** (blind T03): verbatim two-sentence source, no `resulting in` ✓
