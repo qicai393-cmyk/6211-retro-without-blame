@@ -23,6 +23,10 @@ def constrain(prompt, rows):
                    "such as seemed, and factual_observation for directly reported events. "
                    "For a single-report theme repeat point_en in "
                    "summary_en. For mixed themes use a neutral topic description only.")
+    prompt += ("\nAcross all reports use neutral topic descriptions. Keep observation "
+               "and impact separate. Do not infer causality, estimation accuracy or blame. "
+               "Preserve account attribution and qualifiers. For identical records explicitly "
+               "state that identical wording was reported by multiple accounts.")
     return prompt, extracts
 
 
@@ -47,3 +51,29 @@ def verify(output, extracts):
                 raise ValueError("Single-report summary changed source wording")
         elif _LINK.search(summary):
             raise ValueError("Mixed summary needs causal review")
+
+
+# Conservative review triggers, not an entailment model. Exact source sentences
+# are allowed, including a reported cause or an explicit statement of uncertainty.
+_CLAIM = re.compile(
+    r"\b(?:caused|causes|causing|result(?:s|ed|ing)? in|led to|leads? to|leading to|"
+    r"preventing|complicating|impacting|because|due to|therefore|consequently|"
+    r"as a result|thus|triggered|estimation accuracy)\b", re.I)
+
+
+def review_claims(output, rows):
+    source = {r["id"]: r for r in rows}
+
+    def sentences(text):
+        return [s.strip().casefold() for s in re.split(r"(?<=[.!?])\s+", text.strip())]
+
+    def check(text, ids):
+        originals = {sentence for fid in ids for field in ("observation", "impact")
+                     for sentence in sentences(source.get(fid, {}).get(field, ""))}
+        if any(_CLAIM.search(s) and s not in originals for s in sentences(text)):
+            raise ValueError("Review added causal or evaluative wording against the source")
+
+    for theme in output["themes"]:
+        check(theme["summary_en"], theme["feedback_ids"])
+        for point in theme.get("sub_points", []):
+            check(point["point_en"], point["feedback_ids"])

@@ -7,7 +7,7 @@ import urllib.request
 import urllib.error
 from .credentials import CredentialStoreError, read_key
 from .diagnostics import safe_http_details
-from .faithfulness import constrain, verify
+from .faithfulness import constrain, verify, review_claims
 from .privacy import prepare_request, check_response
 
 VENDOR = Path(__file__).parent / "vendor_m6"
@@ -92,6 +92,7 @@ def request_grouping(client, items):
     output = json.loads(client.generate(prompt, safe_items))
     check_response(output, protected)
     verify(output, extracts)
+    review_claims(output, safe_items)
     return output
 
 
