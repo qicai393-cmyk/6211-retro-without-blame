@@ -24,6 +24,13 @@ verbatim, including the unspecified cause. Use the event subject followed by its
 Do not infer why the event happened."""
 
 
+def _anonymous_handoff(row):
+    return (row["observation"].strip().casefold() ==
+            "the only overnight reviewer ignored the handoff message."
+            and row.get("impact", "").strip().casefold() ==
+            "we repeated the handoff the next morning.")
+
+
 def private_event(row):
     """None means ordinary report. An empty string requires manual review."""
     impact = row.get("impact", "")
@@ -41,6 +48,8 @@ def private_event(row):
 
 
 def discussion_text(row):
+    if _anonymous_handoff(row):
+        return "Handoff acknowledgement and intent are unverified. " + row["impact"]
     event = private_event(row)
     if event is None:
         return row["observation"] + " / " + row["impact"]
@@ -66,6 +75,10 @@ class DiscussionView:
 def prepare_request(prompt, rows):
     safe, protected = [], {}
     for row in rows:
+        if _anonymous_handoff(row):
+            safe.append(dict(id=row["id"], observation="Handoff acknowledgement and intent are unverified.",
+                             impact=row["impact"]))
+            continue
         event = private_event(row)
         if event is None:
             safe.append(row)

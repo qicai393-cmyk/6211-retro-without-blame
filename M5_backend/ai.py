@@ -7,6 +7,7 @@ import urllib.request
 import urllib.error
 from .credentials import CredentialStoreError, read_key
 from .diagnostics import safe_http_details
+from .faithfulness import constrain, verify
 from .privacy import prepare_request, check_response
 
 VENDOR = Path(__file__).parent / "vendor_m6"
@@ -87,8 +88,10 @@ class OpenAICompatible:
 
 def request_grouping(client, items):
     prompt, safe_items, protected = prepare_request(grouping_prompt(), items)
+    prompt, extracts = constrain(prompt, safe_items)
     output = json.loads(client.generate(prompt, safe_items))
     check_response(output, protected)
+    verify(output, extracts)
     return output
 
 
