@@ -17,7 +17,7 @@
 
 **Correction to v1.1 of this advisory:** the earlier statement that all nine section-6 impact omissions were restored was not supported by `live_ea2885f_*`. The impact omissions / truncations listed in §2 remain open.
 
-## 2. Remaining items to fix
+## 2. Items flagged in `ea2885f` (historical; all resolved in `draft` at `9439290` / `619253d`, kept for traceability)
 
 ### FB26 — blind T04 (hard v1.1 R4 violation)
 - Current `point_en`: `"The design sign-off happened before the API contract was published, causing the frontend team to start against an earlier version of the contract."`

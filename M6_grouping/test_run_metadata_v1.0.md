@@ -28,15 +28,15 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `validate_grouping_v1.0.py` | `dfb02f40f9ca0c1f9150ca4c5b955152515f49650f52fb02bb8e4db8796a0504` | same (LF only) |
 | `run_validation.py` | `3dd97f28c81db5a54f436684d909eb6b43dbd92c8af4953ed9eae95fe69c18cd` | same (LF only) |
 | `prompt_grouping_v1.1.txt` | `cb1bd912c2cc2b36e676e73c55d8c452fb3f7ee5344e55819733609e372c84b3` | same (LF only) |
-| `M6_M5_interface_v1.0.md` | `7f816ff1a8980c590d4038906dbc7b773a79c08766644e7f278e3da37b418664` | same (LF only) |
+| `M6_M5_interface_v1.0.md` | `c1216cc388414706c28516141ce1a83d869463656c4c6b8bd13f9ed0ecb69514` | same (LF only) |
 | `M6_test_summary_v1.0.md` | `45af9b5760920465e32b52b08ac805e4d5d88c96d8fcfaf11411fb1f3cb64abe` | same (LF only) |
 | `README_v1.0.md` | `59408fc21408e21c210315832ffa06c8aee471f303c4111ab6fdfd7381ca2ea9` | same (LF only) |
-| `file_review_notes_v1.0.md` | `ac02c7cd74aceaeac5d7c81b50e56d807ac193452ec41c682d50c7f0b2b4adbd` | same (LF only) |
+| `file_review_notes_v1.0.md` | `90fe1ee81f202633dd3e453e5007912c825a86a38a2127c14e5dc1c228b50528` | same (LF only) |
 | `grouping_client.py` | `afbfebc74eba7b794dbead016befd95fb4ae590d08b99e6c9f9198d69ada7959` | same (LF only) |
 | `validation_report_all_runs.txt` | `80cf767c051a90b0ac2e47ec984666c75fb763b93f5fe7f1ceab3229d4a333ed` | `b8a23da23b898364787fcda9c71dcd28232106f77601c60a3bf0004871ca5573` |
 | `human_confirmation_basis_v1.0.md` | `6ee13f4595ed8e3b2f02c9a66362adf109e781795402df03126b305da55c54c6` | same (LF only) |
 | `M6_team_update_v1.0.md` | `255c9a9e9a7c9018a70b398bbf45d29810e64c74fcff1c7bbdec935fa2007ea6` | same (LF only) |
-| `M6_gemini_live_review_v1.0.md` | `05ffd2aa6a5095d4bf1f21de81e80d3d497df81778d1d4a681f413e746904cd2` | `4232e86b69de24c61bdfb5b9a72afb8e6130d28f71927acf1c4d244576ab5b95` |
+| `M6_gemini_live_review_v1.0.md` | `a435ef1407bf65bd8037e11d85d8fbfdd44c48a29239a0b8fad8010ac579a37b` | `1cc063aad8fc535ae8387ff8846d598d1b7dec4c00cc73947d8594d4643b2106` |
 | `.gitignore` | `501d8a81af367ee9276ab765a08e3b3564be73377c83f7838cb7d0313f3dd54b` | same (LF only) |
 | `blind_output_v1.1_control.json` | `7aa996b9196e014b53abe5add625d937601ab7cae3ec370737bc5fe673fc50b0` | same (LF only) |
 | `validation_report_v1.1_control.txt` | `df5784c1c1466d7b76ed13fcedc9c68a2d79cb284592d160b165f54215b7dbd2` | `f232c2e09b25fe01c584da580c6f04a419ecef85518d1ed3c808938bbff5085c` |
@@ -46,8 +46,8 @@ Values below are of the **current anglicized files** (2026-12-18). Two columns a
 | `blind_output_v1.1_FB22_FB29_tester.json` | `ca7cc27c4bb34435aab333a96a3dd46910bf49332baa195b08e06caf9a1fc790` | same (LF only) |
 | `validation_report_v1.1_FB22_FB29_tester.txt` | `03e70a9eecbd21164c6e969ffc1297b5c37ec460dca45eda865c4e21d4c6ff44` | `dfae9c61e0af2776b2b83fe0b115797896963bf2238f2e85e98c55d1679bf282` |
 | `v1.1_blind_run_verdicts_v1.0.md` | `54e8a15daccdb59c550b713adc3bdcc10bda3e2a67e195e44ecb839956620764` | same (LF only) |
-| `M6_PR5_suggested_wording_v1.0.md` | `e66097f266af37480aacf1777e1b5387255357fe8a303b5d983bc9fcd62c98db` | `0e701bc3fac589fb4619b73a43ea11b36562f5e7dd9cba3537244d95bde5d96f` |
-| `M6_PR5_questions_reply_v1.0.md` | `483888502dbf09869ffc772114f662d4cd77bc7926215b82ea4195bfcffb0c2d` | `78083d34e307f636abb0855a2c151b53d487d8f49423daad65aedbcdc36a29f8` |
+| `M6_PR5_suggested_wording_v1.0.md` | `f5679b384f34266468b25d09535f1fbc1de77be2cab9153790fb4a9174293572` | `54d1a785b0e5796605e790edda8bcd0d4e4f46921fb0cb3df991f422faa3b9c2` |
+| `M6_PR5_questions_reply_v1.0.md` | `db9189dc4b457594c6961260399b5cd83482bae7d051fbb7bec939fd119fb1d8` | `a86cb5f85dfb17ca8c3c438835a3569f872520a324e12843c0dd1ab970f91d33` |
 | `error_log_v1.0.csv` | `e4bb573dd81d074bafe13b10bd1fb3917b7350b3f548a14fc24c4c08e57933d3` | `e8ad80bbafb572140f8c3812af3e4c738a388fb545ad241416aa0345355bdbee` |
 
 Checksums were first computed on 2026-12-17 and recomputed on 2026-12-18 after the anglicization pass; recompute is expected because the Chinese title values and validator strings changed. The pre-anglicization version remains in GitHub commit history. Checksums detect later unauthorised changes.
