@@ -78,7 +78,7 @@ M5 notes that the adapter's new English summary/point check flagged **five theme
 
 ---
 
-## 4. What remains with M5 (M6 does not edit these)
+## 4. What remained with M5 at `051db30` (historical; all items cleared for `draft` in `9439290` — see the Update at the end and `M6_gemini_live_review_v1.0.md` §9; M6 does not edit these)
 
 1. **FB26** — remove `causing` (hard v1.1 R4 violation); **FB27** — restore `not the sign-off order`.
 2. **Tuning T01 `summary_en`** — remove `estimation accuracy`; **Tuning T03 `summary_en`** — remove `caused`; **Blind T05 `summary_en`** — remove `complicating debugging`.
@@ -87,9 +87,9 @@ M5 notes that the adapter's new English summary/point check flagged **five theme
 5. **Live run with `faithfulness.py` wording check enabled**, archived separately from `ea2885f`, with refreshed `SHA256SUMS` and passing offline tests.
 6. **PR merge decision** — M5 (author `MauriceChang1027`) or repository admin `qicai393-cmyk`; M6 does not merge PR #5.
 
-## 5. Cross-model status
+## 5. Cross-model status (historical snapshot at `051db30`; superseded by the Update below)
 
-Structural parity is **PASS**. Cross-model semantic parity is **NOT** established until items 1–5 above are cleared and re-reviewed. M6's v1.1 **VALIDATED** status remains scoped to the ChatGPT default model (free version) used in C22; do not claim cross-model semantic equivalence in the final report.
+Structural parity is **PASS**. At the time of `051db30`, cross-model semantic parity was **NOT** established pending items 1–5 in §4. M6's v1.1 **VALIDATED** status remains scoped to the ChatGPT default model (free version) used in C22; do not claim cross-model semantic equivalence in the final report.
 
 ## Update 2026-12-29 (16:xx)
 
