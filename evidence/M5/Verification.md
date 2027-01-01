@@ -1,6 +1,6 @@
 # M5 test results
 
-The [Gemini review](../../M5_SEMANTIC_REVIEW.md) compares the new live run on `619253d` with the earlier run on `ea2885f`. Both new replies and both M5 drafts passed structural validation. The tuning reply still needs a wording review.
+The [Gemini review](../../M5_SEMANTIC_REVIEW.md) compares the new live run on `619253d` with the earlier run on `ea2885f`. Both new replies and both M5 drafts passed structural validation. [M6 independently verified all 23 draft reports](https://github.com/qicai393-cmyk/6211-retro-without-blame/pull/5#issuecomment-8179997950), including FB15 privacy, the M1 preview and both file checksums. Raw tuning summaries T01–T03 still fail the wording check.
 
 ## Live evidence
 
@@ -8,7 +8,7 @@ The [Gemini review](../../M5_SEMANTIC_REVIEW.md) compares the new live run on `6
 
 ## Offline tests
 
-All 100 tests passed on Windows with Python 3.13 and Streamlit 1.63.0. Run these commands from the repository root.
+All 100 tests passed on Windows with Streamlit 1.63.0. M6 reproduced the same 100 passes with Python 3.12 and Streamlit 1.67. Run these commands from the repository root.
 
     python -B -m unittest discover -s M5_backend/tests
     python -B -m unittest test_m5_semantics test_acceptance test_flow M1_action_board.test_m5_integration M1_action_board.test_m4_handoff
