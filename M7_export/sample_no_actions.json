@@ -1,0 +1,12 @@
+{
+  "retro_id": "R01",
+  "decisions": [
+    {
+      "decision_id": "D01",
+      "theme_id": "T01",
+      "decision_status": "adopted",
+      "decision_text": "Use the shared checklist for R01"
+    }
+  ],
+  "actions": []
+}
