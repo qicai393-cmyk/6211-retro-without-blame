@@ -1,0 +1,421 @@
+diff --git a/M5_INTEGRATION.md b/M5_INTEGRATION.md
+index 06b0b06..fa80b61 100644
+--- a/M5_INTEGRATION.md
++++ b/M5_INTEGRATION.md
+@@ -25,10 +25,14 @@ Set PE6211_DB_PATH and PE6211_RETRO_ID before manual launch to isolate a run.
+ ## Boundaries
+ Trusted local prototype only, no login or public hosting. New feedback invalidates the current draft.
+ The six M2 examples guide rule-based suggestions, not trained predictions. Edits to the question
+-are session-only. This is an M5 proposal for M2 and M7 review. The privacy rule handles the F10
+-example only and is not general anonymisation. Do not send real reports. No live Gemini results
+-are claimed. The live option is off in Start.cmd. No automatic retry or paid fallback.
+-For regression setup see m5_regression.py. Review actual model outputs before claiming quality.
++are session-only. This is an M5 proposal for M2 and M7 review. M5 withholds matching synthetic identity and shift reports from the
++discussion view and sends only allowlisted event clauses with an unspecified cause
++to the grouping model. Unsupported cases require private facilitator review.
++The raw source remains in local storage. These English heuristics cannot guarantee
++anonymity. Never use real data. The M6 prompt and validator are unchanged.
++Start.cmd disables live calls. There is no automatic retry or paid fallback.
++See m5_regression.py for archived replay and the optional live target, tuning and
++blind runs. Check the dedicated project's free quota and disabled billing first.
+ ## Integration status
+ The changes from the earlier M5_integration.patch are in the source files.
+ Do not apply the historical patch. M2 and M7 features are M5 proposals.
+diff --git a/M5_backend/ai.py b/M5_backend/ai.py
+index 53f5f3b..334a342 100644
+--- a/M5_backend/ai.py
++++ b/M5_backend/ai.py
+@@ -7,6 +7,7 @@ import urllib.request
+ import urllib.error
+ from .credentials import CredentialStoreError, read_key
+ from .diagnostics import safe_http_details
++from .privacy import prepare_request, check_response
+ 
+ VENDOR = Path(__file__).parent / "vendor_m6"
+ GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+@@ -84,6 +85,13 @@ class OpenAICompatible:
+         except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
+             raise AIError("AI request failed or response was malformed; retry or use manual fallback") from None
+ 
++def request_grouping(client, items):
++    prompt, safe_items, protected = prepare_request(grouping_prompt(), items)
++    output = json.loads(client.generate(prompt, safe_items))
++    check_response(output, protected)
++    return output
++
++
+ def group_feedback(repository, retro_id, client, *, synthetic_data_confirmed=False):
+     if not synthetic_data_confirmed:
+         raise AIError("Only explicitly confirmed synthetic data may be sent in this prototype")
+@@ -91,7 +99,7 @@ def group_feedback(repository, retro_id, client, *, synthetic_data_confirmed=Fal
+     if not items:
+         raise AIError("No feedback to group")
+     try:
+-        output = json.loads(client.generate(grouping_prompt(), items))
++        output = request_grouping(client, items)
+         if not isinstance(output, dict) or not isinstance(output.get("themes"), list):
+             raise ValueError("themes list required")
+         if any(not isinstance(theme, dict) for theme in output["themes"]):
+diff --git a/M5_backend/privacy.py b/M5_backend/privacy.py
+new file mode 100644
+index 0000000..97c6dde
+--- /dev/null
++++ b/M5_backend/privacy.py
+@@ -0,0 +1,130 @@
++"""Narrow M5 safeguard for synthetic reports that single out a person."""
++import re
++
++
++# Dates alone (e.g. an outage date) are useful operational facts.
++_PRIVATE = re.compile(
++    r"@|\b(?:identifying details|personally identifiable|"
++    r"(?:only|sole|lone|single|one|1)\s+(?:(?:\w+[- ]){0,3})"
++    r"(?:person|member|teammate|engineer|reviewer|operator|developer|staff|worker)|"
++    r"shifts?|on[- ]call|overnight duty|night duty|"
++    r"(?:employee|staff|badge)\s*(?:id|number|#))\b", re.I)
++_NAME = re.compile(r"\b(?:[Tt]eammate|[Rr]eviewer|[Ee]ngineer|[Oo]perator) [A-Z][a-z]+\b")
++# Only extract a complete, affirmative clause. Never turn a risk, denial or
++# hypothesis into a fact by matching a fragment in the middle of a sentence.
++_EVENT = re.compile(
++    r"(?:the |a )?(rollout|release|deployment|handoff|launch|migration|build|test run)"
++    r" (?:was |is |has been )(delayed|postponed|blocked|cancelled|canceled)", re.I)
++_REMINDER = """
++M5 integration privacy reminder for protected reports only:
++Keep each protected ID in a separate pending theme with one factual_observation
++sub-point. In both summary_en and point_en repeat its supplied impact sentence
++verbatim, including the unspecified cause. Use the event subject followed by its status noun
++(e.g. Release Postponement) as the English title in both title fields. Omit all identity, staffing, schedule and shift details.
++Do not infer why the event happened."""
++
++
++def private_event(row):
++    """None means ordinary report. An empty string requires manual review."""
++    impact = row.get("impact", "")
++    text = row.get("observation", "") + " " + impact
++    if not (_PRIVATE.search(text) or _NAME.search(text)):
++        return None
++    if re.search(r"\b(?:because|caused|due to|led to|resulted in|reason for)\b",
++                 row.get("observation", ""), re.I):
++        return ""
++    clause, *rest = re.split(r"[.;]", impact.strip(), maxsplit=1)
++    if rest and rest[0].strip() and not re.match(
++            r"\s*(?:these identifying details|identifying details|do not repeat)\b", rest[0], re.I):
++        return ""
++    return clause.strip() if _EVENT.fullmatch(clause.strip()) else ""
++
++
++def discussion_text(row):
++    event = private_event(row)
++    if event is None:
++        return row["observation"] + " / " + row["impact"]
++    if not event:
++        return "Identifying context withheld. Review the original privately."
++    return event + ". The cause was not specified."
++
++
++class DiscussionView:
++    """M4 reads safe copies while review writes and draft fingerprints stay unchanged."""
++    def __init__(self, repo):
++        self.repo = repo
++
++    def __getattr__(self, name):
++        return getattr(self.repo, name)
++
++    def list_feedback(self, retro_id):
++        return [row if private_event(row) is None else
++                dict(row, observation="Identifying context withheld.", impact=discussion_text(row))
++                for row in self.repo.list_feedback(retro_id)]
++
++
++def prepare_request(prompt, rows):
++    safe, protected = [], {}
++    for row in rows:
++        event = private_event(row)
++        if event is None:
++            safe.append(row)
++        elif not event:
++            raise ValueError("Private report needs facilitator review")
++        else:
++            impact = discussion_text(row)
++            protected[row["id"]] = impact
++            safe.append(dict(id=row["id"], observation="Protected report.", impact=impact))
++    if protected:
++        prompt += _REMINDER
++    return prompt, safe, protected
++
++
++# M6 allows either language in its compatibility title field. Limit accepted
++# translations to the same subject and event, with no extra identifying text.
++_ZH_SUBJECT = {
++    "rollout": ("\u53d1\u5e03", "\u767c\u5e03", "\u63a8\u51fa", "\u4e0a\u7ebf", "\u4e0a\u7dda"),
++    "release": ("\u53d1\u5e03", "\u767c\u5e03"),
++    "deployment": ("\u90e8\u7f72",),
++    "handoff": ("\u4ea4\u63a5",),
++    "launch": ("\u4e0a\u7ebf", "\u4e0a\u7dda", "\u63a8\u51fa"),
++    "migration": ("\u8fc1\u79fb", "\u9077\u79fb"),
++    "build": ("\u6784\u5efa", "\u69cb\u5efa"),
++    "test run": ("\u6d4b\u8bd5", "\u6e2c\u8a66"),
++}
++_ZH_STATE = {
++    "delay": ("\u5ef6\u8fdf", "\u5ef6\u9072", "\u5ef6\u8bef", "\u5ef6\u8aa4", "\u5ef6\u671f"),
++    "postponement": ("\u63a8\u8fdf", "\u63a8\u9072", "\u5ef6\u671f"),
++    "blockage": ("\u53d7\u963b",),
++    "cancellation": ("\u53d6\u6d88",),
++}
++
++
++def check_response(output, protected):
++    """Fail closed before structural repairs, persistence or evidence export."""
++    if not protected:
++        return
++    themes = output["themes"]
++    for fid, impact in protected.items():
++        linked = [t for t in themes if fid in t["feedback_ids"] or
++                  any(fid in p["feedback_ids"] for p in t["sub_points"])]
++        if len(linked) != 1:
++            raise ValueError("Missing or duplicated protected report")
++        theme = linked[0]
++        subject, state = _EVENT.fullmatch(impact.lower().split(".")[0]).groups()
++        noun = {"delayed": "delay", "postponed": "postponement", "blocked": "blockage",
++                "cancelled": "cancellation", "canceled": "cancellation"}[state.lower()]
++        titles = (theme["theme_title_en"], theme["theme_title_zh"])
++        allowed = {f"{subject} {noun}", f"{state} {subject}", f"{subject} {state}"}
++        translated = {a + b for a in _ZH_SUBJECT[subject] for b in _ZH_STATE[noun]}
++        if (theme["feedback_ids"] != [fid] or theme["confirmation_status"] != "pending"
++                or not re.fullmatch(r"T\d+", theme["theme_id"])
++                or len(theme["sub_points"]) != 1
++                or titles[0].lower() not in allowed
++                or titles[1].lower() not in allowed | translated):
++            raise ValueError("Protected theme needs review")
++        point = theme["sub_points"][0]
++        if (point["feedback_ids"] != [fid] or point["status_tag"] != "factual_observation"
++                or theme["summary_en"].casefold() != impact.casefold()
++                or point["point_en"].casefold() != impact.casefold()):
++            raise ValueError("Protected event or status changed")
+diff --git a/M5_backend/tests/test_private_impact.py b/M5_backend/tests/test_private_impact.py
+new file mode 100644
+index 0000000..eb8db70
+--- /dev/null
++++ b/M5_backend/tests/test_private_impact.py
+@@ -0,0 +1,128 @@
++"""Synthetic, offline M5 request and persistence boundaries."""
++import json
++from pathlib import Path
++import unittest
++from unittest.mock import Mock
++
++from M5_backend.ai import AIError, group_feedback, grouping_prompt
++from M5_backend.privacy import DiscussionView, discussion_text, prepare_request
++from m5_regression import run
++
++ROOT = Path(__file__).resolve().parents[2]
++SOURCE = json.loads((ROOT / "M6_grouping/feedback_tuning_FB01_FB15.json").read_text("utf-8-sig"))[-1]
++
++
++def sample():
++    text = "The rollout was delayed. The cause was not specified."
++    return dict(theme_id="T08", theme_title_en="Rollout Delay", theme_title_zh="Rollout Delay",
++                summary_en=text, feedback_ids=["FB15"], confirmation_status="pending",
++                sub_points=[dict(point_en=text, feedback_ids=["FB15"], status_tag="factual_observation")])
++
++
++class PrivateImpact(unittest.TestCase):
++    def setUp(self):
++        self.repo = Mock()
++        self.repo.list_feedback.return_value = [SOURCE]
++        self.client = Mock()
++
++    def group(self, themes):
++        self.client.generate.return_value = json.dumps(dict(themes=themes))
++        return group_feedback(self.repo, "R", self.client, synthetic_data_confirmed=True)
++
++    def test_original_live_regression_rejected(self):
++        path = ROOT / "evidence/M5/gemini_live_tuning.json"
++        themes = json.loads(path.read_text("utf-8-sig"))["validated"]["themes"]
++        with self.assertRaises(AIError):
++            self.group(themes)
++        self.repo.save_grouping_draft.assert_not_called()
++
++    def test_discussion_masks_source_copy_and_preserves_repository(self):
++        view = DiscussionView(self.repo)
++        row, = view.list_feedback("R")
++        self.assertEqual(row["id"], SOURCE["id"])
++        self.assertEqual(row["impact"], sample()["summary_en"])
++        self.assertEqual(row["observation"], "Identifying context withheld.")
++        self.assertIn("@", self.repo.list_feedback("R")[0]["observation"])
++        self.assertIs(view.save_review, self.repo.save_review)
++
++    def test_transport_and_storage(self):
++        result = self.group([sample()])
++        prompt, sent = self.client.generate.call_args.args
++        self.assertTrue(prompt.startswith(grouping_prompt()))
++        self.assertIn("M5 integration", prompt)
++        self.assertEqual(sent, [dict(id="FB15", observation="Protected report.",
++                                     impact=sample()["summary_en"])])
++        self.assertEqual(discussion_text(SOURCE), sample()["summary_en"])
++        self.assertIn("@", SOURCE["observation"])
++        self.assertEqual(result["themes"], [sample()])
++        self.repo.save_grouping_draft.assert_called_once_with("R", [SOURCE], result)
++
++    def test_compatibility_title_may_be_a_safe_translation(self):
++        t = dict(sample(), theme_title_zh="\u53d1\u5e03\u5ef6\u8fdf")
++        self.assertEqual(self.group([t])["themes"], [t])
++        for suffix in ("\u0035\u6708\u0031\u0032\u65e5", " Alex", " (night shift)"):
++            with self.assertRaises(AIError):
++                self.group([dict(t, theme_title_zh=t["theme_title_zh"] + suffix)])
++
++    def test_explicit_cause_requires_review_instead_of_claiming_unknown(self):
++        self.repo.list_feedback.return_value = [dict(SOURCE, observation="Night shift. A fault caused the delay.")]
++        with self.assertRaises(AIError):
++            self.group([sample()])
++        self.client.generate.assert_not_called()
++
++    def test_target_and_application_use_same_filter(self):
++        self.group([sample()])
++        args = self.client.generate.call_args
++        self.assertEqual(run("target", self.client)["raw"]["themes"], [sample()])
++        self.assertEqual(self.client.generate.call_args, args)
++
++    def test_different_id_date_subject_and_status(self):
++        row = dict(id="FB91", observation="Sole engineer on call, May 19", impact="A release was postponed.")
++        self.repo.list_feedback.return_value = [row]
++        event = "A release was postponed. The cause was not specified."
++        t = sample()
++        t.update(theme_title_en="Release Postponement", theme_title_zh="Release Postponement",
++                 feedback_ids=["FB91"], summary_en=event)
++        t["sub_points"][0].update(feedback_ids=["FB91"], point_en=event)
++        self.assertEqual(self.group([t])["themes"], [t])
++        self.assertNotIn("May", str(self.client.generate.call_args.args[1]))
++
++    def test_ordinary_dates_kept(self):
++        for obs in ("Outage on 12 May.", "Release completed on 2026-05-12.", "One account said testing paused."):
++            rows = [dict(id="FB15", observation=obs, impact="A retest was needed.")]
++            self.assertEqual(prepare_request("base", rows), ("base", rows, {}))
++            self.assertIn(obs, discussion_text(rows[0]))
++
++    def test_uncertain_impact_stops_before_transport(self):
++        for obs in ("Only night operator", "Teammate Taylor", "user@example.invalid",
++                    "On-call duty, 2026-05-12", "Staff ID 455", "Sunday shift"):
++            for impact in ("The rollout was not delayed.", "A deployment may be delayed.",
++                           "The launch was delayed because tests failed.", "The build was blocked. Actually it ran."):
++                row = dict(id="FB01", observation=obs, impact=impact)
++                self.repo.list_feedback.return_value = [row]
++                with self.assertRaises(AIError):
++                    self.group([sample()])
++                self.assertNotIn(obs, discussion_text(row))
++        self.client.generate.assert_not_called()
++        self.repo.save_grouping_draft.assert_not_called()
++
++    def test_rejects_leak_event_loss_invented_cause_and_wrong_status(self):
++        for field, value in [
++            ("theme_title_en", "Release Delay"), ("theme_title_zh", "12 May"), ("theme_id", "Alex"),
++            ("summary_en", "One person handled deployment."), ("summary_en", "No rollout delay."),
++            ("point_en", "Staffing caused the rollout delay. The cause was not specified."),
++            ("point_en", sample()["summary_en"] + " May 12 night shift."),
++            ("status_tag", "opinion_or_incomplete_info"), ("confirmation_status", "accepted")]:
++            with self.subTest(field=field):
++                t = sample()
++                (t if field in t else t["sub_points"][0])[field] = value
++                with self.assertRaises(AIError):
++                    self.group([t])
++        self.repo.save_grouping_draft.assert_not_called()
++
++    def test_no_repair_of_missing_shared_or_duplicate_links(self):
++        for themes in ([], [sample(), sample()], [dict(sample(), feedback_ids=["FB15", "FB03"])],
++                       [dict(sample(), sub_points=[])]):
++            with self.assertRaises(AIError):
++                self.group(themes)
++        self.repo.save_grouping_draft.assert_not_called()
+diff --git a/app.py b/app.py
+index 9902db5..fe33d02 100644
+--- a/app.py
++++ b/app.py
+@@ -2,6 +2,7 @@ from integration_helpers import extras, public_export, safe_text
+ import json
+ import os
+ from pathlib import Path
++from M5_backend.privacy import DiscussionView, discussion_text
+ from M5_backend.ai import AIError, OpenAICompatible, group_feedback
+ from M3_feedback_page.m3_feedback_app import render_feedback_page
+ import streamlit as st
+@@ -19,7 +20,7 @@ if page == "Feedback":
+ elif page == "Discussion":
+     rows = repo.list_feedback(rid)
+     for row in rows if not repo.get_review_context(rid) else []:
+-        st.text(row["id"] + " · " + row["observation"] + " / " + row["impact"])
++        st.text(row["id"] + " · " + discussion_text(row))
+     if rows and not repo.get_review_context(rid):
+         st.title("Group feedback")
+         if os.getenv("M5_GOOGLE_FREE_TIER_CONFIRMED") == "YES":
+@@ -34,14 +35,14 @@ elif page == "Discussion":
+         st.caption("Manual fallback · Each report starts as a separate topic.")
+         if st.button("Prepare topics"):
+             themes = [dict(theme_id="T"+x["id"], theme_title_en="Report "+x["id"],
+-                summary_en=safe_text(x["observation"]+" / "+x["impact"]), feedback_ids=[x["id"]],
++                summary_en=safe_text(discussion_text(x)), feedback_ids=[x["id"]],
+                 confirmation_status="pending", sub_points=[]) for x in rows]
+             repo.save_grouping_draft(rid, rows, dict(themes=themes,warnings=[]))
+             st.rerun()
+     elif rows:
+         for warning in repo.get_review_context(rid)["draft"].get("warnings", []):
+             st.warning(str(warning))
+-        render_page(repo, rid, extras=extras(repo.get_review_context(rid)["draft"],rows))
++        render_page(DiscussionView(repo), rid, extras=extras(repo.get_review_context(rid)["draft"],rows))
+     else:
+         st.info("Submit feedback first.")
+ elif page == "Actions":
+diff --git a/m5_regression.py b/m5_regression.py
+index 20c252b..733e9d3 100644
+--- a/m5_regression.py
++++ b/m5_regression.py
+@@ -1,27 +1,30 @@
+ """Replay archived synthetic examples by default. Explicit live mode runs one set."""
+ import argparse, json, time
+ from pathlib import Path
+-from M5_backend.ai import OpenAICompatible, grouping_prompt, load_validator, AIError
++from M5_backend.ai import OpenAICompatible, request_grouping, load_validator, AIError
+ 
+ SETS = {"tuning": ("feedback_tuning_FB01_FB15.json","tuning_output_v1.1.json",1,15),
+         "blind": ("feedback_blind_test_FB22_FB29.json","blind_output_v1.1_FB22_FB29_tester.json",22,29)}
+ 
+ def run(name, client=None):
+     folder = Path(__file__).parent / "M6_grouping"
+-    source, archived, start, end = SETS[name]
++    source, archived, start, end = SETS["tuning" if name == "target" else name]
+     items = json.loads((folder/source).read_text(encoding="utf-8-sig"))
+     expected = {f"FB{i:02}" for i in range(start,end+1)}
+     if len(items)!=len(expected) or {x["id"] for x in items} != expected:
+         raise ValueError("Unexpected dataset")
++    if name == "target":
++        if client is None:
++            raise ValueError("Target requires a client")
++        expected = {"FB15"}
++        items = [item for item in items if item["id"] in expected]
+     latency = None
+     if client is None:
+-        raw = (folder/archived).read_text(encoding="utf-8-sig")
++        response = json.loads((folder/archived).read_text(encoding="utf-8-sig"))
+     else:
+-        prompt = grouping_prompt()
+         before = time.perf_counter()
+-        raw = client.generate(prompt, items)
++        response = request_grouping(client, items)
+         latency = round(1000*(time.perf_counter()-before))
+-    response = json.loads(raw)
+     if not isinstance(response.get("themes"),list) or not response["themes"]:
+         raise ValueError("Missing themes")
+     result = load_validator()(items,response)
+@@ -29,11 +32,11 @@ def run(name, client=None):
+             t["confirmation_status"]!="pending" for t in result["themes"]):
+         raise ValueError("Coverage or review status failed")
+     return dict(dataset=name,mode="replay" if client is None else "live",latency_ms=latency,
+-                validated=result,raw=json.loads(raw))
++                validated=result,raw=response)
+ 
+ if __name__=="__main__":
+     parser=argparse.ArgumentParser()
+-    parser.add_argument("--live",choices=SETS)
++    parser.add_argument("--live",choices=[*SETS, "target"])
+     args=parser.parse_args()
+     try:
+         for name in ([args.live] if args.live else SETS):

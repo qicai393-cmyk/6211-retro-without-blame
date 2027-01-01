@@ -1,0 +1,450 @@
+{
+  "dataset": "tuning",
+  "mode": "live",
+  "latency_ms": 3720,
+  "validated": {
+    "warnings": [],
+    "themes": [
+      {
+        "theme_id": "T01",
+        "theme_title_en": "Changing Sprint Acceptance Criteria",
+        "theme_title_zh": "冲刺验收标准变更",
+        "summary_en": "Acceptance criteria were updated after work had commenced, impacting scope alignment, estimation accuracy, and clarity of requirements.",
+        "feedback_ids": [
+          "FB01",
+          "FB02",
+          "FB03",
+          "FB04"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "After sprint work started, the acceptance criteria changed and added two new export fields.",
+            "feedback_ids": [
+              "FB01"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "Mid-sprint, acceptance criteria were updated with edge cases that were not in the initial ticket.",
+            "feedback_ids": [
+              "FB02"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "At kickoff, we understood and estimated the task based on the acceptance criteria available at the time.",
+            "feedback_ids": [
+              "FB03"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "Acceptance criteria changed after work began, and there was no clear timestamp showing when the update took effect.",
+            "feedback_ids": [
+              "FB04"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T02",
+        "theme_title_en": "Staging Environment Availability Issues",
+        "theme_title_zh": "测试环境可用性问题",
+        "summary_en": "The staging environment experienced multiple periods of unavailability during API integration testing.",
+        "feedback_ids": [
+          "FB05",
+          "FB09",
+          "FB11"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The staging environment went down twice on Wednesday afternoon during API integration testing. (Reported by multiple accounts)",
+            "feedback_ids": [
+              "FB05",
+              "FB09"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "The staging environment was unavailable for most of Wednesday afternoon during API integration testing.",
+            "feedback_ids": [
+              "FB11"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T03",
+        "theme_title_en": "Test Environment Configuration Challenges",
+        "theme_title_zh": "测试环境配置挑战",
+        "summary_en": "Differences between test and local environment configurations and the expiration of test accounts caused debugging delays.",
+        "feedback_ids": [
+          "FB06",
+          "FB10"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "Test environment config differed from local setups and test accounts frequently expired. (Reported by multiple accounts)",
+            "feedback_ids": [
+              "FB06",
+              "FB10"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T04",
+        "theme_title_en": "Testing Review and Documentation",
+        "theme_title_zh": "测试评审与文档",
+        "summary_en": "Feedback regarding the pace and coverage of test case reviews, as well as the timeliness and clarity of documentation.",
+        "feedback_ids": [
+          "FB07",
+          "FB08"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "Test case review felt a bit slow and some parts were not covered thoroughly.",
+            "feedback_ids": [
+              "FB07"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          },
+          {
+            "point_en": "Documentation updates seemed late and a few notes were unclear. Looking up setup steps occasionally slowed down onboarding and handoffs.",
+            "feedback_ids": [
+              "FB08"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          }
+        ]
+      },
+      {
+        "theme_id": "T05",
+        "theme_title_en": "Search Results Performance",
+        "theme_title_zh": "搜索结果性能",
+        "summary_en": "The search results page loaded slowly for some users; details regarding timing or reproduction steps are missing.",
+        "feedback_ids": [
+          "FB12"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The search results page loaded slowly for some users.",
+            "feedback_ids": [
+              "FB12"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          }
+        ]
+      },
+      {
+        "theme_id": "T06",
+        "theme_title_en": "API Review Completion Timing",
+        "theme_title_zh": "API评审完成时间争议",
+        "summary_en": "Conflicting accounts regarding whether the final API contract was posted before or after the API review was marked complete.",
+        "feedback_ids": [
+          "FB13",
+          "FB14"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "In the fictional project, the API review was marked complete before the final contract was posted.",
+            "feedback_ids": [
+              "FB13"
+            ],
+            "status_tag": "coexisting_view_not_adjudicated"
+          },
+          {
+            "point_en": "In the same fictional project, the final API contract had been posted before the review was marked complete.",
+            "feedback_ids": [
+              "FB14"
+            ],
+            "status_tag": "coexisting_view_not_adjudicated"
+          }
+        ]
+      },
+      {
+        "theme_id": "T07",
+        "theme_title_en": "Rollout Delay",
+        "theme_title_zh": "发布延迟",
+        "summary_en": "The rollout was delayed. The cause was not specified.",
+        "feedback_ids": [
+          "FB15"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The rollout was delayed. The cause was not specified.",
+            "feedback_ids": [
+              "FB15"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      }
+    ],
+    "m1_dropdown_preview": [
+      {
+        "id": "T01",
+        "title": "Changing Sprint Acceptance Criteria",
+        "feedbackIds": [
+          "FB01",
+          "FB02",
+          "FB03",
+          "FB04"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T02",
+        "title": "Staging Environment Availability Issues",
+        "feedbackIds": [
+          "FB05",
+          "FB09",
+          "FB11"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T03",
+        "title": "Test Environment Configuration Challenges",
+        "feedbackIds": [
+          "FB06",
+          "FB10"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T04",
+        "title": "Testing Review and Documentation",
+        "feedbackIds": [
+          "FB07",
+          "FB08"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T05",
+        "title": "Search Results Performance",
+        "feedbackIds": [
+          "FB12"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T06",
+        "title": "API Review Completion Timing",
+        "feedbackIds": [
+          "FB13",
+          "FB14"
+        ],
+        "confirmation_status": "pending"
+      },
+      {
+        "id": "T07",
+        "title": "Rollout Delay",
+        "feedbackIds": [
+          "FB15"
+        ],
+        "confirmation_status": "pending"
+      }
+    ]
+  },
+  "raw": {
+    "themes": [
+      {
+        "theme_id": "T01",
+        "theme_title_en": "Changing Sprint Acceptance Criteria",
+        "theme_title_zh": "冲刺验收标准变更",
+        "summary_en": "Acceptance criteria were updated after work had commenced, impacting scope alignment, estimation accuracy, and clarity of requirements.",
+        "feedback_ids": [
+          "FB01",
+          "FB02",
+          "FB03",
+          "FB04"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "After sprint work started, the acceptance criteria changed and added two new export fields.",
+            "feedback_ids": [
+              "FB01"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "Mid-sprint, acceptance criteria were updated with edge cases that were not in the initial ticket.",
+            "feedback_ids": [
+              "FB02"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "At kickoff, we understood and estimated the task based on the acceptance criteria available at the time.",
+            "feedback_ids": [
+              "FB03"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "Acceptance criteria changed after work began, and there was no clear timestamp showing when the update took effect.",
+            "feedback_ids": [
+              "FB04"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T02",
+        "theme_title_en": "Staging Environment Availability Issues",
+        "theme_title_zh": "测试环境可用性问题",
+        "summary_en": "The staging environment experienced multiple periods of unavailability during API integration testing.",
+        "feedback_ids": [
+          "FB05",
+          "FB09",
+          "FB11"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The staging environment went down twice on Wednesday afternoon during API integration testing. (Reported by multiple accounts)",
+            "feedback_ids": [
+              "FB05",
+              "FB09"
+            ],
+            "status_tag": "factual_observation"
+          },
+          {
+            "point_en": "The staging environment was unavailable for most of Wednesday afternoon during API integration testing.",
+            "feedback_ids": [
+              "FB11"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T03",
+        "theme_title_en": "Test Environment Configuration Challenges",
+        "theme_title_zh": "测试环境配置挑战",
+        "summary_en": "Differences between test and local environment configurations and the expiration of test accounts caused debugging delays.",
+        "feedback_ids": [
+          "FB06",
+          "FB10"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "Test environment config differed from local setups and test accounts frequently expired. (Reported by multiple accounts)",
+            "feedback_ids": [
+              "FB06",
+              "FB10"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      },
+      {
+        "theme_id": "T04",
+        "theme_title_en": "Testing Review and Documentation",
+        "theme_title_zh": "测试评审与文档",
+        "summary_en": "Feedback regarding the pace and coverage of test case reviews, as well as the timeliness and clarity of documentation.",
+        "feedback_ids": [
+          "FB07",
+          "FB08"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "Test case review felt a bit slow and some parts were not covered thoroughly.",
+            "feedback_ids": [
+              "FB07"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          },
+          {
+            "point_en": "Documentation updates seemed late and a few notes were unclear. Looking up setup steps occasionally slowed down onboarding and handoffs.",
+            "feedback_ids": [
+              "FB08"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          }
+        ]
+      },
+      {
+        "theme_id": "T05",
+        "theme_title_en": "Search Results Performance",
+        "theme_title_zh": "搜索结果性能",
+        "summary_en": "The search results page loaded slowly for some users; details regarding timing or reproduction steps are missing.",
+        "feedback_ids": [
+          "FB12"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The search results page loaded slowly for some users.",
+            "feedback_ids": [
+              "FB12"
+            ],
+            "status_tag": "opinion_or_incomplete_info"
+          }
+        ]
+      },
+      {
+        "theme_id": "T06",
+        "theme_title_en": "API Review Completion Timing",
+        "theme_title_zh": "API评审完成时间争议",
+        "summary_en": "Conflicting accounts regarding whether the final API contract was posted before or after the API review was marked complete.",
+        "feedback_ids": [
+          "FB13",
+          "FB14"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "In the fictional project, the API review was marked complete before the final contract was posted.",
+            "feedback_ids": [
+              "FB13"
+            ],
+            "status_tag": "coexisting_view_not_adjudicated"
+          },
+          {
+            "point_en": "In the same fictional project, the final API contract had been posted before the review was marked complete.",
+            "feedback_ids": [
+              "FB14"
+            ],
+            "status_tag": "coexisting_view_not_adjudicated"
+          }
+        ]
+      },
+      {
+        "theme_id": "T07",
+        "theme_title_en": "Rollout Delay",
+        "theme_title_zh": "发布延迟",
+        "summary_en": "The rollout was delayed. The cause was not specified.",
+        "feedback_ids": [
+          "FB15"
+        ],
+        "confirmation_status": "pending",
+        "sub_points": [
+          {
+            "point_en": "The rollout was delayed. The cause was not specified.",
+            "feedback_ids": [
+              "FB15"
+            ],
+            "status_tag": "factual_observation"
+          }
+        ]
+      }
+    ]
+  }
+}

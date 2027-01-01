@@ -1,7 +1,8 @@
-from integration_helpers import extras, public_export, safe_text
+from integration_helpers import extras, public_export, manual_topics
 import json
 import os
 from pathlib import Path
+from M5_backend.privacy import DiscussionView, discussion_text
 from M5_backend.ai import AIError, OpenAICompatible, group_feedback
 from M3_feedback_page.m3_feedback_app import render_feedback_page
 import streamlit as st
@@ -19,7 +20,7 @@ if page == "Feedback":
 elif page == "Discussion":
     rows = repo.list_feedback(rid)
     for row in rows if not repo.get_review_context(rid) else []:
-        st.text(row["id"] + " · " + row["observation"] + " / " + row["impact"])
+        st.text(row["id"] + " · " + discussion_text(row))
     if rows and not repo.get_review_context(rid):
         st.title("Group feedback")
         if os.getenv("M5_GOOGLE_FREE_TIER_CONFIRMED") == "YES":
@@ -31,17 +32,15 @@ elif page == "Discussion":
                     st.error("Grouping failed. Feedback retained. Check quota or use manual grouping.")
                 else:
                     st.rerun()
-        st.caption("Manual fallback · Each report starts as a separate topic.")
+        st.caption("Manual fallback · Review source reports and any shared access issue.")
         if st.button("Prepare topics"):
-            themes = [dict(theme_id="T"+x["id"], theme_title_en="Report "+x["id"],
-                summary_en=safe_text(x["observation"]+" / "+x["impact"]), feedback_ids=[x["id"]],
-                confirmation_status="pending", sub_points=[]) for x in rows]
+            themes = manual_topics(rows)
             repo.save_grouping_draft(rid, rows, dict(themes=themes,warnings=[]))
             st.rerun()
     elif rows:
         for warning in repo.get_review_context(rid)["draft"].get("warnings", []):
             st.warning(str(warning))
-        render_page(repo, rid, extras=extras(repo.get_review_context(rid)["draft"],rows))
+        render_page(DiscussionView(repo), rid, extras=extras(repo.get_review_context(rid)["draft"],rows))
     else:
         st.info("Submit feedback first.")
 elif page == "Actions":

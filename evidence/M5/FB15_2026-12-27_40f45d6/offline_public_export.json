@@ -1,0 +1,22 @@
+{
+  "retro_id": "DEMO",
+  "decisions": [
+    {
+      "decision_id": "D-c4130e5200fe",
+      "theme_id": "TFB01",
+      "decision_status": "trial",
+      "decision_text": "Trial a shared rollout checklist."
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "A-c2fcff6a8b8448b18fe402b8851f03de",
+      "decision_id": "D-c4130e5200fe",
+      "task": "Draft a rollout checklist",
+      "owner": "M5-DEMO",
+      "due_date": "2027-01-29",
+      "status": "todo",
+      "success_criteria": "Review all three checklist items."
+    }
+  ]
+}

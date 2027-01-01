@@ -1,0 +1,106 @@
+{
+  "themes": [
+    {
+      "theme_id": "T01",
+      "theme_title_en": "Login and API Performance",
+      "theme_title_zh": "登录与API性能",
+      "summary_en": "Reports regarding an infinite spinner on the login page and degraded API performance following recent changes.",
+      "feedback_ids": [
+        "FB22",
+        "FB23"
+      ],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "Login page spinner persisted after the Friday release, preventing testers from logging in.",
+          "feedback_ids": [
+            "FB22"
+          ],
+          "status_tag": "factual_observation"
+        },
+        {
+          "point_en": "API response times slowed after the introduction of a new caching layer; specific endpoints and latency metrics were not captured.",
+          "feedback_ids": [
+            "FB23"
+          ],
+          "status_tag": "opinion_or_incomplete_info"
+        }
+      ]
+    },
+    {
+      "theme_id": "T02",
+      "theme_title_en": "Deployment and Documentation Process",
+      "theme_title_zh": "部署与文档流程",
+      "summary_en": "Issues related to process adherence, including unreviewed production pushes and mid-release checklist updates.",
+      "feedback_ids": [
+        "FB24",
+        "FB25"
+      ],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "A hotfix was pushed to production without a review and was not documented.",
+          "feedback_ids": [
+            "FB24"
+          ],
+          "status_tag": "factual_observation"
+        },
+        {
+          "point_en": "The deployment checklist was updated during the release window, resulting in steps being performed in the incorrect order and inaccuracies in release notes.",
+          "feedback_ids": [
+            "FB25"
+          ],
+          "status_tag": "factual_observation"
+        }
+      ]
+    },
+    {
+      "theme_id": "T03",
+      "theme_title_en": "Design and API Contract Alignment",
+      "theme_title_zh": "设计与API契约对齐",
+      "summary_en": "Conflicting accounts regarding the sequence of design sign-off and API contract publication.",
+      "feedback_ids": [
+        "FB26",
+        "FB27"
+      ],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "Account states design sign-off occurred before the API contract was published, causing frontend development against an earlier version.",
+          "feedback_ids": [
+            "FB26"
+          ],
+          "status_tag": "coexisting_view_not_adjudicated"
+        },
+        {
+          "point_en": "Account states the API contract was published before design sign-off was recorded, attributing frontend rework to a different cause.",
+          "feedback_ids": [
+            "FB27"
+          ],
+          "status_tag": "coexisting_view_not_adjudicated"
+        }
+      ]
+    },
+    {
+      "theme_id": "T04",
+      "theme_title_en": "Test Environment Configuration",
+      "theme_title_zh": "测试环境配置",
+      "summary_en": "Issues with test environment consistency and account expiration, reported by multiple accounts using identical wording.",
+      "feedback_ids": [
+        "FB28",
+        "FB29"
+      ],
+      "confirmation_status": "pending",
+      "sub_points": [
+        {
+          "point_en": "The test environment configuration differed from local setups and test accounts expired frequently, which is the same wording reported by multiple accounts.",
+          "feedback_ids": [
+            "FB28",
+            "FB29"
+          ],
+          "status_tag": "factual_observation"
+        }
+      ]
+    }
+  ]
+}
