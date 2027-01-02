@@ -1,0 +1,22 @@
+{
+  "retro_id": "R01",
+  "decisions": [
+    {
+      "decision_id": "D01",
+      "theme_id": "T01",
+      "decision_status": "trial",
+      "decision_text": "Use the shared checklist for R01"
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "A01",
+      "decision_id": "D01",
+      "task": "Check release notes for R01",
+      "owner": "Member A",
+      "due_date": "2027-01-14",
+      "status": "todo",
+      "success_criteria": "Each task has a checklist link."
+    }
+  ]
+}
