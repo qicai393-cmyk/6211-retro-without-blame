@@ -12,7 +12,7 @@ python -m unittest M7_export.test_export M7_export.test_export_page -v
 
 The tests use temporary SQLite databases and synthetic data. They require only the Python standard library.
 
-## Results on a7757860
+## M7 automated results on a7757860
 
 All 10 tests passed. [Run log](test_results.txt)
 
@@ -24,6 +24,14 @@ All 10 tests passed. [Run log](test_results.txt)
 
 Keep the separate Export page and the existing field list. Use decision_id to link each action to its decision. A manually generated title may copy a private report, so omit theme_title. Raw feedback and completion evidence are excluded, but typed names can still appear. Review free text before sharing.
 
-## Browser check pending
+## Browser checks by M5
 
-Open Export in a fresh round. Check the empty message. Record an adopted decision, download reviewed_round.json and verify that actions is empty. Add a linked action and download again. Compare the decision IDs. These steps verify actual browser downloads separately from the automated checks.
+Maurice (M5) reported that all three checks passed and shared screenshots in the team chat.
+
+| Scenario | Observed result |
+| --- | --- |
+| No adopted or trial decision | The page showed a message and hid the download button. |
+| Confirmed decision with no actions | The JSON download succeeded with an empty `actions` list. |
+| Confirmed decision with a linked action | The JSON download succeeded. The action referenced the correct decision. |
+
+These three manual checks are separate from M7's 10 automated tests.
