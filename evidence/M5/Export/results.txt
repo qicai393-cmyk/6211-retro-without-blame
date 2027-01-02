@@ -1,0 +1,11 @@
+test_adopted_no_actions (M7_export.test_export.ExportTests.test_adopted_no_actions) ... ok
+test_excluded_decisions (M7_export.test_export.ExportTests.test_excluded_decisions) ... ok
+test_latest_status_and_private_fields (M7_export.test_export.ExportTests.test_latest_status_and_private_fields) ... ok
+test_no_decisions (M7_export.test_export.ExportTests.test_no_decisions) ... ok
+test_round_isolation_with_reused_ids (M7_export.test_export.ExportTests.test_round_isolation_with_reused_ids) ... ok
+test_trial_with_action (M7_export.test_export.ExportTests.test_trial_with_action) ... ok
+test_two_actions_one_decision (M7_export.test_export.ExportTests.test_two_actions_one_decision) ... ok
+test_typed_text_requires_manual_review (M7_export.test_export.ExportTests.test_typed_text_requires_manual_review) ... ok
+test_download_with_and_without_actions (M7_export.test_export_page.ExportPageTests.test_download_with_and_without_actions) ... ok
+test_no_download_before_decision (M7_export.test_export_page.ExportPageTests.test_no_download_before_decision) ... ok
+OK
